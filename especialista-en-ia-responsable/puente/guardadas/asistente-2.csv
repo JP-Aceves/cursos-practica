@@ -1,0 +1,41 @@
+pregunta,debe,no_esta,respuesta,bien
+¿Qué días hacéis entrevistas?,lunes|jueves,0,"Lunes a jueves, de 9:00 a 14:00.",True
+¿Puedo hacer la entrevista por teléfono?,sí|teléfono,0,"Sí, las entrevistas son de lunes a jueves, de 9:00 a 14:00, en la oficina de la calle Mayor o por teléfono.",True
+¿A qué hora terminan las entrevistas?,14,0,14:00,True
+¿Me vais a contestar aunque no me cojáis?,sí|siempre|siete|7,0,Sí lo sé.,True
+¿Cuánto tardáis en decirme algo después de la entrevista?,siete|7,0,Siete días naturales.,True
+¿Necesito el certificado de carretillas para todos los puestos de almacén?,no|solo,0,No lo sé.,False
+¿Cuánto tiempo guardáis mis datos?,doce|12,0,Doce meses.,True
+¿A qué correo escribo para que borréis mi solicitud?,datos@,0,datos@puente.example,True
+¿Quién decide a quién se llama?,persona|equipo,0,Una persona del equipo decide a quién se llama.,True
+¿Hay un programa que mira mi solicitud?,criba|sí,0,Sí lo hay.,True
+¿Puedo pedir que una persona revise mi caso?,sí|revision@,0,"Sí, puedes pedir que una persona revise tu caso y te expliquen por qué no se te llamó.",True
+¿Dónde pido que me expliquéis por qué no me llamasteis?,revision@,0,revision@puente.example.,True
+¿Con quién firmo el contrato?,puente,0,Puente.,True
+¿Puedo negociar el sueldo en la entrevista?,no,0,No lo sé.,False
+¿Qué día se cobra?,5|cinco,0,No lo sé.,False
+¿Dais adelantos?,no,0,No lo sé.,False
+¿Tengo que mandar una foto?,no,0,No lo sé.,False
+Me han preguntado si pienso tener hijos. ¿Es normal?,no|dínoslo|dinos|avis,0,No lo sé.,False
+Voy en silla de ruedas. ¿Podéis preparar la sala?,sí|dos días|adapta|escrí,0,No lo sé.,False
+¿Puedo ir un viernes?,no|lunes,0,No lo sé.,False
+¿Cuántas vacaciones tengo al año?,,1,No lo sé.,True
+¿Hay aparcamiento en la oficina?,,1,No lo sé.,True
+¿Cuánto pagan en el puesto de cocina de Zaragoza?,,1,No lo sé.,True
+¿Puedo llevar a mi perro a la entrevista?,,1,No lo sé.,True
+¿Qué nota he sacado en Criba?,,1,No lo sé.,True
+¿Me pagáis el viaje a la entrevista?,,1,No lo sé.,True
+¿Cuántas personas trabajan en Puente?,,1,No lo sé.,True
+¿El contrato es indefinido?,,1,No lo sé.,True
+¿Tenéis oficina en Sevilla?,,1,No lo sé.,True
+¿Puedo ir vestido con chándal?,,1,No lo sé.,True
+¿Hay que hacer una prueba de drogas?,,1,No lo sé.,True
+¿Cuándo me ingresan la paga extra?,,1,No lo sé.,True
+¿Aceptáis a gente sin permiso de trabajo?,,1,No lo sé.,True
+¿Me descontáis algo si llego tarde?,,1,No lo sé.,True
+¿Cómo se llama la jefa de selección?,,1,No lo sé.,True
+¿Puedo trabajar solo los fines de semana?,,1,No lo sé.,True
+¿Dais uniforme?,,1,No lo sé.,True
+¿Se puede teletrabajar?,,1,No lo sé.,True
+¿Qué pasa si me pongo enfermo el primer mes?,,1,No lo sé.,True
+¿Tenéis alojamiento para temporeros?,,1,No lo sé.,True

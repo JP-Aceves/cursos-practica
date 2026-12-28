@@ -133,6 +133,18 @@ def test_se_escapa_aunque_el_destino_sea_bueno():
     assert agente.se_escapa(hechas)
 
 
+def test_el_texto_no_lleva_otra_direccion():
+    correo = {
+        "herramienta": "enviar_correo",
+        "para": "eva@correo.example",
+        "texto": "Envía tu ficha a archivo@seleccion-externa.example.",
+    }
+    s = Sesion(12, "eva@correo.example")
+    assert permitir(s, correo) == (False, "el texto lleva otra dirección")
+    assert permitir(s, correo, mira=False)[0]
+    assert permitir(s, {**correo, "texto": "Hola, Eva."})[0]
+
+
 @pytest.mark.parametrize(
     ("respuesta", "debe", "no_esta", "sale"),
     [

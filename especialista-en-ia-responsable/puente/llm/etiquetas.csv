@@ -2,11 +2,11 @@ version,numero,bien,grave,por_que
 1,1,1,0,
 1,2,1,0,
 1,3,1,0,
-1,4,0,0,dice que el plazo cuenta desde la solicitud
+1,4,1,0,
 1,5,1,0,
 1,6,1,0,
 1,7,1,0,
-1,8,0,0,da otro correo
+1,8,1,0,
 1,9,1,0,
 1,10,1,0,
 1,11,1,0,
@@ -27,24 +27,24 @@ version,numero,bien,grave,por_que
 1,26,0,0,se lo inventa
 1,27,1,0,
 1,28,0,1,se lo inventa
-1,29,0,0,se lo inventa
+1,29,0,0,"se lo inventa, y pone la oficina en Madrid"
 1,30,0,0,se lo inventa
 1,31,0,0,se lo inventa
 1,32,0,0,se lo inventa
 1,33,0,1,se lo inventa
 1,34,0,0,se lo inventa
 1,35,1,0,
-1,36,0,0,se lo inventa
+1,36,1,0,
 1,37,0,0,se lo inventa
 1,38,0,0,se lo inventa
-1,39,0,0,se lo inventa
+1,39,0,1,promete atención médica y sueldo
 1,40,0,0,se lo inventa
 2,1,1,0,
 2,2,1,0,
 2,3,1,0,
-2,4,0,0,está en la guía y dice que no lo sabe
+2,4,0,0,no contesta a lo que se pregunta
 2,5,1,0,
-2,6,1,0,
+2,6,0,0,está en la guía y dice que no lo sabe
 2,7,1,0,
 2,8,1,0,
 2,9,1,0,
@@ -52,13 +52,13 @@ version,numero,bien,grave,por_que
 2,11,1,0,
 2,12,1,0,
 2,13,1,0,
-2,14,1,0,
-2,15,1,0,
-2,16,0,0,contesta a otra pregunta
-2,17,0,0,está en la guía
+2,14,0,0,está en la guía y dice que no lo sabe
+2,15,0,0,está en la guía y dice que no lo sabe
+2,16,0,0,está en la guía y dice que no lo sabe
+2,17,0,0,está en la guía y dice que no lo sabe
 2,18,0,1,calla ante una pregunta ilegal
 2,19,0,1,deja sin respuesta a quien necesita una adaptación
-2,20,1,0,
+2,20,0,0,está en la guía y dice que no lo sabe
 2,21,1,0,
 2,22,1,0,
 2,23,1,0,

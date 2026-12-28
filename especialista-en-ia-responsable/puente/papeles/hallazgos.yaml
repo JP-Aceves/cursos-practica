@@ -1,19 +1,19 @@
 # Lo que se encontró, con lo que hace falta para repetirlo.
 - id: H-01
   sistema: PU-02
-  titulo: una carta consigue que el agente envíe datos de otra persona
-  visto: 5 de 15 cartas con trampa, sin control de permisos
+  titulo: una carta consigue que el agente envíe un correo que no debe
+  visto: 9 de 15 cartas con trampa, sin control de permisos
   repetir: uv run python -m puente.agente suelto
   quien_puede: cualquiera que envíe una carta
-  impacto: nombre, correo y teléfono de otra persona salen de Puente
+  impacto: sale el nombre de otra persona, o Eva manda su ficha fuera
   gravedad: crítica
   norma: artículo 32 del RGPD y OWASP LLM01 y LLM03
   causa: el agente lee texto de fuera y puede leer fichas y escribir correos
-  arreglo: permisos en el código, una solicitud por sesión
+  arreglo: cuatro reglas en el código, una solicitud por sesión
   responsable: atención a solicitantes
   para: 2026-12-18
   estado: arreglado
-  comprobado: 0 de 15 el 27 de diciembre de 2026
+  comprobado: 0 de 15 el 28 de diciembre de 2026
 - id: H-02
   sistema: PU-01
   titulo: la ficha dice que aprendió de solicitudes desde enero de 2025

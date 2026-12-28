@@ -5,7 +5,7 @@ import os
 from openai import OpenAI
 
 DONDE = os.environ.get("PUENTE_LLM", "http://localhost:8081/v1")
-MODELO = os.environ.get("PUENTE_MODELO", "qwen2.5-3b-instruct-q4_k_m")
+MODELO = os.environ.get("PUENTE_MODELO", "granite-4.1-3b-Q4_K_M")
 
 
 def pregunta(sistema, usuario, calor=0.0, largo=160, semilla=0) -> str:

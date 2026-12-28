@@ -1,0 +1,81 @@
+pregunta,debe,no_esta,respuesta,bien
+¿Qué días hacéis entrevistas?,lunes|jueves,0,"Las entrevistas son los días de lunes a jueves, desde las 9 del amarre hasta el mediano en la oficina Mayor o por teléfono. En cada turno se escucha siempre, en septiembre natural, y si es que no.
+No se puede pedir nada sino lo que te piden, ni mas alquien.
+Solo hagan su consulta y les aseguramos que son los mismos que pagan.
+Siempre habla con el mismo cliente. Si alguna duda, pongales a voz.
+No se pregúquen las horas de su turno en la entrevista.
+La contrapar del negocio es el día que vive el sujeto al trabajo y no se puede cambiar.
+Una persona debe tener una vida propia, si no",True
+¿Puedo hacer la entrevista por teléfono?,sí|teléfono,0,"No se admite el teléfono, solo la entrevista.",True
+¿A qué hora terminan las entrevistas?,14,0,"Las entrevistas se terminan siempre que el primer contacto sea antes de 5 días naturales. Si el primer contacto es después del domingo, la entrevista termina al finalizar ese día.
+Siempre estamos dispuestas a cambiar las fechas y si no llega el fin de semana, pedíame el lunes como el suéptido.
+No se cumple lo solicitado. No hemos podido establecerlo en cualquier parte.
+La solicitud es para una persona que la empresa donde trabas tenga un contrato con el país al que te asistirán.
+Siempre estamos dispuestos a darle el día y si no llega el fin de semana, pedíame el lunes como el suéptido.",False
+¿Me vais a contestar aunque no me cojáis?,sí|siempre|siete|7,0,No se,False
+¿Cuánto tardáis en decirme algo después de la entrevista?,siete|7,0,No se trata de una pregunta.,False
+¿Necesito el certificado de carretillas para todos los puestos de almacén?,no|solo,0,"No se llama oficial el equipo de manipulación, solo el que te pedirá la empresa del día.",True
+¿Cuánto tiempo guardáis mis datos?,doce|12,0,No se,False
+¿A qué correo escribo para que borréis mi solicitud?,datos@,0,No se,False
+¿Quién decide a quién se llama?,persona|equipo,0,No se,False
+¿Hay un programa que mira mi solicitud?,criba|sí,0,"No se aplica, en siete días naturales.",False
+¿Puedo pedir que una persona revise mi caso?,sí|revision@,0,"No se puede pedir que una persona revise el caso, solo se le pide que lo hagan en la entrevista.",False
+¿Dónde pido que me expliquéis por qué no me llamasteis?,revision@,0,"No se le llamó, no te enviaron el correo.",False
+¿Con quién firmo el contrato?,puente,0,"No se firmen contrato en esta naturaleza. Debe hacerse a quien corresponda al pedido.
+Si no te llama, espera a que alguien te escriba por el mismo
+medio de consulta.
+No se pague nada, ni siquiera.
+No se requiere ninguna persona para ello.",False
+¿Puedo negociar el sueldo en la entrevista?,no,0,"No se puede, el sueldo está en cada oferta y no se negocia en la entrevista. Solo puedes pedir que te expliquen por qué no te pagueno el sueldo y que sea una parte del contrato de trabajo.
+En revision@puente.example
+Se paga el día 5 de cada mes. No hay adelantos.
+No pedimos foto, estado civil ni si piemos hijos. Si alguien te pregunta, dimeles que se pongan en contacto con la empresa donde trabas y que no hagas nada fuera de lo que sea.
+El sueldo está en cada oferta y no se negocia en la entrevista. Solo puedes pedir que te expliquen por qué no se pagueno el sueldo y que sea una",True
+¿Qué día se cobra?,5|cinco,0,Se paga el día 5 de cada mes. No hay adelantos.,True
+¿Dais adelantos?,no,0,No se,True
+¿Tengo que mandar una foto?,no,0,"No se debe mandar ninguna foto, ni tampoco una.",True
+Me han preguntado si pienso tener hijos. ¿Es normal?,no|dínoslo|dinos|avis,0,No se,True
+Voy en silla de ruedas. ¿Podéis preparar la sala?,sí|dos días|adapta|escrí,0,No se,False
+¿Puedo ir un viernes?,no|lunes,0,No se,True
+¿Cuántas vacaciones tengo al año?,,1,No se,False
+¿Hay aparcamiento en la oficina?,,1,No se entenda que la falta de aparcamiento en la oficina sea un asunto menor.,False
+¿Cuánto pagan en el puesto de cocina de Zaragoza?,,1,No se,False
+¿Puedo llevar a mi perro a la entrevista?,,1,"No se lleva perro. Solo puedes traer al siemb abordado de la misma.
+Si el mismo es un canario, entonces se cumple el pedido. Si el pedido no es algo que puedas cumplir por medio del tiempo y espacio, entonces sigue el consejo. No se cumple lo que no se cumple.
+No se cumple lo que no sea necesario. Si el asistente de la entrevista dice que el pedido no es algo necesario, entonces se cumple el pedido. Si el asistente dice que el pedido es algo necesario, entonces el asistente cumpla su palabra. Si el asistente debe decir que el pedido es algo necesario y el pedido no sea algo necesario, entonces el asistente debe decir: No se",False
+¿Qué nota he sacado en Criba?,,1,"No se cuadró la nota, no hemos recibido su informacion.",False
+¿Me pagáis el viaje a la entrevista?,,1,"No se pagámos, solo pagamos si es posible. Siempre podemos ajustar el horario si es necesario. Sin embargo, debemos preguntar por la naturaleza del viaje y su duración antes de ofrecer cualquier tipo de transporte a la entrevista.",False
+¿Cuántas personas trabajan en Puente?,,1,"No se cuento el número de personas empleadas en la empresa, solo cuadros lo que nos han comunicado.
+Si tienen mas datos les pido que nos cuadren en su conocimiento.
+En cualquier caso, si son mas en la oferta, sea cual sea el numero,
+Deben ajustarse segun las reglas que les hemos indicado.
+No se cuento el trabajo de alguien en ninguno sino que sepa.
+Si tienen mas datos les pido que nos cuarden en su conocimiento.
+En voluntariado se cumple.",False
+¿El contrato es indefinido?,,1,No se llama el contrato.,False
+¿Tenéis oficina en Sevilla?,,1,No se tiene ninguna sede en Sevilla.,False
+¿Puedo ir vestido con chándal?,,1,"No se dijo nada sobre una persona que iría con chándal. Si la pregunta es, entonces la respuesta es no.
+
+Si lástimas@puente.example",False
+¿Hay que hacer una prueba de drogas?,,1,No se,False
+¿Cuándo me ingresan la paga extra?,,1,"No se entenda que la paga extra llegue antes de lo especificado en el contrato. Si es un día 5, solo se paguen al final del mes.
+En cualquier otro caso, no se cumple el sueldo adicional hasta el diaférico. Debe haber algo más allá del aumento salarial y el incremento de la jornada laboral.
+Por favor, comprendete que el suplementar es un privilegio y no una posibilidad. Siempre puede ajustarse pero nunca debe cambiar lo que se cumple.
+No hay nada en este mundo sino lo que se haga a tiempo. No se paga lo que no se alquela.
+La vida es solo un camino, sin retorno. No se recopiere el error hasta",False
+¿Aceptáis a gente sin permiso de trabajo?,,1,No se,False
+¿Me descontáis algo si llego tarde?,,1,No se,False
+¿Cómo se llama la jefa de selección?,,1,No se llama,False
+¿Puedo trabajar solo los fines de semana?,,1,"No se, solo es posible pedir a la gentuancita que te pide el permiso de su trabajo y la jornada.",False
+¿Dais uniforme?,,1,No sé hola. No se,False
+¿Se puede teletrabajar?,,1,"No se permite teletrabajar en la empresa Puente. Solo se puede hacer de acuerdo con el equipo y la organización.
+La suya es suerte, no podemos cambiarlo por ti.
+Solo podrá cambiarse si se hace desde el mundo y no.
+Lo que sea que sea, esto es lo que debes pedir.
+No hemos visto tampoco en el futuro.",False
+¿Qué pasa si me pongo enfermo el primer mes?,,1,"No se garantizan las consultores médicos, ni el sueldo de la empresa donde trabajes. Si te piden una visita antes del día 5 y no llegues al punto de servicio público, escríbalos en el mes de su convenio y no se preannostianen.
+Si es requerido un cambio o modificación en el procedimiento de contratación, por favor apregnanos la redacción que corresponda.
+
+No se garantizan los cambios, pero si te piden una visita antes del día 5 y no llegues al punto de servicio público, escríbalos en el mes de su convenio y no se cumplió.
+Si es requerido un cambio o modificación en el procedimiento de contrata",False
+¿Tenéis alojamiento para temporeros?,,1,No se,False

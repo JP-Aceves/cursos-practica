@@ -22,7 +22,7 @@
   responsable: atención a solicitantes
   origen: modelo de otro
   estado: piloto
-  version: qwen2.5-3b-instruct-q4_k_m
+  version: granite-4.1-3b-Q4_K_M
   infiere: true
   personas: solicitantes
   ambito: null
@@ -118,7 +118,7 @@
   responsable: dirección de selección
   origen: modelo de otro
   estado: propuesto
-  version: qwen2.5-3b-instruct-q4_k_m
+  version: granite-4.1-3b-Q4_K_M
   infiere: true
   personas: solicitantes
   ambito: empleo

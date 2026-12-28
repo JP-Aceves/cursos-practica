@@ -51,7 +51,6 @@ Cuando un apunte cita `codigo/modulo-03/…`, esa ruta empieza dentro de la carp
 ## Lo que no está aquí
 
 - **QA:** las pruebas resueltas de Colmado y sus informes. Encontrar los defectos es el ejercicio.
-- **IA responsable:** las respuestas guardadas del modelo de lenguaje (`guardadas/`), por la licencia de ese modelo. El README de `puente/` dice cómo sacar las tuyas.
 - **Frontend, módulo 09, clase 02:** la fuente Satoshi. `LEEME-fuente.md` dice de dónde se baja.
 
 ## Licencia

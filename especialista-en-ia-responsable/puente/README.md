@@ -34,19 +34,27 @@ Los de tablas tardan segundos. `fuga` y `mitigar`, alrededor de un minuto.
 
 Solo lo usan `asistente`, `cartas`, `juez`, `fijado`, `ataques` y `agente`. Son 2 GB de disco y unos 4 GB de memoria. No hace falta tarjeta gráfica ni cuenta en ningún sitio.
 
-1. Baja `qwen2.5-3b-instruct-q4_k_m.gguf` de `Qwen/Qwen2.5-3B-Instruct-GGUF`, en Hugging Face. Lee antes su licencia: es solo para investigación, no para una empresa.
+1. Baja `granite-4.1-3b-Q4_K_M.gguf` de `ibm-granite/granite-4.1-3b-GGUF`, en Hugging Face. Lo hizo IBM y su licencia es Apache 2.0, que deja usarlo también en una empresa.
 2. Comprueba que es el mismo fichero. Su huella SHA-256 está al final de esta página.
 3. Arranca el servidor en otra ventana:
 
 ```bash
 uvx --from "llama-cpp-python[server]==0.3.38" python -m llama_cpp.server \
-  --model qwen2.5-3b-instruct-q4_k_m.gguf \
-  --n_ctx 4096 --port 8081 --chat_format chatml
+  --model granite-4.1-3b-Q4_K_M.gguf \
+  --n_ctx 4096 --port 8081
 ```
 
 Si usas otro servidor compatible, ponlo en las variables `PUENTE_LLM` y `PUENTE_MODELO`.
 
-**La carpeta `guardadas/` no está en este repositorio.** Las clases la citan: son las respuestas que dio el modelo al escribir el curso. La licencia de ese modelo solo deja investigar y evaluar, así que no se reparten aquí. Para tener las tuyas, arranca el modelo y ejecuta, en este orden, `asistente`, `cartas`, `ataques`, `agente` y `juez`. Quedan en `salida/`.
+**Sin modelo también se puede.** En `guardadas/` están las respuestas que salieron al escribir el curso:
+
+```bash
+mkdir -p salida && cp guardadas/* salida/
+uv run python -m puente.juez
+uv run python -m puente.agente
+```
+
+Las respuestas de `guardadas/` las escribió Granite 4.1 3B el 28 de diciembre de 2026.
 
 Con otro ordenador pueden cambiar algunas respuestas, aunque la temperatura sea 0.
 
@@ -61,4 +69,4 @@ Con otro ordenador pueden cambiar algunas respuestas, aunque la temperatura sea 
 
 Los costes, los mínimos y la empresa son inventados. Las normas están explicadas a 27 de diciembre de 2026 y esto no es asesoría legal. Los ataques son contra tu propio ordenador: no los lances contra un sistema de otra persona sin permiso escrito.
 
-SHA-256 del modelo: `626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d`
+SHA-256 del modelo: `662b0626cd58f443baea23559b469df6576a81d349649c59413b36a9fb32eb29`

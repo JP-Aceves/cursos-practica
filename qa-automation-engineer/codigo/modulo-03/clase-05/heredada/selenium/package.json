@@ -1,0 +1,10 @@
+{
+  "name": "colmado-selenium-heredada",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": { "test": "mocha test --timeout 30000" },
+  "devDependencies": {
+    "mocha": "^11.0.0",
+    "selenium-webdriver": "4.53.0"
+  }
+}

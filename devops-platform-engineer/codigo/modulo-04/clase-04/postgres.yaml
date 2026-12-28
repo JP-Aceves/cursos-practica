@@ -1,0 +1,85 @@
+# PostgreSQL como StatefulSet: un nombre fijo (postgres-0) y un disco que sobrevive al Pod.
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: postgres
+spec:
+  serviceName: postgres
+  replicas: 1
+  selector:
+    matchLabels:
+      app: postgres
+  template:
+    metadata:
+      labels:
+        app: postgres
+    spec:
+      # La imagen oficial arranca como root y baja a su usuario (999); aquí arranca ya como 999.
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 999
+        runAsGroup: 999
+        fsGroup: 999
+      containers:
+        - name: postgres
+          image: postgres:18
+          env:
+            - name: POSTGRES_DB
+              value: taquilla
+            - name: POSTGRES_PASSWORD_FILE
+              value: /run/secrets/taquilla/db_password
+          ports:
+            - name: postgres
+              containerPort: 5432
+          volumeMounts:
+            - name: datos
+              mountPath: /var/lib/postgresql
+            - name: secretos
+              mountPath: /run/secrets/taquilla
+              readOnly: true
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              memory: 512Mi
+          readinessProbe:
+            exec:
+              command: ["pg_isready", "-U", "postgres", "-d", "taquilla"]
+            periodSeconds: 5
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+            seccompProfile:
+              type: RuntimeDefault
+      volumes:
+        - name: secretos
+          secret:
+            secretName: taquilla-secretos
+            items:
+              - key: db_password
+                path: db_password
+  volumeClaimTemplates:
+    - metadata:
+        name: datos
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        resources:
+          requests:
+            storage: 1Gi
+---
+# Headless: da a postgres-0 su nombre DNS, postgres-0.postgres, y a «postgres» la IP del Pod.
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres
+spec:
+  clusterIP: None
+  selector:
+    app: postgres
+  ports:
+    - name: postgres
+      port: 5432
+      targetPort: postgres

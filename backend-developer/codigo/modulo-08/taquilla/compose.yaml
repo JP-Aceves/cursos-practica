@@ -1,0 +1,104 @@
+name: taquilla
+
+x-taquilla: &taquilla
+  build:
+    context: .
+    target: runner
+  environment: &entorno
+    DATABASE_URL_FILE: /run/secrets/database_url
+    REDIS_URL: redis://redis-cache:6379
+    REDIS_DATOS_URL: redis://redis-datos:6379
+    SESIONES: redis
+    COOKIE_SEGURA: "false"
+  secrets:
+    - database_url
+  depends_on:
+    db:
+      condition: service_healthy
+    redis-cache:
+      condition: service_healthy
+    redis-datos:
+      condition: service_healthy
+
+services:
+  api:
+    <<: *taquilla
+    ports:
+      - "127.0.0.1:3000:3000"
+    healthcheck:
+      test: ["CMD", "node", "scripts/salud.ts"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    develop:
+      watch:
+        - { action: sync+restart, path: ./src, target: /app/src }
+        - { action: rebuild, path: package.json }
+
+  worker:
+    <<: *taquilla
+    command: ["node", "src/worker.ts"]
+    environment:
+      <<: *entorno
+      # Vacía, el correo solo se escribe en el log; con una URL sale por HTTP (src/correo-http.ts)
+      CORREO_URL: ${CORREO_URL:-}
+      CORREO_TOKEN_FILE: /run/secrets/correo_token
+    secrets:
+      - database_url
+      - correo_token
+    stop_grace_period: 30s
+    develop:
+      watch:
+        - { action: sync+restart, path: ./src, target: /app/src }
+        - { action: rebuild, path: package.json }
+
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: taquilla
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets:
+      - db_password
+    volumes:
+      - db-datos:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d taquilla"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis-cache:
+    image: redis:8
+    command: >
+      redis-server --maxmemory 100mb
+      --maxmemory-policy allkeys-lru --save ""
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis-datos:
+    image: redis:8
+    command: >
+      redis-server --appendonly yes
+      --maxmemory-policy noeviction
+    volumes:
+      - redis-datos:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+secrets:
+  database_url:
+    file: ./secretos/database_url
+  correo_token:
+    file: ./secretos/correo_token
+  db_password:
+    file: ./secretos/db_password
+
+volumes:
+  db-datos:
+  redis-datos:

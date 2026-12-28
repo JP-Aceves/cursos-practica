@@ -1,0 +1,16 @@
+rule_files: ["../reglas/slo.yml"]
+evaluation_interval: 1m
+tests:
+  - interval: 1m
+    input_series:
+      # 100 peticiones por minuto, de las que 3 tardan más de 500 ms
+      - series: 'http_request_duration_seconds_bucket{job="taquilla",instance="a",method="GET",route="/eventos",le="0.5"}'
+        values: "0+97x20"
+      - series: 'http_request_duration_seconds_count{job="taquilla",instance="a",method="GET",route="/eventos"}'
+        values: "0+100x20"
+    promql_expr_test:
+      - expr: round(job:slo_slow_requests_per_request:ratio_rate5m, 0.001)   # el redondeo evita comparar decimales de más
+        eval_time: 15m
+        exp_samples:
+          - labels: '{job="taquilla"}'
+            value: 0.03

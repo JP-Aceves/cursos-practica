@@ -1,0 +1,15 @@
+# El equipo A despliega Taquilla: solo desde su repositorio, solo en su namespace y sin objetos
+# de ámbito de clúster (ni Namespace, ni ClusterRole): el namespace lo crea el equipo de plataforma.
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: equipo-a
+  namespace: argocd
+spec:
+  description: Taquilla
+  sourceRepos:
+    - git://taquilla-git/taquilla-config.git
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: taquilla-dev
+  clusterResourceWhitelist: []

@@ -1,0 +1,6 @@
+{
+  "name": "npm-demo",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=99" }
+}

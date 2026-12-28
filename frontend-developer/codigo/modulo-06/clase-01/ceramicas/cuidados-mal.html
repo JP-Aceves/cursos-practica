@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Cuidados de la taza</title>
+  </head>
+  <body>
+    <main>
+      <h1>Cuidados de la taza</h1>
+      <div id="alternar" class="enlace">Ver cuidados</div>
+      <p id="cuidados" hidden>Lava a mano y no uses estropajo metálico.</p>
+    </main>
+    <script>
+      const alternar = document.getElementById("alternar");
+      const cuidados = document.getElementById("cuidados");
+      alternar.addEventListener("click", () => {
+        cuidados.hidden = !cuidados.hidden;
+      });
+    </script>
+  </body>
+</html>

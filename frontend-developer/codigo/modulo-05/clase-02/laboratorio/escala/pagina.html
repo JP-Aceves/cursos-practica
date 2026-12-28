@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="salida.css">
+<title>Escalas</title>
+</head>
+<body class="p-4">
+<div id="caja" class="@container w-[26rem]">
+  <p id="p" class="bg-slate-100 @sm:bg-sky-200 @md:bg-rose-200 sm:text-xl">Texto</p>
+</div>
+<pre id="r"></pre>
+<script>
+  const p = document.getElementById("p");
+  const s = getComputedStyle(p);
+  document.getElementById("r").textContent =
+    "ventana: " + innerWidth + " px\ncontenedor: " + document.getElementById("caja").clientWidth + " px\n" +
+    "fondo: " + s.backgroundColor + "\ntamaño de letra: " + s.fontSize;
+</script>
+</body>
+</html>

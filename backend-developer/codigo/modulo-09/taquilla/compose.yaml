@@ -1,0 +1,166 @@
+name: taquilla
+
+# Tres réplicas de la API detrás de nginx, un servicio externo simulado y la telemetría completa.
+# El worker del módulo 06 no está: este laboratorio no encola correos.
+x-api: &api
+  build:
+    context: .
+    target: runner
+  environment: &entorno
+    DATABASE_URL_FILE: /run/secrets/database_url
+    REDIS_URL: redis://redis-cache:6379
+    REDIS_DATOS_URL: redis://redis-datos:6379
+    SESIONES: redis
+    COOKIE_SEGURA: "false"
+    TRUST_PROXY: "1" # un proxy delante: nginx. Sin esto, req.ip sería siempre la IP de nginx
+    CUBO_MODO: ${CUBO_MODO:-apagado}
+    CUBO_ALMACEN: ${CUBO_ALMACEN:-redis}
+    CUBO_CAPACIDAD: ${CUBO_CAPACIDAD:-20}
+    CUBO_RECARGA: ${CUBO_RECARGA:-5}
+    EXTERNO_URL: http://externo:4000
+    EXTERNO_INTERRUPTOR: ${EXTERNO_INTERRUPTOR:-1}
+    METRICAS_ETIQUETA_URL: ${METRICAS_ETIQUETA_URL:-0}
+    OTEL_EXPORTER_OTLP_ENDPOINT: http://collector:4318
+    OTEL_NODE_RESOURCE_DETECTORS: env # sin host ni proceso: cada atributo del recurso acaba como etiqueta
+  secrets:
+    - database_url
+  depends_on:
+    db:
+      condition: service_healthy
+    redis-cache:
+      condition: service_healthy
+    redis-datos:
+      condition: service_healthy
+  healthcheck:
+    test: ["CMD", "node", "scripts/salud.ts"]
+    interval: 5s
+    timeout: 3s
+    retries: 10
+
+services:
+  api1:
+    <<: *api
+    environment:
+      <<: *entorno
+      OTEL_SERVICE_NAME: taquilla-api
+      OTEL_RESOURCE_ATTRIBUTES: service.instance.id=api1
+  api2:
+    <<: *api
+    environment:
+      <<: *entorno
+      OTEL_SERVICE_NAME: taquilla-api
+      OTEL_RESOURCE_ATTRIBUTES: service.instance.id=api2
+  api3:
+    <<: *api
+    environment:
+      <<: *entorno
+      OTEL_SERVICE_NAME: taquilla-api
+      OTEL_RESOURCE_ATTRIBUTES: service.instance.id=api3
+      RETRASO_MS: ${RETRASO_API3_MS:-0}
+
+  lb:
+    image: nginx:1.30
+    ports:
+      - "127.0.0.1:${PUERTO_LB:-8080}:80"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./nginx/metodo.conf:/etc/nginx/metodo.conf:ro
+    depends_on:
+      api1: { condition: service_healthy }
+      api2: { condition: service_healthy }
+      api3: { condition: service_healthy }
+
+  externo:
+    build:
+      context: .
+      target: runner
+    command: ["node", "servicio-simulado/servidor.ts"]
+    ports:
+      - "127.0.0.1:${PUERTO_EXTERNO:-4000}:4000"
+    environment:
+      FALLO: "0"
+      LATENCIA_MS: "20"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4000/contador').then(r=>process.exit(r.ok?0:1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: taquilla
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets:
+      - db_password
+    volumes:
+      - db-datos:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d taquilla"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis-cache:
+    image: redis:8
+    command: >
+      redis-server --maxmemory 100mb
+      --maxmemory-policy allkeys-lru --save ""
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis-datos:
+    image: redis:8
+    command: >
+      redis-server --appendonly yes
+      --maxmemory-policy noeviction
+    volumes:
+      - redis-datos:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  collector:
+    image: otel/opentelemetry-collector-contrib:0.165.0
+    command: ["--config=/etc/otelcol/collector.yaml"]
+    volumes:
+      - ./otel/collector.yaml:/etc/otelcol/collector.yaml:ro
+
+  jaeger:
+    image: jaegertracing/jaeger:2.22.0
+    ports:
+      - "127.0.0.1:${PUERTO_JAEGER:-16686}:16686"
+
+  prometheus:
+    image: prom/prometheus:v3.13.4
+    volumes:
+      - ./otel/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "127.0.0.1:${PUERTO_PROMETHEUS:-9090}:9090"
+
+  grafana:
+    image: grafana/grafana-oss:13.0.2
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Admin
+    volumes:
+      - ./grafana/datasources.yaml:/etc/grafana/provisioning/datasources/datasources.yaml:ro
+      - ./grafana/dashboards.yaml:/etc/grafana/provisioning/dashboards/dashboards.yaml:ro
+      - ./grafana/taquilla.json:/var/lib/grafana/dashboards/taquilla.json:ro
+    ports:
+      - "127.0.0.1:${PUERTO_GRAFANA:-3001}:3000"
+
+secrets:
+  database_url:
+    file: ./secretos/database_url
+  db_password:
+    file: ./secretos/db_password
+
+volumes:
+  db-datos:
+  redis-datos:

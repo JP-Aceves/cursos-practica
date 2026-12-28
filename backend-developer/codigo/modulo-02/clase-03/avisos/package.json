@@ -1,0 +1,12 @@
+{
+  "name": "avisos",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "imports": { "#lib/*": "./src/lib/*" },
+  "scripts": {
+    "start": "node --env-file=.env src/main.ts",
+    "dev": "node --env-file-if-exists=.env --watch src/main.ts",
+    "mostrar": "node -p \"process.env.PUERTO ?? 'sin PUERTO'\""
+  }
+}

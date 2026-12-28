@@ -1,0 +1,22 @@
+# El error clásico: un ClusterRoleBinding sobre un ClusterRole da esos permisos en todos los namespaces.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: desplegador-global
+rules:
+  - apiGroups: ["apps"]
+    resources: ["deployments"]
+    verbs: ["get", "list", "create", "delete"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: desplegador-a-global
+subjects:
+  - kind: ServiceAccount
+    name: desplegador
+    namespace: equipo-a
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: desplegador-global

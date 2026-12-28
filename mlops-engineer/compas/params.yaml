@@ -1,0 +1,10 @@
+datos:
+  hoy: "2026-06-29"
+  semanas_prueba: 4
+  plazo_dias: 30
+modelo:
+  max_iter: 80
+  learning_rate: 0.06
+  max_leaf_nodes: 15
+  min_samples_leaf: 200
+  semilla: 7

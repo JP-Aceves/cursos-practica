@@ -1,0 +1,12 @@
+{
+  "name": "paso-duradero",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "inngest": "^4.26.2"
+  },
+  "engines": {
+    "node": ">=26"
+  }
+}

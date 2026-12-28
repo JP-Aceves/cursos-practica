@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Cascada · caso 5 y herencia</title>
+  <style>
+    /* caso 5: una capa posterior gana a un ID de una capa anterior */
+    @layer base, tema;
+    @layer base { #c5 { color: red; } }
+    @layer tema { p.caso5 { color: blue; } }
+    /* caso 11: herencia */
+    .padre { color: red; border: 1px solid; }
+    a.rev { color: revert; }
+    a.ini { color: initial; }
+  </style>
+</head>
+<body>
+  <p id="c5" class="caso5">5</p>
+  <div class="padre"><p id="h1">hijo</p></div>
+  <a class="rev" id="rev" href="#">a</a><a class="ini" id="ini" href="#">b</a>
+</body>
+</html>

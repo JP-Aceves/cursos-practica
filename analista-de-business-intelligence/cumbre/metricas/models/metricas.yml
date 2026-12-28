@@ -1,0 +1,87 @@
+models:
+  - name: calendario
+    time_spine:
+      standard_granularity_column: fecha
+    columns:
+      - name: fecha
+        granularity: day
+
+  - name: ventas
+    semantic_model:
+      enabled: true
+      name: ventas
+    agg_time_dimension: fecha
+    columns:
+      - name: venta_id
+        entity: {type: primary, name: venta}
+      - name: tienda_id
+        entity: {type: foreign, name: tienda}
+      - name: fecha
+        granularity: day
+        dimension: {type: time}
+    metrics:
+      - name: ventas_brutas
+        label: Ventas brutas
+        description: Importe cobrado sin IVA, con el descuento ya restado.
+        type: simple
+        agg: sum
+        expr: importe
+      - name: pedidos
+        label: Pedidos
+        type: simple
+        agg: count_distinct
+        expr: pedido_id
+      - name: margen
+        label: Margen
+        type: simple
+        agg: sum
+        expr: margen
+
+  - name: devoluciones
+    semantic_model:
+      enabled: true
+      name: devoluciones
+    agg_time_dimension: fecha
+    columns:
+      - name: devolucion_id
+        entity: {type: primary, name: devolucion}
+      - name: tienda_id
+        entity: {type: foreign, name: tienda}
+      - name: fecha
+        granularity: day
+        dimension: {type: time}
+    metrics:
+      - name: importe_devuelto
+        label: Devuelto
+        type: simple
+        agg: sum
+        expr: importe
+
+  - name: tiendas
+    semantic_model:
+      enabled: true
+      name: tiendas
+    columns:
+      - name: tienda_id
+        entity: {type: primary, name: tienda}
+      - name: canal
+        dimension: {type: categorical}
+      - name: nombre
+        dimension: {type: categorical}
+      - name: comparable
+        dimension: {type: categorical}
+
+metrics:
+  - name: ventas_netas
+    label: Ventas netas
+    description: Ventas brutas menos lo devuelto en el mismo periodo.
+    type: derived
+    expr: ventas_brutas - importe_devuelto
+    input_metrics:
+      - name: ventas_brutas
+      - name: importe_devuelto
+  - name: ticket_medio
+    label: Ticket medio
+    type: ratio
+    numerator: ventas_brutas
+    denominator: pedidos

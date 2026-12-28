@@ -1,0 +1,13 @@
+@import "tailwindcss" source(none);
+@source "./pagina.html";
+
+@theme {
+  --color-marca-100: oklch(0.94 0.04 160);
+  --color-marca-600: oklch(0.55 0.15 160);
+  --font-titulo: ui-serif, Georgia, serif;
+  --radius-ficha: 0.875rem;
+}
+
+:root {
+  --color-superficie-raiz: oklch(0.99 0 0);
+}

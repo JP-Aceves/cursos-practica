@@ -1,0 +1,41 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: qos-garantizado
+  labels:
+    prueba: qos
+spec:
+  containers:
+    - name: c
+      image: localhost:5001/taquilla@sha256:74eb37e2749d5f69ca534f77ad7ab0dae7ccc7a7b2c0e408b6e607788f8dea34
+      command: ["sleep", "infinity"]
+      resources:
+        requests: {cpu: 100m, memory: 64Mi}
+        limits: {cpu: 100m, memory: 64Mi}
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: qos-explotable
+  labels:
+    prueba: qos
+spec:
+  containers:
+    - name: c
+      image: localhost:5001/taquilla@sha256:74eb37e2749d5f69ca534f77ad7ab0dae7ccc7a7b2c0e408b6e607788f8dea34
+      command: ["sleep", "infinity"]
+      resources:
+        requests: {cpu: 50m, memory: 64Mi}
+        limits: {memory: 128Mi}
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: qos-sinpedir
+  labels:
+    prueba: qos
+spec:
+  containers:
+    - name: c
+      image: localhost:5001/taquilla@sha256:74eb37e2749d5f69ca534f77ad7ab0dae7ccc7a7b2c0e408b6e607788f8dea34
+      command: ["sleep", "infinity"]

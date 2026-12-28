@@ -1,0 +1,35 @@
+// Solo para leer: el mismo pipeline en el formato declarativo de Jenkins. No se ejecutó (no hay Jenkins).
+pipeline {
+  agent { label 'linux' }
+  options { timeout(time: 15, unit: 'MINUTES') }
+  stages {
+    stage('Scripts') {
+      steps { sh 'bash operacion/calidad.sh' }
+    }
+    stage('Pruebas') {
+      matrix {
+        axes {
+          axis { name 'NODE'; values '24', '26' }
+        }
+        stages {
+          stage('npm') {
+            agent { docker { image "node:${NODE}-slim" } }
+            steps {
+              sh 'npm ci && npm run typecheck && npm test'
+            }
+          }
+        }
+      }
+    }
+    stage('Imagen') {
+      when { branch 'main' }
+      steps {
+        sh 'docker buildx build --target runner --provenance=mode=max --sbom=true --push -t "$REGISTRO/taquilla:$GIT_COMMIT" .'
+      }
+    }
+  }
+  post {
+    failure { echo 'main está en rojo: se para la línea' }
+    always  { cleanWs() }
+  }
+}

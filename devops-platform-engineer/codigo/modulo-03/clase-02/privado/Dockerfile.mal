@@ -1,0 +1,7 @@
+# Mal: el token entra por ARG y queda en el historial.
+FROM node:26-slim@sha256:e6bedef217677b276c591795e169840edd9096dbf13f29df8ef8d1856b8820bc
+WORKDIR /app
+ARG NPM_TOKEN
+RUN printf '@taquilla:registry=http://taquilla-privado:8080/\n//taquilla-privado:8080/:_authToken=%s\n' "$NPM_TOKEN" > /root/.npmrc \
+ && npm install --no-package-lock @taquilla/aviso \
+ && rm /root/.npmrc

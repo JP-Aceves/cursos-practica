@@ -1,0 +1,21 @@
+default_platform(:android)
+
+platform :android do
+  desc "Tests y paquete firmado"
+  lane :paquete do
+    gradle(task: "testDebugUnitTest")
+    gradle(task: "bundle", build_type: "Release")
+  end
+
+  desc "Sube el paquete a la pista interna de Google Play"
+  lane :interna do
+    paquete
+    upload_to_play_store(
+      track: "internal",
+      aab: "app/build/outputs/bundle/release/app-release.aab",
+      mapping: "app/build/outputs/mapping/release/mapping.txt",
+      json_key_data: ENV.fetch("PLAY_JSON"),
+      skip_upload_metadata: true, skip_upload_images: true, skip_upload_screenshots: true
+    )
+  end
+end

@@ -1,0 +1,8 @@
+{
+  "name": "paquete-demo",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./utils.js": "./utils.js"
+  }
+}

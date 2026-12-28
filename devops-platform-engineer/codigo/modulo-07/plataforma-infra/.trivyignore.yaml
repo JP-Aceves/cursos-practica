@@ -1,0 +1,24 @@
+# Hallazgos de Trivy que se aceptan a propósito. Cada uno dice por qué, solo vale en el fichero donde sale
+# (paths) y se revisa cuando cambie el motivo. Un identificador sin paths callaría el mismo fallo en otro módulo.
+misconfigurations:
+  - id: AWS-0053
+    paths: ["modules/servicio-ecs/main.tf"]
+    statement: "El balanceador es la entrada pública de Taquilla: tiene que ser alcanzable desde internet. Solo escucha en 80 (redirige) y 443."
+  - id: AWS-0104
+    paths: ["modules/servicio-ecs/main.tf", "modules/servidor-ec2/main.tf"]
+    statement: "Las tareas y el servidor de práctica salen por la NAT a direcciones de AWS que cambian (ECR, logs, secretos, Session Manager); el servidor, solo por 443. Se cierra con endpoints de VPC cuando haya presupuesto."
+  - id: AWS-0132
+    paths: ["aws/estado/main.tf", "modules/bucket-artefactos/main.tf"]
+    statement: "Cifrado AES256 gestionado por S3 en vez de una clave propia de KMS, que se cobra aparte. Se revisa con presupuesto."
+  - id: AWS-0095
+    paths: ["modules/alarmas-ecs/main.tf"]
+    statement: "Cifrar el tema exige una clave propia de KMS: con la clave gestionada por AWS para SNS, CloudWatch no puede publicar en él (SNS, Managing encryption keys). La clave se cobra y los avisos no llevan datos de clientes."
+  - id: AWS-0039
+    paths: ["modules/eks-auto/main.tf"]
+    statement: "Desde Kubernetes 1.28, EKS cifra todos los datos de la API, Secrets incluidos, con una clave propiedad de AWS y sin coste. Trivy pide una clave propia, que cuesta 1 USD al mes más peticiones (EKS, Default envelope encryption)."
+  - id: AWS-0040
+    paths: ["modules/eks-auto/main.tf"]
+    statement: "La API de EKS solo se abre a internet si se pasa mi_cidr (trivy.tfvars lo hace para que Trivy vea el módulo). Sin mi_cidr, la API es privada."
+  - id: AWS-0041
+    paths: ["modules/eks-auto/main.tf"]
+    statement: "Trivy marca cualquier CIDR público, también una sola IP: aquí es 203.0.113.7/32, de trivy.tfvars. La variable rechaza 0.0.0.0/0 y la prueba eks.tftest.hcl lo comprueba."

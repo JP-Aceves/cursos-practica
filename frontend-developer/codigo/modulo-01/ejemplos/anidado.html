@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Anidado</title>
+  <style>
+    .parcela {
+      padding: 1rem;
+      & h2 { color: green; }
+      &.libre { background: rgb(0, 128, 0); }
+      .ocupada { background: rgb(128, 0, 0); }
+      &__titulo { color: red; }
+    }
+    :where(.base) { color: purple; }
+  </style>
+</head>
+<body>
+  <article class="parcela libre" id="libre"><h2 id="h">Parcela 12</h2><p class="parcela__titulo" id="t">título</p></article>
+  <article class="parcela" id="otra"><p class="ocupada" id="ocu">ocupada dentro</p></article>
+  <article class="ocupada parcela" id="mismo">mismo elemento</article>
+</body>
+</html>

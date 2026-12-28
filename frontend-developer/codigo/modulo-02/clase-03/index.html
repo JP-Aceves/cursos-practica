@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Estantería</title>
+</head>
+<body>
+  <h1>Estantería</h1>
+  <p id="aviso"></p>
+  <ul id="lista"></ul>
+  <form id="alta">
+    <label>Título <input name="titulo" required></label>
+    <label>Páginas <input name="paginas" type="number" required></label>
+    <button>Añadir</button>
+  </form>
+  <dialog id="ayuda"><p>Ayuda de la estantería.</p><form method="dialog"><button>Cerrar</button></form></dialog>
+  <button type="button" id="abrir">Ayuda</button>
+  <pre id="registro"></pre>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

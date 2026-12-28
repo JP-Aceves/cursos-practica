@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Posición</title>
+  <style>
+    body { margin: 0; height: 3000px; }
+    .caja { height: 40px; background: #cfe3c8; }
+    #rel { position: relative; top: 10px; left: 20px; }
+    .marco { position: relative; margin-top: 20px; height: 100px; background: #eee; }
+    #abs { position: absolute; top: 5px; right: 5px; width: 30px; height: 30px; }
+    #fix { position: fixed; bottom: 0; left: 0; width: 60px; }
+    #stk { position: sticky; top: 0; }
+  </style>
+</head>
+<body>
+  <div class="caja" id="normal">normal</div>
+  <div class="caja" id="rel">relative</div>
+  <div class="marco" id="marco"><div class="caja" id="abs">abs</div></div>
+  <div class="caja" id="stk">sticky</div>
+  <div class="caja" id="fix">fixed</div>
+</body>
+</html>

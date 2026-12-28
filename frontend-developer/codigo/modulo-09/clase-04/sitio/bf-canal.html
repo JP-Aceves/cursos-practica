@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carrito</title>
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <h1>Carrito</h1>
+  <a href="otra.html">Ir a otra página</a>
+  <output id="estado">cargada</output>
+  <script>
+    function refrescarCarrito() {
+      document.querySelector('#estado').textContent = 'carrito refrescado';
+    }
+
+    const canal = new BroadcastChannel('carrito');
+
+  </script>
+</body>
+</html>

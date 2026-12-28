@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sala Brote</title>
+  <link rel="stylesheet" href="estilos.css">
+  <style>.aviso { padding: 2rem 1rem; background: #1c2b22; color: #fff; font-size: 1.5rem; }</style>
+</head>
+<body>
+  <header><strong>Sala Brote</strong><nav>Cartelera</nav></header>
+  <main>
+    <h1>Esta noche en la Sala Brote</h1>
+    <p>Concierto de cámara a las 20:30. Entradas en taquilla.</p>
+    <img src="img/sala-1280.jpg" width="1280" height="720" fetchpriority="high"
+         alt="Sala de conciertos vacía antes de la función">
+    <section class="programa">
+      <h2>Programa</h2>
+      <ol><li>Cuarteto n.º 14, Schubert</li><li>Quinteto con piano, Dvořák</li><li>Octeto, Mendelssohn</li></ol>
+    </section>
+    <section class="tarjetas">
+      <article class="tarjeta"><img src="img/butacas-1.jpg" width="480" height="320" loading="lazy" decoding="async" alt="Fila de butacas, vista 1"></article>
+      <article class="tarjeta"><img src="img/butacas-2.jpg" width="480" height="320" loading="lazy" decoding="async" alt="Fila de butacas, vista 2"></article>
+      <article class="tarjeta"><img src="img/butacas-3.jpg" width="480" height="320" loading="lazy" decoding="async" alt="Fila de butacas, vista 3"></article>
+    </section>
+  </main>
+  <script type="module">
+    setTimeout(() => {
+      const aviso = document.createElement('div');
+      aviso.className = 'aviso';
+      aviso.textContent = 'Usamos cookies para mejorar tu experiencia en la Sala Brote. Puedes aceptarlas todas, rechazarlas todas o elegir cuáles quieres, y cambiar tu decisión cuando quieras desde el pie de la página.';
+      document.body.prepend(aviso);
+    }, 1500);
+  </script>
+</body>
+</html>

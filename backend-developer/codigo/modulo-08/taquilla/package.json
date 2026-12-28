@@ -1,0 +1,51 @@
+{
+  "name": "taquilla",
+  "version": "6.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.7"
+  },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env --watch src/server.ts",
+    "dev:worker": "node --env-file-if-exists=.env --watch src/worker.ts",
+    "start": "node --env-file-if-exists=.env src/server.ts",
+    "worker": "node --env-file-if-exists=.env src/worker.ts",
+    "typecheck": "tsc --noEmit",
+    "migrar": "node --env-file-if-exists=.env scripts/migrar.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:cov": "vitest run --coverage",
+    "crear-admin": "node --env-file-if-exists=.env scripts/crear-admin.ts"
+  },
+  "dependencies": {
+    "bullmq": "^6.7.8",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^8.3.0",
+    "ioredis": "^6.0.0",
+    "pg": "^8.23.1",
+    "pino": "^10.4.0",
+    "pino-http": "^11.0.0",
+    "redis": "^6.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@testcontainers/postgresql": "^12.2.2",
+    "@testcontainers/redis": "^12.2.2",
+    "@types/cookie-parser": "^1.4.10",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.6",
+    "@types/pg": "^8.20.0",
+    "@types/supertest": "^7.2.1",
+    "@vitest/coverage-v8": "^5.1.1",
+    "nock": "^15.0.6",
+    "supertest": "^7.3.2",
+    "testcontainers": "^12.2.2",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.1"
+  }
+}

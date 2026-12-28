@@ -1,0 +1,22 @@
+info:
+  name: Primera página de eventos (200)
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{baseURL}}/eventos?limit=2"
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+    - expression: res.body.items.length
+      operator: eq
+      value: "2"
+    - expression: res.body.nextCursor
+      operator: isString
+
+settings:
+  encodeUrl: true

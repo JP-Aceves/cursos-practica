@@ -1,0 +1,14 @@
+# Guion de las medidas del módulo 09, con los nombres y puertos de las clases (proyecto taquilla).
+cfg() { curl -s -X POST "localhost:4000/config?$1" >/dev/null; }
+rec() { curl -s localhost:4000/contador; echo; }
+pedir30() { docker run --rm --network taquilla_default --entrypoint sh curlimages/curl:8.10.1 -c "for i in \$(seq 1 $1); do curl -s -o /dev/null -w '%{http_code} intentos=%header{x-intentos}
+' http://lb/externo/cotizacion; done" | sort | uniq -c; }
+levantar() { EXTERNO_INTERRUPTOR=$1 docker compose up -d --wait --force-recreate api1 api2 api3 >/dev/null 2>&1; docker compose restart lb >/dev/null 2>&1; sleep 2; }
+levantar 0
+echo "## externo con 30 % de fallos, 60 peticiones (código, intentos)"; cfg "fallo=0.3&reiniciar=1"; pedir30 60; echo -n "llegadas al externo: "; rec
+echo "## externo caído (fallo=1), SIN interruptor, 30 peticiones (código, intentos)"; cfg "fallo=1&reiniciar=1"; pedir30 30; echo -n "llegadas al externo: "; rec
+levantar 1
+echo "## externo caído (fallo=1), CON interruptor, 30 peticiones"; cfg "fallo=1&reiniciar=1"; pedir30 30; echo -n "llegadas al externo: "; rec
+echo "## el externo se recupera: fallo=0, pasan 6 s y se piden 6 más"; cfg "fallo=0&reiniciar=1"; sleep 6; pedir30 6; echo -n "llegadas al externo: "; rec
+echo "## externo lento: latencia 1000 ms con timeout de 300 ms, una petición"; cfg "fallo=0&latencia=1000&reiniciar=1"; sleep 6
+curl -s -o /dev/null -w "código %{http_code} en %{time_total} s\n" localhost:8080/externo/cotizacion; echo -n "llegadas al externo: "; rec; cfg "latencia=20"

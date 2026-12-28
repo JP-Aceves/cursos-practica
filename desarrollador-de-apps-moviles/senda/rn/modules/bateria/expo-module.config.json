@@ -1,0 +1,5 @@
+{
+  "platforms": ["android", "apple"],
+  "apple": { "modules": ["BateriaModule"] },
+  "android": { "modules": ["es.senda.bateria.BateriaModule"] }
+}

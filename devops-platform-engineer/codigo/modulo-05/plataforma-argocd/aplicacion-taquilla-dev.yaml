@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: taquilla-dev
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: equipo-a
+  source:
+    repoURL: git://taquilla-git/taquilla-config.git
+    targetRevision: main
+    path: apps/taquilla/overlays/dev
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: taquilla-dev
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

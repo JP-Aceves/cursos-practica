@@ -1,0 +1,25 @@
+openapi: 3.1.0
+info: { title: Cobros, version: 1.4.0 }
+paths:
+  /recibos/{id}:
+    get:
+      summary: Un recibo por su número
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: El recibo
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Recibo' }
+        '404': { description: No existe ese recibo }
+components:
+  schemas:
+    Recibo:
+      type: object
+      required: [id, hogar, estado, centimos]
+      properties:
+        id: { type: string }
+        hogar: { type: integer }
+        estado: { type: string, enum: [pendiente, cobrado, devuelto] }
+        centimos: { type: integer, description: Importe en céntimos }

@@ -1,0 +1,20 @@
+info:
+  name: Login con Set-Cookie
+  type: http
+  seq: 7
+
+http:
+  method: POST
+  url: "{{baseURL}}/login"
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "204"
+    - expression: res.headers["set-cookie"][0]
+      operator: contains
+      value: HttpOnly
+
+settings:
+  encodeUrl: true

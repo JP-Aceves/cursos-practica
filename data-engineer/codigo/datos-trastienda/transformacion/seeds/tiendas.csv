@@ -1,0 +1,11 @@
+tienda_id,nombre,tipo,ciudad,abierta_desde
+1,Madrid Centro,fisica,Madrid,2011-03-15
+2,Madrid Sur,fisica,Madrid,2016-09-01
+3,Barcelona Diagonal,fisica,Barcelona,2013-05-20
+4,Barcelona Poblenou,fisica,Barcelona,2019-10-11
+5,Valencia Turia,fisica,Valencia,2014-02-10
+6,Sevilla Nervión,fisica,Sevilla,2015-11-05
+7,Bilbao Abando,fisica,Bilbao,2018-04-23
+8,Zaragoza Delicias,fisica,Zaragoza,2020-06-30
+9,web,web,,2019-01-15
+10,app,app,,2022-03-01

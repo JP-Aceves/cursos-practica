@@ -1,0 +1,102 @@
+name: de-datos
+
+services:
+  almacen:
+    image: postgres:18
+    profiles: ["almacen"]
+    environment:
+      POSTGRES_USER: ${ALMACEN_USUARIO:-datos}
+      POSTGRES_PASSWORD: ${ALMACEN_CLAVE:-datos_prueba}
+      POSTGRES_DB: ${ALMACEN_BASE:-datos}
+    ports:
+      - "127.0.0.1:${ALMACEN_PUERTO:-47310}:5432"
+    volumes:
+      - almacen-datos:/var/lib/postgresql
+      - ./export:/export:ro
+      - ./sql:/sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  spark-maestro:
+    image: &imagen-spark apache/spark:4.2.1-scala2.13-java17-python3-ubuntu
+    profiles: ["spark"]
+    hostname: spark-maestro
+    environment: &entorno-spark
+      SPARK_NO_DAEMONIZE: "true"
+      SPARK_DAEMON_MEMORY: 256m
+    command: >
+      bash -c "mkdir -p /opt/spark/work-dir/eventos &&
+      exec /opt/spark/bin/spark-class org.apache.spark.deploy.master.Master --host spark-maestro"
+    ports:
+      - "127.0.0.1:${SPARK_UI_PUERTO:-47330}:4040"
+      - "127.0.0.1:${SPARK_MAESTRO_PUERTO:-47333}:8080"
+    volumes: &volumenes-spark
+      - ./spark/conf:/opt/spark/conf:ro
+      - ./spark/trabajos:/trabajos:ro
+      - ./export:/export:ro
+      - ./lake:/lake
+      - ivy:/opt/spark/work-dir
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080', timeout=3)"]
+      interval: 3s
+      timeout: 4s
+      retries: 30
+
+  spark-worker:
+    image: *imagen-spark
+    profiles: ["spark"]
+    depends_on:
+      spark-maestro:
+        condition: service_healthy
+    environment: *entorno-spark
+    command: >
+      /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker
+      spark://spark-maestro:7077 --cores 2 --memory 2g
+    volumes: *volumenes-spark
+
+  spark-historia:
+    image: *imagen-spark
+    profiles: ["spark"]
+    depends_on:
+      spark-maestro:
+        condition: service_healthy
+    environment: *entorno-spark
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.history.HistoryServer
+    ports:
+      - "127.0.0.1:${SPARK_HISTORIA_PUERTO:-47331}:18080"
+    volumes: *volumenes-spark
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:18080', timeout=3)"]
+      interval: 3s
+      timeout: 4s
+      retries: 30
+
+  spark-connect:
+    image: *imagen-spark
+    profiles: ["spark"]
+    depends_on:
+      spark-maestro:
+        condition: service_healthy
+    environment:
+      SPARK_NO_DAEMONIZE: "true"
+    command: >
+      /opt/spark/sbin/start-connect-server.sh --master local[2] --driver-memory 1g
+      --packages io.delta:delta-spark_2.13:4.4.1
+      --conf spark.sql.extensions=io.delta.sql.DeltaSparkSessionExtension
+      --conf spark.sql.catalog.spark_catalog=org.apache.spark.sql.delta.catalog.DeltaCatalog
+    ports:
+      - "127.0.0.1:${SPARK_CONNECT_PUERTO:-47332}:15002"
+    volumes: *volumenes-spark
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import socket; socket.create_connection(('127.0.0.1', 15002), timeout=3)"]
+      interval: 3s
+      timeout: 4s
+      retries: 60
+
+volumes:
+  almacen-datos:
+  ivy:
+    name: ${SPARK_IVY_VOLUMEN:-de-ivy}

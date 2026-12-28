@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resultados</title>
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <button id="pintar" type="button">Pintar 5.000 filas</button>
+  <button id="contar" type="button">Contar</button>
+  <output id="n">0</output>
+  <ul id="resultados"></ul>
+  <script type="module">
+    const euros = (centimos) =>
+      (centimos / 100).toLocaleString('es-ES', { style: 'currency', currency: 'EUR' });
+    const filas = Array.from({ length: 5000 }, (_, i) => ({ nombre: `Fila ${i + 1}`, precioCentimos: 990 + i }));
+
+    const cederHilo = () =>
+      globalThis.scheduler?.yield
+        ? scheduler.yield()
+        : new Promise((r) => setTimeout(r, 0));
+
+    async function pintarResultados(filas) {
+      const lista = document.querySelector('#resultados');
+      for (let i = 0; i < filas.length; i += 100) {
+        const lote = document.createDocumentFragment();
+        for (const fila of filas.slice(i, i + 100)) {
+          const li = document.createElement('li');
+          li.textContent = `${fila.nombre} · ${euros(fila.precioCentimos)}`;
+          lote.append(li);
+        }
+        lista.append(lote);
+        await cederHilo(); // aquí el navegador puede atender clics y pintar
+      }
+    }
+
+    document.querySelector('#pintar').addEventListener('click', () => pintarResultados(filas));
+
+    let cuenta = 0;
+    document.querySelector('#contar').addEventListener('click', () => {
+      document.querySelector('#n').textContent = String(++cuenta);
+    });
+
+    if (PerformanceObserver.supportedEntryTypes.includes('long-animation-frame')) {
+      new PerformanceObserver((lista) => {
+        for (const frame of lista.getEntries()) {
+          if (frame.blockingDuration < 100) continue;
+          const culpables = frame.scripts.map(
+            (s) => `${s.invoker} · ${s.sourceURL} · ${Math.round(s.duration)} ms`);
+          console.warn(`Bloqueo de ${Math.round(frame.blockingDuration)} ms`, culpables);
+        }
+      }).observe({ type: 'long-animation-frame', buffered: true });
+    }
+  </script>
+</body>
+</html>

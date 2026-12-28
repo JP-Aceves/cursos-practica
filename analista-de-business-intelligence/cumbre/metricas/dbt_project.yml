@@ -1,0 +1,9 @@
+name: metricas
+version: "1.0.0"
+profile: cumbre
+model-paths: ["models"]
+models:
+  metricas:
+    +materialized: view
+flags:
+  send_anonymous_usage_stats: false

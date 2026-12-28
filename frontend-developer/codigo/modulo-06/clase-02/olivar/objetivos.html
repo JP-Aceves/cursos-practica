@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Barra de iconos</title>
+    <style>
+      .barra { display: flex; gap: 0; }
+      .barra button { inline-size: 16px; block-size: 16px; padding: 0; border: 0; background: #ddd; }
+      .barra.grande button { min-inline-size: 24px; min-block-size: 24px; }
+      .barra.grande svg { inline-size: 16px; block-size: 16px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Barra de iconos</h1>
+      <div class="barra" id="pequena">
+        <button type="button" aria-label="Anterior"><svg width="16" height="16"><path d="M10 2 4 8l6 6" /></svg></button>
+        <button type="button" aria-label="Pausar"><svg width="16" height="16"><path d="M5 2v12M11 2v12" /></svg></button>
+        <button type="button" aria-label="Siguiente"><svg width="16" height="16"><path d="M6 2l6 6-6 6" /></svg></button>
+      </div>
+      <div class="barra grande" id="grande">
+        <button type="button" aria-label="Anterior"><svg width="16" height="16"><path d="M10 2 4 8l6 6" /></svg></button>
+        <button type="button" aria-label="Pausar"><svg width="16" height="16"><path d="M5 2v12M11 2v12" /></svg></button>
+        <button type="button" aria-label="Siguiente"><svg width="16" height="16"><path d="M6 2l6 6-6 6" /></svg></button>
+      </div>
+    </main>
+  </body>
+</html>

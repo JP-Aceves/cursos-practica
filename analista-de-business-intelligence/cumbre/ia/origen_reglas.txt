@@ -1,0 +1,16 @@
+Base PostgreSQL de Cumbre, una cadena de tiendas de montaña. Tablas:
+origen.tiendas(tienda_id, nombre, ciudad, zona, apertura)
+origen.productos(producto_id, nombre, categoria, precio, coste)
+origen.clientes(cliente_id, alta, ciudad, canal)
+origen.pedidos(pedido_id, momento, tienda_id, cliente_id)
+origen.lineas(pedido_id, linea, producto_id, unidades, precio, descuento)
+origen.devoluciones(devolucion_id, pedido_id, linea, fecha, unidades)
+origen.visitas(fecha, tienda_id, visitas)
+
+Definiciones de la casa:
+- lineas.precio lleva el 21 % de IVA dentro y es por unidad. lineas.descuento es una fracción: 0.15 es un 15 %.
+- Ventas brutas = suma de unidades * precio * (1 - descuento) / 1.21.
+- Ventas netas de un mes = ventas brutas del mes menos lo devuelto con fecha en ese mes.
+- Margen = ventas brutas menos unidades * coste. El coste no lleva IVA.
+- Ticket medio = ventas brutas / pedidos. Conversión = 100 * pedidos / visitas.
+- La tienda 7 es la web. Tiendas de siempre: las físicas abiertas antes de 2025 (1 a 5).

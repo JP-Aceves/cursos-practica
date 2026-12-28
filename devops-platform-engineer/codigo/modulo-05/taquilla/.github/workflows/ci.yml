@@ -1,0 +1,152 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# Nada por defecto: cada job pide justo lo que usa.
+permissions: {}
+
+# Un push nuevo a una pull request anula la ejecución vieja; en main no se anula ninguna.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  workflows:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # actionlint revisa los propios workflows, y con ShellCheck cada bloque run.
+      - run: docker run --rm -v "$PWD":/repo -w /repo rhysd/actionlint:1.7.12 -color
+
+  scripts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    env:
+      SHELLCHECK: shellcheck-v0.11.0.linux.x86_64.tar.xz
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # La imagen del runner trae ShellCheck 0.9.0; calidad.sh se escribió con la 0.11.
+      - name: Instalar ShellCheck 0.11.0 con su suma de control
+        run: |
+          curl -fsSLO "https://github.com/koalaman/shellcheck/releases/download/v0.11.0/$SHELLCHECK"
+          echo "8c3be12b05d5c177a04c29e3c78ce89ac86f1595681cab149b65b97c4e227198  $SHELLCHECK" | sha256sum -c -
+          tar -xJf "$SHELLCHECK"
+          sudo install -m 0755 shellcheck-v0.11.0/shellcheck /usr/local/bin/shellcheck
+      - run: shellcheck --version && jq --version
+      - run: bash operacion/calidad.sh
+
+  pruebas:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ["24", "26"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ matrix.node }}
+      # Se cachea ~/.npm, no node_modules. Si cambia package-lock.json, nace una clave nueva.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.npm
+          key: npm-${{ runner.os }}-node${{ matrix.node }}-${{ hashFiles('package-lock.json') }}
+          restore-keys: npm-${{ runner.os }}-node${{ matrix.node }}-
+      - run: npm ci
+      - run: npm run typecheck
+      # Testcontainers usa el Docker del runner (Backend Developer, módulo 08, clase 03).
+      - run: npm test
+
+  imagen:
+    needs: [workflows, scripts, pruebas]
+    if: github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+      attestations: write
+      artifact-metadata: write
+    outputs:
+      digest: ${{ steps.construir.outputs.digest }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - id: meta
+        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
+        with:
+          images: ghcr.io/${{ github.repository }}
+          tags: type=sha
+      # Prueba de humo antes de publicar: la imagen arranca y /health responde.
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          target: runner
+          load: true
+          tags: taquilla:ci
+      - name: Prueba de humo
+        run: |
+          docker run -d --name humo -p 3000:3000 -e DATABASE_URL=postgres://sin-uso taquilla:ci
+          curl -fsS --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:3000/health
+          docker rm -f humo
+      - id: construir
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          target: runner
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          provenance: mode=max
+          sbom: true
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      # La procedencia firmada por GitHub: la que se verifica con gh attestation verify.
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-name: ghcr.io/${{ github.repository }}
+          subject-digest: ${{ steps.construir.outputs.digest }}
+          push-to-registry: true
+
+  promover:
+    needs: imagen
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    environment: desarrollo
+    permissions:
+      contents: read
+    env:
+      DIGEST: ${{ needs.imagen.outputs.digest }}
+      IMAGEN: ghcr.io/${{ github.repository }}
+      CONFIG: https://x-access-token:${{ secrets.CONFIG_TOKEN }}@github.com/${{ github.repository_owner }}/taquilla-config.git
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # El token solo escribe en taquilla-config. La CI no toca el clúster: lo hace Argo CD.
+      - run: bash operacion/promover.sh "$CONFIG" "$IMAGEN" "$DIGEST" dev

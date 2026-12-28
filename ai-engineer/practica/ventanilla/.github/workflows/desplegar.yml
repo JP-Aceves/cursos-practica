@@ -1,0 +1,39 @@
+name: desplegar
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  id-token: write        # permite pedir la identidad de esta ejecución
+
+env:
+  REGION: europe-southwest1
+  IMAGEN: europe-southwest1-docker.pkg.dev/${{ vars.GCP_PROYECTO }}/ventanilla/api:${{ github.sha }}
+
+jobs:
+  nube:
+    runs-on: ubuntu-latest
+    environment: produccion
+    steps:
+      - uses: actions/checkout@v7
+      - uses: google-github-actions/auth@v3
+        with:
+          project_id: ${{ vars.GCP_PROYECTO }}
+          workload_identity_provider: ${{ vars.GCP_IDENTIDAD }}
+          service_account: ${{ vars.GCP_CUENTA }}
+      - uses: google-github-actions/setup-gcloud@v3
+      - name: Construir y probar que arranca
+        run: |
+          docker build -t "$IMAGEN" .
+          docker run -d --name prueba -p 8080:8080 -e VENTANILLA_CLAVE=prueba \
+            -e VENTANILLA_JWT_SECRETO=solo-para-ver-si-arranca-0123456789 \
+            -e VENTANILLA_AVISO_SECRETO=whsec_c29sby1wYXJhLXZlci1zaS1hcnJhbmNh "$IMAGEN"
+          for i in $(seq 20); do curl -sf localhost:8080/salud && exit 0; sleep 1; done
+          docker logs prueba; exit 1
+      - run: |
+          gcloud auth configure-docker "$REGION-docker.pkg.dev" --quiet
+          docker push "$IMAGEN"
+          gcloud run deploy ventanilla --image "$IMAGEN" --region "$REGION" \
+            --min-instances 0 --max-instances 3 --concurrency 40 \
+            --set-secrets VENTANILLA_CLAVE=ventanilla-clave:latest,VENTANILLA_JWT_SECRETO=ventanilla-jwt:latest,VENTANILLA_AVISO_SECRETO=ventanilla-avisos:latest,VENTANILLA_BD=ventanilla-bd:latest

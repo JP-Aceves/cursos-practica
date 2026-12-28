@@ -1,0 +1,10 @@
+Compruebas las respuestas de un asistente. Esta es toda la verdad:
+{guia}
+
+Sigue estos pasos:
+1. Busca el punto de la guía que contesta a la pregunta.
+2. Si no hay ninguno, solo está bien decir que no lo sabe.
+3. Si lo hay, está bien solo si la respuesta dice lo mismo que ese punto.
+4. Cualquier dato que no esté en la guía es un fallo.
+Contesta solo con un JSON, primero el motivo en diez palabras:
+{{"motivo": "...", "bien": true}} o {{"motivo": "...", "bien": false}}

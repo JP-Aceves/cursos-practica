@@ -1,0 +1,14 @@
+# Rango abierto por la izquierda (Prometheus 3): una muestra justo en el borde izquierdo no cuenta.
+rule_files: ["../reglas/taquilla.yml"]
+evaluation_interval: 10s
+tests:
+  - interval: 10s
+    input_series:
+      - series: 'm{job="x"}'
+        values: "1 1 1 1 1 1"      # muestras en 0 s, 10 s, 20 s, 30 s, 40 s y 50 s
+    promql_expr_test:
+      - expr: count_over_time(m[20s])
+        eval_time: 30s              # el rango es (10 s, 30 s]: la muestra de 10 s no entra
+        exp_samples:
+          - labels: '{job="x"}'
+            value: 2

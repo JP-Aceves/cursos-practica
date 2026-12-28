@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>CORS</title></head>
+<body><pre id="salida"></pre>
+<script type="module">
+const salida = document.querySelector("#salida");
+try {
+  await fetch("http://localhost:8706/lecturas.json");
+} catch (error) {
+  salida.textContent += "normal: " + error.name + ": " + error.message + "\n";
+}
+const opaca = await fetch("http://localhost:8706/lecturas.json", { mode: "no-cors" });
+salida.textContent += `no-cors: type=${opaca.type} status=${opaca.status}\n`;
+try {
+  await opaca.json();
+} catch (error) {
+  salida.textContent += "no-cors json(): " + error.name + "\n";
+}
+</script></body></html>

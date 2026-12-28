@@ -1,0 +1,50 @@
+# Cuándo salta cada alerta: 90 peticiones sanas por minuto y, desde el cambio, 10 errores más por minuto (un 10 %, burn rate de 100).
+rule_files: ["../reglas/slo.yml"]
+evaluation_interval: 1m
+tests:
+  - name: las dos alertas de pagina, con el cambio a los 361 minutos
+    interval: 1m
+    input_series:
+      - series: 'http_requests_total{job="taquilla",instance="a",method="GET",route="/eventos",code="200"}'
+        values: "0+90x421"
+      - series: 'http_requests_total{job="taquilla",instance="a",method="GET",route="/eventos",code="503"}'
+        values: "0x360 10+10x60"     # sin errores hasta el minuto 360; desde el 361, 10 por minuto
+    alert_rule_test:
+      - eval_time: 367m             # 7 minutos de errores: la ventana de una hora va en un 1,28 %, por debajo del 1,44 %
+        alertname: PresupuestoQuemaRapida
+        exp_alerts: []
+      - eval_time: 368m           # 8 minutos: 1,46 %
+        alertname: PresupuestoQuemaRapida
+        exp_alerts:
+          - exp_labels: {severity: page, job: taquilla}
+            exp_annotations:
+              summary: "Taquilla gasta el presupuesto de error a un ritmo de 14.4x (2 % del presupuesto en 1 hora)"
+              runbook: "runbooks/errores-5xx.md"
+      - eval_time: 378m             # la ventana de seis horas va en un 0,55 %, por debajo del 0,6 %
+        alertname: PresupuestoQuemaMedia
+        exp_alerts: []
+      - eval_time: 380m           # 0,61 %
+        alertname: PresupuestoQuemaMedia
+        exp_alerts:
+          - exp_labels: {severity: page, job: taquilla}
+            exp_annotations:
+              summary: "Taquilla gasta el presupuesto de error a un ritmo de 6x (5 % del presupuesto en 6 horas)"
+              runbook: "runbooks/errores-5xx.md"
+  - name: el ticket de la ventana larga, con el cambio a los 4.330 minutos
+    interval: 10m
+    input_series:
+      - series: 'http_requests_total{job="taquilla",instance="a",method="GET",route="/eventos",code="200"}'
+        values: "0+900x600"
+      - series: 'http_requests_total{job="taquilla",instance="a",method="GET",route="/eventos",code="503"}'
+        values: "0x432 100+100x100"
+    alert_rule_test:
+      - eval_time: 4350m
+        alertname: PresupuestoQuemaLenta
+        exp_alerts: []
+      - eval_time: 4360m
+        alertname: PresupuestoQuemaLenta
+        exp_alerts:
+          - exp_labels: {severity: ticket, job: taquilla}
+            exp_annotations:
+              summary: "Taquilla gasta el presupuesto de error a un ritmo de 1x (10 % del presupuesto en 3 días)"
+              runbook: "runbooks/errores-5xx.md"

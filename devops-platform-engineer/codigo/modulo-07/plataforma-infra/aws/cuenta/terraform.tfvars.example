@@ -1,0 +1,6 @@
+# Copia este fichero a terraform.tfvars y cambia los valores.
+responsable         = "tu-nombre"
+cuenta_id           = "111122223333"
+correos_presupuesto = ["tu-correo@example.com"]
+limite_mensual_usd  = 10
+# usuario_identity_center = "11111111-2222-3333-4444-555555555555"   # UserId, no el nombre

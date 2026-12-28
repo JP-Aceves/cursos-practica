@@ -1,0 +1,11 @@
+[Unit]
+Description=Comprobación de salud de los servicios de Taquilla
+
+[Service]
+Type=oneshot
+DynamicUser=yes
+StateDirectory=salud
+ExecStart=/usr/bin/flock -n -E 75 /var/lib/salud/salud.lock \
+  /opt/salud/salud.sh -f /opt/salud/servicios.json \
+  -o /var/lib/salud/ultimo.jsonl
+SuccessExitStatus=75

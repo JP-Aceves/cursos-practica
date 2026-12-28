@@ -1,0 +1,16 @@
+# docker compose up --build · la misma imagen que irá a la nube, con su base al lado
+services:
+  bd:
+    image: pgvector/pgvector:0.8.7-pg18-trixie
+    environment: {POSTGRES_PASSWORD: practica, POSTGRES_DB: ventanilla}
+    ports: ["5433:5432"]
+    healthcheck: {test: ["CMD", "pg_isready", "-U", "postgres"], interval: 3s, retries: 20}
+  api:
+    build: .
+    env_file: .env
+    environment:
+      VENTANILLA_BD: postgresql://postgres:practica@bd:5432/ventanilla
+      VENTANILLA_BASE_URL: http://host.docker.internal:8100
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    ports: ["8080:8080"]
+    depends_on: {bd: {condition: service_healthy}}

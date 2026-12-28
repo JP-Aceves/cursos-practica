@@ -1,0 +1,41 @@
+# Un hook: Helm lo ejecuta después de instalar o actualizar, cuando el resto ya está listo.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: migrar
+  annotations:
+    "helm.sh/hook": post-install,post-upgrade
+    "helm.sh/hook-delete-policy": before-hook-creation
+spec:
+  backoffLimit: 3
+  template:
+    spec:
+      automountServiceAccountToken: false
+      restartPolicy: OnFailure
+      containers:
+        - name: migrar
+          image: {{ include "taquilla.imagen" . }}
+          args: ["node", "scripts/migrar.ts"]
+          env:
+            - name: ESPERAR
+              value: postgres:5432
+            - name: ESPERAR_PLAZO
+              value: "90"
+            - name: DATABASE_URL_FILE
+              value: /run/secrets/taquilla/database_url
+          volumeMounts:
+            - name: secretos
+              mountPath: /run/secrets/taquilla
+              readOnly: true
+          securityContext:
+            runAsNonRoot: true
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+            seccompProfile:
+              type: RuntimeDefault
+      volumes:
+        - name: secretos
+          secret:
+            secretName: {{ .Values.existingSecret }}

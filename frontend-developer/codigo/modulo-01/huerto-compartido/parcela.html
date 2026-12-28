@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Parcela 12 · Huerto Compartido</title>
+  <link rel="stylesheet" href="css/huerto.css">
+</head>
+<body>
+  <header class="cabecera">
+    <a href="index.html">Huerto Compartido</a>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="parcelas.html">Parcelas</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main class="pagina">
+    <h1>Parcela 12</h1>
+    <form action="parcela.html" method="get">
+      <fieldset>
+        <legend>Reserva</legend>
+        <div class="campo">
+          <label for="nombre">Tu nombre</label>
+          <input id="nombre" name="nombre" type="text" required minlength="3" autocomplete="name">
+        </div>
+        <div class="campo">
+          <label for="correo">Correo electrónico</label>
+          <input id="correo" name="correo" type="email" required autocomplete="email">
+        </div>
+        <div class="campo">
+          <label for="codigo">Código del huerto (tres letras y dos cifras)</label>
+          <input id="codigo" name="codigo" type="text" pattern="[A-Z]{3}[0-9]{2}" required>
+        </div>
+      </fieldset>
+      <button type="submit">Reservar</button>
+    </form>
+    <button type="button" commandfor="anular" command="show-modal">Anular reserva</button>
+    <dialog id="anular" aria-labelledby="anular-titulo">
+      <h2 id="anular-titulo">¿Anular la reserva de la parcela 12?</h2>
+      <form method="dialog">
+        <button value="no" autofocus>Mantener</button>
+        <button value="si">Anular</button>
+      </form>
+    </dialog>
+  </main>
+</body>
+</html>

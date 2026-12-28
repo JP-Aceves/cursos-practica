@@ -1,0 +1,5 @@
+# /etc/systemd/system/terco.service: un servicio que ignora SIGTERM, para ver TimeoutStopSec
+[Service]
+Type=exec
+ExecStart=/bin/bash -c "trap \"\" TERM; echo arranco; while true; do sleep 1; done"
+TimeoutStopSec=4s

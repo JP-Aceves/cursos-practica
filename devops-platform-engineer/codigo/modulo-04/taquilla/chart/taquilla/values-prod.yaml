@@ -1,0 +1,8 @@
+api:
+  autoscaling:
+    minReplicas: 3
+    maxReplicas: 5
+postgres:
+  storage: 2Gi
+route:
+  host: taquilla.local

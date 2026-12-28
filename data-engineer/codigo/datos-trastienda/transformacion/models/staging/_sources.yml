@@ -1,0 +1,26 @@
+sources:
+  - name: raw
+    schema: raw
+    description: "Lo que dejó la ingesta en lake/raw/, visto como vistas de Parquet."
+    tables:
+      - name: ficheros_pedidos
+        config:
+          loaded_at_field: _cargado_en
+          freshness:
+            warn_after: {count: 26, period: hour}
+            error_after: {count: 50, period: hour}
+        columns:
+          - name: pedido_id
+            data_tests:
+              - not_null
+              - unique:
+                  config:
+                    severity: warn
+      - name: ficheros_lineas_pedido
+        config:
+          loaded_at_field: _cargado_en
+          freshness:
+            warn_after: {count: 26, period: hour}
+            error_after: {count: 50, period: hour}
+      - name: operativa_clientes
+      - name: operativa_productos

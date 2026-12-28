@@ -1,0 +1,151 @@
+# La pila de observabilidad de Taquilla. Versiones fijadas (comprobadas el 22 nov 2026).
+# Arranque: ../taquilla/scripts/generar-secretos.sh && docker compose up -d --wait
+name: observabilidad
+
+x-taquilla: &taquilla
+  image: taquilla:6.3.0
+  build:
+    context: ../taquilla
+    target: runner
+  environment: &entorno
+    DATABASE_URL_FILE: /run/secrets/database_url
+    REDIS_URL: redis://redis-cache:6379
+    REDIS_DATOS_URL: redis://redis-datos:6379
+    SESIONES: redis
+    COOKIE_SEGURA: "false"
+    FALLO_5XX: ${FALLO_5XX:-0}
+    RETRASO_MS: ${RETRASO_MS:-0}
+    # El generador de carga sale de una sola IP: sin esto, el límite por IP (300 por minuto) responde 429
+    LIMITE_GENERAL: "100000"
+  secrets: [database_url]
+  depends_on:
+    db: {condition: service_healthy}
+    redis-cache: {condition: service_healthy}
+    redis-datos: {condition: service_healthy}
+
+services:
+  api:
+    <<: *taquilla
+    environment:
+      <<: *entorno
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://alloy:4318
+      OTEL_SERVICE_NAME: taquilla-api
+    ports: ["127.0.0.1:3000:3000"]
+    healthcheck:
+      test: ["CMD", "node", "scripts/salud.ts"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    stop_grace_period: 10s
+    labels: {logs: taquilla}
+
+  worker:
+    <<: *taquilla
+    command: ["node", "src/worker.ts"]
+    stop_grace_period: 30s
+    labels: {logs: taquilla}
+
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: taquilla
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets: [db_password]
+    volumes: ["db-datos:/var/lib/postgresql"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d taquilla"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis-cache:
+    image: redis:8
+    command: redis-server --maxmemory 100mb --maxmemory-policy allkeys-lru --save ""
+    healthcheck: {test: ["CMD", "redis-cli", "ping"], interval: 5s, timeout: 3s, retries: 10}
+
+  redis-datos:
+    image: redis:8
+    command: redis-server --appendonly yes --maxmemory-policy noeviction
+    volumes: ["redis-datos:/data"]
+    healthcheck: {test: ["CMD", "redis-cli", "ping"], interval: 5s, timeout: 3s, retries: 10}
+
+  node-exporter:
+    image: prom/node-exporter:v1.13.1
+
+  prometheus:
+    image: prom/prometheus:v3.13.5
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.retention.time=2d
+      - --web.enable-lifecycle
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./prometheus/reglas:/etc/prometheus/reglas:ro
+      - prometheus-datos:/prometheus
+    ports: ["127.0.0.1:9090:9090"]
+
+  alertmanager:
+    image: prom/alertmanager:v0.35.0
+    command: [--config.file=/etc/alertmanager/alertmanager.yml, --storage.path=/alertmanager]
+    volumes: ["./alertmanager/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro"]
+    ports: ["127.0.0.1:9093:9093"]
+
+  receptor:
+    image: python:3.14-slim
+    command: ["python", "-u", "/receptor.py"]
+    volumes: ["./receptor/receptor.py:/receptor.py:ro"]
+
+  loki:
+    image: grafana/loki:3.7.10
+    command: [-config.file=/etc/loki/loki.yaml]
+    volumes: ["./loki/loki.yaml:/etc/loki/loki.yaml:ro", "loki-datos:/loki"]
+    ports: ["127.0.0.1:3100:3100"]
+
+  tempo:
+    image: grafana/tempo:3.1.1
+    command: [-target=all, -config.file=/etc/tempo.yaml]
+    volumes: ["./tempo/tempo.yaml:/etc/tempo.yaml:ro", "tempo-datos:/var/tempo"]
+    ports: ["127.0.0.1:3200:3200"]
+
+  alloy:
+    image: grafana/alloy:v1.22.0
+    command: [run, /etc/alloy/config.alloy, --storage.path=/var/lib/alloy/data, --server.http.listen-addr=0.0.0.0:12345]
+    volumes:
+      - ./alloy/config.alloy:/etc/alloy/config.alloy:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    ports: ["127.0.0.1:12345:12345"]
+
+  grafana:
+    image: grafana/grafana:13.3.1
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD__FILE: /run/secrets/grafana_admin
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+    secrets: [grafana_admin]
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/paneles:/var/lib/grafana/paneles:ro
+      - grafana-datos:/var/lib/grafana
+    ports: ["127.0.0.1:3001:3000"]
+
+  carga:
+    image: python:3.14-slim
+    profiles: ["carga"]
+    command: ["python", "-u", "/carga.py"]
+    environment:
+      URL: http://api:3000
+      PETICIONES_POR_SEGUNDO: ${PPS:-10}
+    volumes: ["./carga/carga.py:/carga.py:ro"]
+    depends_on: {api: {condition: service_healthy}}
+
+secrets:
+  database_url: {file: ../taquilla/secretos/database_url}
+  db_password: {file: ../taquilla/secretos/db_password}
+  grafana_admin: {file: ../taquilla/secretos/grafana_admin}
+
+volumes:
+  db-datos:
+  redis-datos:
+  prometheus-datos:
+  loki-datos:
+  tempo-datos:
+  grafana-datos:

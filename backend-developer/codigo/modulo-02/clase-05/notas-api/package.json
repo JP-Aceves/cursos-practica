@@ -1,0 +1,17 @@
+{
+  "name": "notas-api",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "imports": { "#lib/*": "./src/lib/*" },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env --watch src/server.ts",
+    "start": "node --permission --allow-fs-read=. --allow-fs-write=data --allow-net --env-file=.env src/server.ts",
+    "test": "node --test --test-reporter=tap",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^26.0.0",
+    "typescript": "^7.0.2"
+  }
+}

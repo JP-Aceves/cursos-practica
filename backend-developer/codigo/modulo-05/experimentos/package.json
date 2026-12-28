@@ -1,0 +1,17 @@
+{
+  "name": "experimentos-m05",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test --test-reporter=tap"
+  },
+  "dependencies": {
+    "jose": "^6.2.12",
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "typescript": "^7.0.2",
+    "@types/express": "^5.0.6"
+  }
+}

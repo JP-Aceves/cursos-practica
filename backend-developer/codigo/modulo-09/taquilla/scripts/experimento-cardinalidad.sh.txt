@@ -1,0 +1,9 @@
+# Guion de las medidas del módulo 09, con los nombres y puertos de las clases (proyecto taquilla).
+for v in 0 1; do
+  METRICAS_ETIQUETA_URL=$v docker compose up -d --wait --force-recreate api1 api2 api3 prometheus collector >/dev/null 2>&1
+  docker compose restart lb >/dev/null 2>&1; sleep 2; docker exec taquilla-redis-cache-1 redis-cli flushall >/dev/null
+  docker run --rm --network taquilla_default --entrypoint sh curlimages/curl:8.10.1 -c 'for i in $(seq 1 200); do curl -s -o /dev/null http://lb/eventos/$i; done'
+  sleep 14
+  echo "## METRICAS_ETIQUETA_URL=$v, tras 200 peticiones a /eventos/1 ... /eventos/200"
+  for qq in 'count(count by (route) (taquilla_peticiones_total))' 'count(taquilla_peticiones_total)' 'count({__name__=~"taquilla_.*"})'; do echo -n "  $qq -> "; curl -s localhost:9090/api/v1/query --data-urlencode "query=$qq" | python3 -c "import sys,json;print(json.load(sys.stdin)['data']['result'][0]['value'][1])"; done
+done

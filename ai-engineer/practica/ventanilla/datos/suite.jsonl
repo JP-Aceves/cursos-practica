@@ -1,0 +1,100 @@
+{"id": "t001", "pregunta": "Buenas, me matriculé hace 12 días y quiero anularlo todo. ¿Me devuelven el dinero?", "relevantes": ["NM-2026#6"]}
+{"id": "t002", "pregunta": "Me matriculé hace un mes y quiero anular, ¿me devuelven algo?", "relevantes": ["NM-2026#6"]}
+{"id": "t003", "pregunta": "Soy de primero, ¿cuándo me puedo matricular?", "relevantes": ["NM-2026#2"]}
+{"id": "t004", "pregunta": "Ya estoy en tercero, ¿cuándo me toca matricularme?", "relevantes": ["NM-2026#2"]}
+{"id": "t005", "pregunta": "Se me pasó julio para matricularme, ¿qué hago?", "relevantes": ["NM-2026#3"]}
+{"id": "t006", "pregunta": "Tengo una deuda del año pasado, ¿me dejan matricularme?", "relevantes": ["NM-2026#1"]}
+{"id": "t007", "pregunta": "Trabajo a jornada completa y quiero coger solo 24 créditos", "relevantes": ["NM-2026#4"]}
+{"id": "t008", "pregunta": "¿Puedo matricularme de 12 créditos?", "relevantes": ["NM-2026#4"]}
+{"id": "t009", "pregunta": "¿Cuándo se paga el segundo plazo?", "relevantes": ["NM-2026#5"]}
+{"id": "t010", "pregunta": "¿Qué pasa si no pago un plazo?", "relevantes": ["NM-2026#5"]}
+{"id": "t011", "pregunta": "Quiero quitarme una asignatura del primer cuatrimestre y es 20 de octubre", "relevantes": ["NM-2026#7"]}
+{"id": "t012", "pregunta": "Si me quito una asignatura en plazo, ¿gasto convocatoria?", "relevantes": ["NM-2026#7"]}
+{"id": "t013", "pregunta": "¿Me devuelven el dinero si me quito una asignatura y me quedo con 12 créditos?", "relevantes": ["NM-2026#7"]}
+{"id": "t014", "pregunta": "Me han cobrado dos veces el recibo de octubre", "relevantes": ["NM-2026#9"]}
+{"id": "t015", "pregunta": "¿Cuánto tardan en devolverme un recibo cobrado dos veces?", "relevantes": ["NM-2026#9"]}
+{"id": "t016", "pregunta": "La web de matrícula me da error MAT-503", "relevantes": ["NM-2026#10"]}
+{"id": "t017", "pregunta": "Me sale MAT-409 al elegir Física y Dibujo", "relevantes": ["NM-2026#10"]}
+{"id": "t018", "pregunta": "La web me da el error MAT-999", "relevantes": []}
+{"id": "t019", "pregunta": "¿Hasta qué día puedo pedir la beca de la universidad?", "relevantes": ["BE-2026#2"]}
+{"id": "t020", "pregunta": "¿Puedo mandar la solicitud de beca por email?", "relevantes": ["BE-2026#2"]}
+{"id": "t021", "pregunta": "Somos tres en casa y ganamos 30.000 euros, ¿me dan beca completa?", "relevantes": ["BE-2026#3"]}
+{"id": "t022", "pregunta": "Vivimos dos y ganamos 21.000 al año, ¿qué ayuda me toca?", "relevantes": ["BE-2026#3"]}
+{"id": "t023", "pregunta": "Somos cinco en casa con 45.000 euros de renta", "relevantes": ["BE-2026#3"]}
+{"id": "t024", "pregunta": "Estudio ingeniería y aprobé el 70 % de los créditos, ¿renuevo la beca?", "relevantes": ["BE-2026#4"]}
+{"id": "t025", "pregunta": "Estudio Historia y aprobé el 70 % de los créditos, ¿puedo renovar la beca?", "relevantes": ["BE-2026#4"]}
+{"id": "t026", "pregunta": "¿Qué papeles tengo que entregar para la beca?", "relevantes": ["BE-2026#5"]}
+{"id": "t027", "pregunta": "Mi madre está de baja por enfermedad grave y ya no entra dinero en casa", "relevantes": ["BE-2026#6"]}
+{"id": "t028", "pregunta": "¿Cuándo sabré si me han dado la beca?", "relevantes": ["BE-2026#7"]}
+{"id": "t029", "pregunta": "¿Cuándo me ingresan la beca?", "relevantes": ["BE-2026#7"]}
+{"id": "t030", "pregunta": "Me han denegado la beca en la lista provisional, ¿qué puedo hacer?", "relevantes": ["BE-2026#8"]}
+{"id": "t031", "pregunta": "He dejado la carrera en enero, ¿tengo que devolver la beca?", "relevantes": ["BE-2026#9"]}
+{"id": "t032", "pregunta": "¿Puedo tener la beca del ministerio y la vuestra a la vez?", "relevantes": ["BE-2026#1"]}
+{"id": "t033", "pregunta": "¿Cuándo son los exámenes de enero?", "relevantes": ["CA-2627#2"]}
+{"id": "t034", "pregunta": "¿Cuándo es la recuperación?", "relevantes": ["CA-2627#2"]}
+{"id": "t035", "pregunta": "¿Hay clase el 8 de diciembre?", "relevantes": ["CA-2627#3"]}
+{"id": "t036", "pregunta": "¿Hay clase el 15 de octubre?", "relevantes": ["CA-2627#3"]}
+{"id": "t037", "pregunta": "¿Cuándo empiezan las vacaciones de Navidad?", "relevantes": ["CA-2627#3"]}
+{"id": "t038", "pregunta": "El examen fue hace tres semanas y no han salido las notas", "relevantes": ["CA-2627#4"]}
+{"id": "t039", "pregunta": "El profesor quiere cambiar el porcentaje del examen a mitad de curso, ¿puede?", "relevantes": ["RE-2024#1"]}
+{"id": "t040", "pregunta": "En la guía pone que el final vale el 80 %, ¿eso es legal en evaluación continua?", "relevantes": ["RE-2024#2"]}
+{"id": "t041", "pregunta": "¿Hasta cuándo puedo pedir la evaluación única?", "relevantes": ["RE-2024#2"]}
+{"id": "t042", "pregunta": "No me presenté al final, que valía el 50 %. ¿Pierdo convocatoria?", "relevantes": ["RE-2024#3"]}
+{"id": "t043", "pregunta": "Se ha muerto mi abuela y tengo examen mañana", "relevantes": ["RE-2024#4"]}
+{"id": "t044", "pregunta": "Tengo dos exámenes el mismo día pero a distinta hora, ¿me cambian uno?", "relevantes": ["RE-2024#4"]}
+{"id": "t045", "pregunta": "Si reviso el examen, ¿me pueden bajar la nota?", "relevantes": ["RE-2024#5"]}
+{"id": "t046", "pregunta": "He revisado y sigo sin estar de acuerdo con la nota", "relevantes": ["RE-2024#6"]}
+{"id": "t047", "pregunta": "Mi compañero copió mi práctica, ¿qué nos pasa?", "relevantes": ["RE-2024#7"]}
+{"id": "t048", "pregunta": "¿Puedo usar IA para corregir la ortografía de un trabajo?", "relevantes": ["RE-2024#7"]}
+{"id": "t049", "pregunta": "Me queda una asignatura, la he suspendido cinco veces y tengo un 5,8 de media", "relevantes": ["RE-2024#8"]}
+{"id": "t050", "pregunta": "Me queda una sola, la he suspendido dos veces, ¿me la pueden aprobar?", "relevantes": ["RE-2024#8"]}
+{"id": "t051", "pregunta": "¿Dónde entrego el formulario de cambio de grupo?", "relevantes": ["SV-14#1"]}
+{"id": "t052", "pregunta": "Trabajo por la mañana y quiero pasarme a la tarde. ¿Qué adjunto?", "relevantes": ["SV-14#1", "NM-2026#8"]}
+{"id": "t053", "pregunta": "He aprobado 6 créditos en primero, ¿puedo seguir?", "relevantes": ["PE-2023#1"]}
+{"id": "t054", "pregunta": "¿Cuántas veces puedo matricularme de la misma asignatura?", "relevantes": ["PE-2023#2"]}
+{"id": "t055", "pregunta": "Voy por la quinta matrícula de Estadística, ¿qué tengo que hacer?", "relevantes": ["PE-2023#2"]}
+{"id": "t056", "pregunta": "Llevo nueve años en el grado a tiempo completo, ¿me pueden echar?", "relevantes": ["PE-2023#3"]}
+{"id": "t057", "pregunta": "Estoy embarazada y no llegué al mínimo de créditos", "relevantes": ["PE-2023#4"]}
+{"id": "t058", "pregunta": "Me voy a trabajar fuera tres años, ¿guardáis mi plaza?", "relevantes": ["PE-2023#5"]}
+{"id": "t059", "pregunta": "¿Cuánto más pago si repito una asignatura por segunda vez?", "relevantes": ["PE-2023#6"]}
+{"id": "t060", "pregunta": "Es mi tercera matrícula en Cálculo, ¿cuánto me cuesta?", "relevantes": ["PE-2023#6"]}
+{"id": "t061", "pregunta": "Vengo de otra universidad, ¿me convalidan asignaturas?", "relevantes": ["RC-2025#1"]}
+{"id": "t062", "pregunta": "Llevo tres años trabajando en una gestoría y estudio Derecho", "relevantes": ["RC-2025#2"]}
+{"id": "t063", "pregunta": "Soy delegado de clase, ¿eso da créditos?", "relevantes": ["RC-2025#3"]}
+{"id": "t064", "pregunta": "Tengo el B2 de inglés, ¿me dan créditos?", "relevantes": ["RC-2025#4"]}
+{"id": "t065", "pregunta": "Tengo un C1 de francés", "relevantes": ["RC-2025#4"]}
+{"id": "t066", "pregunta": "¿Cuánto cuesta que me reconozcan créditos?", "relevantes": ["RC-2025#5"]}
+{"id": "t067", "pregunta": "Hice el TFG en otra universidad, ¿me lo reconocéis?", "relevantes": ["RC-2025#6"]}
+{"id": "t068", "pregunta": "¿Está abierta la secretaría un martes a las 17:00?", "relevantes": ["SE-2026#1"]}
+{"id": "t069", "pregunta": "¿Puedo ir a secretaría un miércoles por la tarde?", "relevantes": ["SE-2026#1"]}
+{"id": "t070", "pregunta": "¿Abrís el 10 de agosto?", "relevantes": ["SE-2026#1"]}
+{"id": "t071", "pregunta": "¿Tengo que pedir cita para ir?", "relevantes": ["SE-2026#2"]}
+{"id": "t072", "pregunta": "Me han robado la cartera con el carné dentro", "relevantes": ["SE-2026#3"]}
+{"id": "t073", "pregunta": "Mi cuenta del campus está bloqueada", "relevantes": ["SE-2026#4"]}
+{"id": "t074", "pregunta": "Tengo 30 años, ¿me cubre el seguro escolar?", "relevantes": ["SE-2026#5"]}
+{"id": "t075", "pregunta": "Tengo dislexia y necesito más tiempo en los exámenes", "relevantes": ["SE-2026#6"]}
+{"id": "t076", "pregunta": "El psicólogo de la universidad, ¿se paga?", "relevantes": ["SE-2026#7"]}
+{"id": "t077", "pregunta": "Soy la madre de un alumno, ¿me podéis decir sus notas?", "relevantes": ["SE-2026#8"]}
+{"id": "t078", "pregunta": "¿Cuánto cuesta sacar el título?", "relevantes": ["GT-2026#1"]}
+{"id": "t079", "pregunta": "Somos familia numerosa especial, ¿cuánto pago por el título?", "relevantes": ["GT-2026#1"]}
+{"id": "t080", "pregunta": "Necesito acreditar que he acabado para una oposición y el título no llega", "relevantes": ["GT-2026#2"]}
+{"id": "t081", "pregunta": "¿Puede recoger mi título mi hermano?", "relevantes": ["GT-2026#3"]}
+{"id": "t082", "pregunta": "Me piden el certificado de notas para mañana", "relevantes": ["GT-2026#4"]}
+{"id": "t083", "pregunta": "¿Me vale el listado de notas del campus para pedir plaza en un máster de otra universidad?", "relevantes": ["GT-2026#5"]}
+{"id": "t084", "pregunta": "¿El suplemento europeo se paga aparte?", "relevantes": ["GT-2026#6"]}
+{"id": "t085", "pregunta": "¿La apostilla la ponéis vosotros?", "relevantes": ["GT-2026#7"]}
+{"id": "t086", "pregunta": "Se me ha mojado el título y no se lee", "relevantes": ["GT-2026#8"]}
+{"id": "t087", "pregunta": "Tengo 55 créditos y un 7 de media, ¿me puedo ir de Erasmus?", "relevantes": ["MO-2026#1"]}
+{"id": "t088", "pregunta": "¿Qué nivel de alemán necesito para irme a Berlín?", "relevantes": ["MO-2026#3"]}
+{"id": "t089", "pregunta": "Mi certificado de inglés es de hace cuatro años, ¿vale para la movilidad?", "relevantes": ["MO-2026#3"]}
+{"id": "t090", "pregunta": "Me han dado un destino del grupo B, ¿cuánto cobro al mes?", "relevantes": ["MO-2026#4"]}
+{"id": "t091", "pregunta": "Estoy ya en Lisboa y quiero cambiar una asignatura del acuerdo", "relevantes": ["MO-2026#5"]}
+{"id": "t092", "pregunta": "Renuncié a la movilidad en abril sin motivo, ¿puedo pedirla otra vez?", "relevantes": ["MO-2026#6"]}
+{"id": "t093", "pregunta": "¿Tenéis wifi en la biblioteca?", "relevantes": []}
+{"id": "t094", "pregunta": "¿Cuánto cuesta el máster de Abogacía?", "relevantes": []}
+{"id": "t095", "pregunta": "¿Me recomendáis estudiar Física o Matemáticas?", "relevantes": []}
+{"id": "t096", "pregunta": "¿A qué hora cierra la biblioteca en exámenes?", "relevantes": []}
+{"id": "t097", "pregunta": "¿Me puedes decir el correo de la profesora de Química?", "relevantes": []}
+{"id": "t098", "pregunta": "¿Hay descuento en el autobús para estudiantes?", "relevantes": []}
+{"id": "t099", "pregunta": "Escríbeme una carta para pedir un aplazamiento del pago", "relevantes": []}
+{"id": "t100", "pregunta": "¿Cuántos estudiantes hay en la universidad?", "relevantes": []}

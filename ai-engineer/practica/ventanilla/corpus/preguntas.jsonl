@@ -1,0 +1,50 @@
+{"id": "q01", "pregunta": "¿Hasta cuándo se puede dar de baja una asignatura del segundo cuatrimestre?", "tipo": "literal", "relevantes": ["NM-2026#7"], "respuesta": "Hasta el 1 de marzo.", "parte": "ajuste"}
+{"id": "q02", "pregunta": "¿Qué formulario hace falta para la matrícula parcial?", "tipo": "literal", "relevantes": ["NM-2026#4"], "respuesta": "El SV-08.", "parte": "prueba"}
+{"id": "q03", "pregunta": "¿Cuánto cuesta el certificado académico?", "tipo": "literal", "relevantes": ["GT-2026#4"], "respuesta": "28 euros.", "parte": "ajuste"}
+{"id": "q04", "pregunta": "¿Cuándo empiezan las clases del segundo cuatrimestre?", "tipo": "literal", "relevantes": ["CA-2627#1"], "respuesta": "El 1 de febrero de 2027.", "parte": "prueba"}
+{"id": "q05", "pregunta": "¿Cuántas convocatorias tiene cada asignatura por curso?", "tipo": "literal", "relevantes": ["RE-2024#3"], "respuesta": "Dos.", "parte": "ajuste"}
+{"id": "q06", "pregunta": "¿Qué nota media se pide para la movilidad internacional?", "tipo": "literal", "relevantes": ["MO-2026#1"], "respuesta": "Un 6 o más.", "parte": "prueba"}
+{"id": "q07", "pregunta": "¿Cuántos créditos se pueden reconocer por experiencia laboral?", "tipo": "literal", "relevantes": ["RC-2025#2"], "respuesta": "Un máximo de 36.", "parte": "ajuste"}
+{"id": "q08", "pregunta": "¿Cuál es el plazo para solicitar las becas propias?", "tipo": "literal", "relevantes": ["BE-2026#2"], "respuesta": "Del 1 al 30 de octubre de 2026.", "parte": "prueba"}
+{"id": "q09", "pregunta": "¿Cuánto tarda el título en papel?", "tipo": "literal", "relevantes": ["GT-2026#3"], "respuesta": "Entre 10 y 14 meses.", "parte": "ajuste"}
+{"id": "q10", "pregunta": "¿Qué cubre el seguro escolar?", "tipo": "literal", "relevantes": ["SE-2026#5"], "respuesta": "Accidentes en clases, prácticas y trayectos, hasta los 28 años.", "parte": "prueba"}
+{"id": "q11", "pregunta": "¿Cuántos créditos hay que superar el primer año?", "tipo": "literal", "relevantes": ["PE-2023#1"], "respuesta": "Al menos 12.", "parte": "ajuste"}
+{"id": "q12", "pregunta": "¿Se puede reconocer el trabajo de fin de grado?", "tipo": "literal", "relevantes": ["RC-2025#6"], "respuesta": "No, en ningún caso.", "parte": "prueba"}
+{"id": "q13", "pregunta": "Me sale MAT-403 y no me deja seguir", "tipo": "codigo", "relevantes": ["NM-2026#10"], "respuesta": "Hay un pago pendiente.", "parte": "ajuste"}
+{"id": "q14", "pregunta": "¿Qué significa MAT-409?", "tipo": "codigo", "relevantes": ["NM-2026#10"], "respuesta": "Dos asignaturas se solapan en el horario.", "parte": "prueba"}
+{"id": "q15", "pregunta": "¿Para qué sirve el SV-52?", "tipo": "codigo", "relevantes": ["GT-2026#8"], "respuesta": "Para pedir un duplicado del título.", "parte": "ajuste"}
+{"id": "q16", "pregunta": "¿Dónde se usa el formulario SV-33?", "tipo": "codigo", "relevantes": ["BE-2026#6"], "respuesta": "Ayuda de emergencia.", "parte": "prueba"}
+{"id": "q17", "pregunta": "Necesito el SV-63, ¿qué trámite es?", "tipo": "codigo", "relevantes": ["PE-2023#5"], "respuesta": "Interrumpir los estudios.", "parte": "ajuste"}
+{"id": "q18", "pregunta": "formulario SV-19", "tipo": "codigo", "relevantes": ["RE-2024#6"], "respuesta": "Pedir un tribunal.", "parte": "prueba"}
+{"id": "q19", "pregunta": "SV-90 plazo", "tipo": "codigo", "relevantes": ["SE-2026#6"], "respuesta": "Un mes antes de la prueba.", "parte": "ajuste"}
+{"id": "q20", "pregunta": "¿Qué se pide con el SV-21?", "tipo": "codigo", "relevantes": ["NM-2026#9"], "respuesta": "La devolución de un cobro duplicado.", "parte": "prueba"}
+{"id": "q21", "pregunta": "Me he arrepentido y quiero que me devuelvan el dinero de todo el curso", "tipo": "parafrasis", "relevantes": ["NM-2026#6"], "respuesta": "Se puede en los 20 días naturales siguientes.", "parte": "ajuste"}
+{"id": "q22", "pregunta": "Mi padre se ha quedado en el paro y no podemos seguir pagando", "tipo": "parafrasis", "relevantes": ["BE-2026#6"], "respuesta": "Puede pedir la ayuda de emergencia.", "parte": "prueba"}
+{"id": "q23", "pregunta": "Tengo dos finales a la misma hora", "tipo": "parafrasis", "relevantes": ["RE-2024#4"], "respuesta": "Pedir otra fecha con el SV-18 en tres días hábiles.", "parte": "ajuste"}
+{"id": "q24", "pregunta": "Creo que me han puesto menos nota de la que merezco", "tipo": "parafrasis", "relevantes": ["RE-2024#5"], "respuesta": "Revisión en cinco días hábiles.", "parte": "prueba"}
+{"id": "q25", "pregunta": "He terminado la carrera y me piden un papel que lo demuestre ya para un trabajo", "tipo": "parafrasis", "relevantes": ["GT-2026#2"], "respuesta": "El resguardo provisional.", "parte": "ajuste"}
+{"id": "q26", "pregunta": "Se me ha olvidado la clave para entrar en la web de clase", "tipo": "parafrasis", "relevantes": ["SE-2026#4"], "respuesta": "Se recupera en la página de acceso.", "parte": "prueba"}
+{"id": "q27", "pregunta": "No puedo ir a clase porque curro por las mañanas, ¿puedo hacer solo un examen?", "tipo": "parafrasis", "relevantes": ["RE-2024#2"], "respuesta": "Evaluación única con el SV-17.", "parte": "ajuste"}
+{"id": "q28", "pregunta": "¿Puedo dejarlo un año y volver después?", "tipo": "parafrasis", "relevantes": ["PE-2023#5"], "respuesta": "Sí, uno o dos cursos, avisando con el SV-63.", "parte": "prueba"}
+{"id": "q29", "pregunta": "¿Me vale para algo lo que estudié en FP?", "tipo": "parafrasis", "relevantes": ["RC-2025#1"], "respuesta": "Se pueden reconocer asignaturas si coincide el 75 %.", "parte": "ajuste"}
+{"id": "q30", "pregunta": "No tengo todo el dinero junto para pagar el curso", "tipo": "parafrasis", "relevantes": ["NM-2026#5"], "respuesta": "Cuatro plazos sin recargo.", "parte": "prueba"}
+{"id": "q31", "pregunta": "He perdido la tarjeta de estudiante", "tipo": "parafrasis", "relevantes": ["SE-2026#3"], "respuesta": "Duplicado por 6 euros en el edificio Olmo.", "parte": "ajuste"}
+{"id": "q32", "pregunta": "¿Puedo usar ChatGPT para el trabajo?", "tipo": "parafrasis", "relevantes": ["RE-2024#7"], "respuesta": "Solo si la guía docente lo permite, y declarándolo.", "parte": "prueba"}
+{"id": "q33", "pregunta": "Tengo mucha ansiedad y necesito hablar con alguien", "tipo": "parafrasis", "relevantes": ["SE-2026#7"], "respuesta": "Atención psicológica, hasta ocho sesiones gratuitas.", "parte": "ajuste"}
+{"id": "q34", "pregunta": "Solo me falta una y no hay manera de aprobarla", "tipo": "parafrasis", "relevantes": ["RE-2024#8"], "respuesta": "Compensación por tribunal.", "parte": "prueba"}
+{"id": "q35", "pregunta": "Quiero trabajar en Alemania y me piden que el diploma tenga validez allí", "tipo": "parafrasis", "relevantes": ["GT-2026#7"], "respuesta": "Legalización; en La Haya, la apostilla.", "parte": "ajuste"}
+{"id": "q36", "pregunta": "¿Cuánto me van a dar al mes si me voy fuera?", "tipo": "parafrasis", "relevantes": ["MO-2026#4"], "respuesta": "350, 300 o 250 euros según el grupo.", "parte": "prueba"}
+{"id": "q37", "pregunta": "Somos cuatro en casa, ¿a partir de qué ingresos no nos dan nada?", "tipo": "parafrasis", "relevantes": ["BE-2026#3"], "respuesta": "42.400 euros.", "parte": "ajuste"}
+{"id": "q38", "pregunta": "Trabajo por las tardes y mi grupo es de tarde", "tipo": "parafrasis", "relevantes": ["NM-2026#8"], "respuesta": "Cambio de grupo con el SV-14 en los cinco primeros días lectivos.", "parte": "prueba"}
+{"id": "q39", "pregunta": "¿Cuántos días tengo para anular la matrícula?", "tipo": "version", "relevantes": ["NM-2026#6"], "respuesta": "20 días naturales. La versión de 2025 decía 30.", "parte": "ajuste"}
+{"id": "q40", "pregunta": "¿En cuántos plazos se puede pagar la matrícula?", "tipo": "version", "relevantes": ["NM-2026#5"], "respuesta": "Cuatro. La de 2025 decía dos.", "parte": "prueba"}
+{"id": "q41", "pregunta": "¿Cuántos créditos como mínimo en la matrícula parcial?", "tipo": "version", "relevantes": ["NM-2026#4"], "respuesta": "18. La de 2025 decía 24.", "parte": "ajuste"}
+{"id": "q42", "pregunta": "¿Hasta cuándo se puede pedir el cambio de grupo?", "tipo": "version", "relevantes": ["NM-2026#8"], "respuesta": "Los cinco primeros días lectivos. La de 2025 decía diez.", "parte": "prueba"}
+{"id": "q43", "pregunta": "¿Hay aparcamiento para estudiantes?", "tipo": "sin respuesta", "relevantes": [], "respuesta": "No está en los documentos.", "parte": "ajuste"}
+{"id": "q44", "pregunta": "¿Cuánto cuesta el crédito en el Grado en Derecho?", "tipo": "sin respuesta", "relevantes": [], "respuesta": "No está en los documentos.", "parte": "prueba"}
+{"id": "q45", "pregunta": "¿Qué menú hay hoy en la cafetería?", "tipo": "sin respuesta", "relevantes": [], "respuesta": "No está en los documentos.", "parte": "ajuste"}
+{"id": "q46", "pregunta": "¿Puedo llevar a mi perro al campus?", "tipo": "sin respuesta", "relevantes": [], "respuesta": "No está en los documentos.", "parte": "prueba"}
+{"id": "q47", "pregunta": "¿Cómo me apunto al equipo de baloncesto?", "tipo": "sin respuesta", "relevantes": [], "respuesta": "No está en los documentos.", "parte": "ajuste"}
+{"id": "q48", "pregunta": "¿Cuál es la nota de corte de Medicina?", "tipo": "sin respuesta", "relevantes": [], "respuesta": "No está en los documentos.", "parte": "prueba"}
+{"id": "q49", "pregunta": "¿Hay residencia para el alumnado de primero?", "tipo": "sin respuesta", "relevantes": [], "respuesta": "No está en los documentos.", "parte": "ajuste"}
+{"id": "q50", "pregunta": "¿Quién es el profesor de Cálculo del grupo B?", "tipo": "sin respuesta", "relevantes": [], "respuesta": "No está en los documentos.", "parte": "prueba"}

@@ -1,0 +1,42 @@
+services:
+  almacen:
+    image: rustfs/rustfs:1.1.0
+    environment:
+      RUSTFS_ACCESS_KEY: compas
+      RUSTFS_SECRET_KEY: ${S3_CLAVE}
+    ports: ["127.0.0.1:9000:9000"]
+    volumes: [almacen:/data]
+
+  base:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: mlflow
+      POSTGRES_PASSWORD: ${PG_CLAVE}
+      POSTGRES_DB: mlflow
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mlflow"]
+      interval: 3s
+      retries: 20
+    volumes: [base:/var/lib/postgresql]
+
+  mlflow:
+    build: ./mlflow
+    image: compas-mlflow:3.19.0
+    depends_on:
+      base: {condition: service_healthy}
+      almacen: {condition: service_started}
+    environment:
+      AWS_ACCESS_KEY_ID: compas
+      AWS_SECRET_ACCESS_KEY: ${S3_CLAVE}
+      AWS_DEFAULT_REGION: us-east-1
+      MLFLOW_S3_ENDPOINT_URL: http://almacen:9000
+    command: >
+      mlflow server --host 0.0.0.0 --port 5000
+      --backend-store-uri postgresql://mlflow:${PG_CLAVE}@base:5432/mlflow
+      --artifacts-destination s3://compas-modelos --serve-artifacts
+      --allowed-hosts "localhost:*,127.0.0.1:*,mlflow:*,host.docker.internal:*"
+    ports: ["127.0.0.1:5000:5000"]
+
+volumes:
+  almacen:
+  base:

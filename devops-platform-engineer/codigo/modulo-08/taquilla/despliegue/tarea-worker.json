@@ -1,0 +1,41 @@
+{
+  "family": "taquilla-worker",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "256",
+  "memory": "512",
+  "executionRoleArn": "<ARN del rol de ejecución de tareas>",
+  "containerDefinitions": [
+    {
+      "name": "worker",
+      "image": "ghcr.io/<usuario>/taquilla:<versión>",
+      "repositoryCredentials": {
+        "credentialsParameter": "<ARN del secreto del registro>"
+      },
+      "essential": true,
+      "command": ["node", "src/worker.ts"],
+      "environment": [
+        { "name": "REDIS_DATOS_URL", "value": "<Redis de datos>" },
+        { "name": "CORREO_URL", "value": "<URL del servicio de correo>" }
+      ],
+      "secrets": [
+        {
+          "name": "DATABASE_URL",
+          "valueFrom": "<ARN del secreto con la URL de la base>"
+        },
+        {
+          "name": "CORREO_TOKEN",
+          "valueFrom": "<ARN del secreto con el token del servicio de correo>"
+        }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/taquilla",
+          "awslogs-region": "<región>",
+          "awslogs-stream-prefix": "worker"
+        }
+      }
+    }
+  ]
+}

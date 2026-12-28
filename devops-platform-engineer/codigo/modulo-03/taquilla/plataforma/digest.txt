@@ -1,0 +1,1 @@
+localhost:5001/taquilla@sha256:74eb37e2749d5f69ca534f77ad7ab0dae7ccc7a7b2c0e408b6e607788f8dea34

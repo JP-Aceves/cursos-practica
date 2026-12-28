@@ -1,0 +1,43 @@
+# Reglas de grabación y alertas de causa y de síntoma de Taquilla.
+# Nombres de grabación: nivel:métrica:operaciones (el _total se quita al pasar por rate()).
+groups:
+  - name: taquilla-grabacion
+    rules:
+      - record: job_route:http_requests:rate5m
+        expr: sum without (instance, method, code) (rate(http_requests_total[5m]))
+      - record: job:http_request_errors_per_request:ratio_rate5m
+        # Sin ningún 5xx no existe la serie del numerador: el «or 0 * …» la sustituye por un cero con las mismas etiquetas.
+        expr: |
+          (
+            sum without (instance, method, route, code) (rate(http_requests_total{code=~"5.."}[5m]))
+            or 0 * sum without (instance, method, route, code) (rate(http_requests_total[5m]))
+          )
+            / sum without (instance, method, route, code) (rate(http_requests_total[5m]))
+      - record: job_le:http_request_duration_seconds_bucket:rate5m
+        expr: sum without (instance, method, route) (rate(http_request_duration_seconds_bucket[5m]))
+      - record: job:http_request_duration_seconds:histogram_quantile99_rate5m
+        expr: histogram_quantile(0.99, job_le:http_request_duration_seconds_bucket:rate5m)
+
+  - name: taquilla-alertas
+    rules:
+      - alert: ApiCaida
+        expr: up{job="taquilla"} == 0
+        for: 15s
+        labels: {severity: page}
+        annotations:
+          summary: "Prometheus no consigue leer /metrics de Taquilla"
+          runbook: "runbooks/api-caida.md"
+      - alert: TaquillaSinSeries
+        expr: absent(http_requests_total{job="taquilla"})
+        for: 15s
+        labels: {severity: ticket, job: taquilla}
+        annotations:
+          summary: "Taquilla no publica ninguna serie de peticiones"
+          runbook: "runbooks/api-caida.md"
+      - alert: LatenciaP99Alta
+        expr: job:http_request_duration_seconds:histogram_quantile99_rate5m > 0.5
+        for: 2m
+        labels: {severity: ticket}
+        annotations:
+          summary: "La p99 de Taquilla supera 500 ms"
+          runbook: "runbooks/latencia.md"

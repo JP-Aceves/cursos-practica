@@ -1,0 +1,1 @@
+Los ficheros de android/ que cambian si las piezas las reparte Hilt 2.61 en vez del Contenedor. Compilado el 23-12-2026.

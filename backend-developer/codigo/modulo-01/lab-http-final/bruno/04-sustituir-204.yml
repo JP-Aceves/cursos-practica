@@ -1,0 +1,24 @@
+info:
+  name: Sustituir producto (204)
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: "{{baseURL}}/productos/2"
+  body:
+    type: json
+    data: |-
+      {
+        "nombre": "Alfombrilla",
+        "precio": 990
+      }
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "204"
+
+settings:
+  encodeUrl: true

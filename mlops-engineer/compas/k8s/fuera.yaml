@@ -1,0 +1,31 @@
+# MLflow y el almacén viven fuera del clúster. Estos nombres llevan hasta ellos.
+# Cambia ALMACEN_IP y MLFLOW_IP; k8s/fuera.sh lo hace por ti.
+apiVersion: v1
+kind: Service
+metadata: {name: almacen}
+spec:
+  ports: [{port: 9000}]
+---
+apiVersion: discovery.k8s.io/v1
+kind: EndpointSlice
+metadata:
+  name: almacen
+  labels: {kubernetes.io/service-name: almacen}
+addressType: IPv4
+ports: [{port: 9000}]
+endpoints: [{addresses: [ALMACEN_IP]}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: mlflow}
+spec:
+  ports: [{port: 5000}]
+---
+apiVersion: discovery.k8s.io/v1
+kind: EndpointSlice
+metadata:
+  name: mlflow
+  labels: {kubernetes.io/service-name: mlflow}
+addressType: IPv4
+ports: [{port: 5000}]
+endpoints: [{addresses: [MLFLOW_IP]}]

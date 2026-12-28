@@ -1,0 +1,33 @@
+services:
+  api:
+    image: compas-servir:local
+    environment:
+      COMPAS_MODELO: ${COMPAS_MODELO:-models:/compas-bajas@produccion}
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      OMP_NUM_THREADS: "1"
+    depends_on: [mlflow]
+    ports: ["127.0.0.1:8002:8000"]
+  prometheus:
+    image: prom/prometheus:v3.13.4
+    volumes:
+      - ./vigilancia/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./vigilancia/avisos.yml:/etc/prometheus/avisos.yml:ro
+    ports: ["127.0.0.1:9090:9090"]
+  alertmanager:
+    image: prom/alertmanager:v0.34.1
+    volumes: ["./vigilancia/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro"]
+  pushgateway:
+    image: prom/pushgateway:v1.11.5
+    ports: ["127.0.0.1:9091:9091"]
+  buzon:
+    image: python:3.13-slim
+    command: python -u /buzon.py
+    volumes: ["./vigilancia/buzon.py:/buzon.py:ro"]
+  grafana:
+    image: grafana/grafana:13.2.4
+    environment: {GF_AUTH_ANONYMOUS_ENABLED: "true", GF_AUTH_ANONYMOUS_ORG_ROLE: Admin}
+    volumes:
+      - ./vigilancia/grafana/fuentes.yml:/etc/grafana/provisioning/datasources/f.yml:ro
+      - ./vigilancia/grafana/paneles.yml:/etc/grafana/provisioning/dashboards/p.yml:ro
+      - ./vigilancia/grafana/compas.json:/paneles/compas.json:ro
+    ports: ["127.0.0.1:3000:3000"]

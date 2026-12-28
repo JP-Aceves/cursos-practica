@@ -1,0 +1,4 @@
+# La última línea que coincide gana: primero lo general, después lo que cambia el pipeline.
+*                    @acme/taquilla
+/.github/workflows/  @acme/plataforma
+/operacion/          @acme/plataforma

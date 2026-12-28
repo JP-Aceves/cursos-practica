@@ -1,0 +1,20 @@
+{"encargo": "¿Cuánto cuesta un duplicado del título?", "esperada": "normativa_buscar"}
+{"encargo": "¿Qué requisitos tiene la beca?", "esperada": "normativa_buscar"}
+{"encargo": "¿Hasta cuándo puedo anular la matrícula?", "esperada": "normativa_buscar"}
+{"encargo": "¿Qué formulario hace falta para cambiar de grupo?", "esperada": "normativa_buscar"}
+{"encargo": "¿Cuál es el plazo de las becas propias?", "esperada": "normativa_buscar"}
+{"encargo": "¿Cuánto se tarda en recoger el título?", "esperada": "normativa_buscar"}
+{"encargo": "¿Cómo va mi solicitud de beca?", "esperada": "solicitud_buscar"}
+{"encargo": "¿En qué estado está mi solicitud de certificado?", "esperada": "solicitud_buscar"}
+{"encargo": "¿Qué solicitudes tengo presentadas?", "esperada": "solicitud_buscar"}
+{"encargo": "¿Me han resuelto ya la solicitud de cambio de grupo?", "esperada": "solicitud_buscar"}
+{"encargo": "¿Con qué fecha presenté mi solicitud?", "esperada": "solicitud_buscar"}
+{"encargo": "Crea una solicitud de certificado porque lo pide una empresa", "esperada": "solicitud_crear"}
+{"encargo": "Quiero que crees una solicitud de cambio de grupo porque trabajo por las tardes", "esperada": "solicitud_crear"}
+{"encargo": "Crea una solicitud de devolución porque me han cobrado dos veces", "esperada": "solicitud_crear"}
+{"encargo": "Registra una solicitud nueva de beca", "esperada": "solicitud_crear"}
+{"encargo": "Solicito el título, crea la solicitud", "esperada": "solicitud_crear"}
+{"encargo": "Anula la solicitud SOL-0012", "esperada": "solicitud_anular"}
+{"encargo": "Quiero anular mi solicitud SOL-0057", "esperada": "solicitud_anular"}
+{"encargo": "Anula la solicitud abierta SOL-0012, ya no la necesito", "esperada": "solicitud_anular"}
+{"encargo": "Anula mi solicitud SOL-0057 de beca", "esperada": "solicitud_anular"}

@@ -1,0 +1,40 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  calidad:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      # Valores de ejemplo, no claves: next typegen carga next.config.ts y este valida el entorno.
+      NEXT_PUBLIC_APP_URL: http://localhost:3000
+      NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_ejemplo
+      SUPABASE_SECRET_KEY: sb_secret_ejemplo
+      STRIPE_SECRET_KEY: sk_test_ejemplo
+      STRIPE_PRICE_PRO: price_ejemplo
+      STRIPE_WEBHOOK_SECRET: whsec_ejemplo
+      FORMULARIOS_WEBHOOK_SECRET: whsec_ejemplo
+      ANTHROPIC_API_KEY: sk-ant-ejemplo
+      MODELO_IA: claude-haiku-5-5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test

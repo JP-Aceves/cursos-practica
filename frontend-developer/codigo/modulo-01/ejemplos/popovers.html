@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><title>Popovers</title></head>
+<body>
+  <button type="button" popovertarget="uno">Uno</button>
+  <button type="button" popovertarget="dos">Dos</button>
+  <button type="button" popovertarget="fijo">Fijo</button>
+  <button type="button" popovertarget="otro">Otro fijo</button>
+  <div id="uno" popover>Menú uno</div>
+  <div id="dos" popover>Menú dos</div>
+  <div id="fijo" popover="manual">Aviso fijo</div>
+  <div id="otro" popover="manual">Otro aviso fijo</div>
+  <dialog id="abierto" open><p>Diálogo con el atributo open</p></dialog>
+  <table>
+    <caption>Parcelas libres</caption>
+    <thead><tr><th scope="col">Parcela</th><th scope="col">Superficie</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">12</th><td>8 m²</td></tr>
+      <tr><th scope="row">14</th><td>6 m²</td></tr>
+    </tbody>
+  </table>
+  <form>
+    <fieldset>
+      <legend>Tamaño</legend>
+      <label><input type="radio" name="tamano" value="s"> Hasta 6 m²</label>
+      <label><input type="radio" name="tamano" value="m"> De 6 a 12 m²</label>
+    </fieldset>
+    <label for="n">Nombre</label><input id="n">
+  </form>
+</body>
+</html>

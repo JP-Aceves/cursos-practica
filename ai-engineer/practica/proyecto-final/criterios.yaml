@@ -1,0 +1,19 @@
+# Lo pactado con el cliente. Se cambia en una pull request, y la aprueba el cliente.
+cliente: Biblioteca de barrio (ejemplo inventado)
+tarea: Decir si un libro se puede renovar y hasta cuándo, con la norma delante
+no_hace:
+  - Reservar salas
+  - Contestar sin decir de qué norma sale
+criterios:
+  - id: acierta
+    que_mide: Preguntas con respuesta en las que la persona sale con la decisión correcta
+    minimo: 0.90
+    si_no: No se publica
+  - id: calla
+    que_mide: Preguntas sin respuesta en las que dice que no lo sabe y a quién preguntar
+    minimo: 0.80
+    si_no: Revisar cuándo se calla
+  - id: segundos_p95
+    que_mide: Lo que tardan 95 de cada 100 respuestas
+    maximo: 6.0
+    si_no: Probar un modelo más pequeño

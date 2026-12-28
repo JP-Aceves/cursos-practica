@@ -1,0 +1,11 @@
+console.log(typeof 42);
+console.log(typeof "hola");
+console.log(typeof true);
+console.log(typeof undefined);
+console.log(typeof null);
+console.log(typeof 10n);
+console.log(typeof [1, 2]);
+console.log(typeof function () {});
+console.log(Array.isArray([1, 2]));
+console.log(0.1 + 0.2);
+console.log(7 / 2, Math.trunc(7 / 2));

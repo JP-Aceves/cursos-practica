@@ -1,0 +1,5 @@
+@import "tailwindcss" source(none);
+@source "./con-capa.html";
+@layer components {
+  .tarjeta { padding: 2rem; }
+}

@@ -1,0 +1,6 @@
+.venv/
+datos/
+modelos/
+mlruns/
+mlartifacts/
+__pycache__/

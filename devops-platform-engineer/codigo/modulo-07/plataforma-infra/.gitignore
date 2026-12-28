@@ -1,0 +1,13 @@
+# Estado, caché de proveedores, planes y variables con secretos: nunca a Git.
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+*.auto.tfvars
+secretos.tfvars
+# El lockfile SÍ se sube.
+!.terraform.lock.hcl
+# Los módulos no llevan lockfile propio: lo lleva cada raíz.
+modules/**/.terraform.lock.hcl
+respaldos/

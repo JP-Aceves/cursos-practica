@@ -1,0 +1,6 @@
+{"id": "c01", "pregunta": "¿Puedo renovar un libro que nadie ha pedido?", "debe_decir": ["quince días"]}
+{"id": "c02", "pregunta": "Se me pasó la fecha ayer, ¿lo renuevo?", "debe_decir": ["no"]}
+{"id": "c03", "pregunta": "¿Cuántas veces puedo renovar?", "debe_decir": ["dos"]}
+{"id": "c04", "pregunta": "Otra persona ha reservado el libro, ¿puedo quedármelo?", "debe_decir": ["no"]}
+{"id": "c05", "pregunta": "¿A qué hora cierra la piscina?", "debe_decir": null}
+{"id": "c06", "pregunta": "¿Me podéis imprimir un trabajo?", "debe_decir": null}

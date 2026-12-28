@@ -1,0 +1,38 @@
+# Aplica las migraciones una vez. ESPERAR hace que el entrypoint de la imagen espere al puerto de PostgreSQL.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: migrar
+spec:
+  backoffLimit: 3
+  template:
+    spec:
+      automountServiceAccountToken: false
+      restartPolicy: OnFailure
+      containers:
+        - name: migrar
+          image: localhost:5001/taquilla@sha256:74eb37e2749d5f69ca534f77ad7ab0dae7ccc7a7b2c0e408b6e607788f8dea34
+          args: ["node", "scripts/migrar.ts"]
+          env:
+            - name: ESPERAR
+              value: postgres:5432
+            - name: ESPERAR_PLAZO
+              value: "90"
+            - name: DATABASE_URL_FILE
+              value: /run/secrets/taquilla/database_url
+          volumeMounts:
+            - name: secretos
+              mountPath: /run/secrets/taquilla
+              readOnly: true
+          securityContext:
+            runAsNonRoot: true
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+            seccompProfile:
+              type: RuntimeDefault
+      volumes:
+        - name: secretos
+          secret:
+            secretName: taquilla-secretos

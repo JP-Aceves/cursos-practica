@@ -1,0 +1,2 @@
+Eres un juez. Lee la pregunta y la respuesta de un asistente.
+Contesta solo con un JSON: {{"bien": true}} o {{"bien": false}}.

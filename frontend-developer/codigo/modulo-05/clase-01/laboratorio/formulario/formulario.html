@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="salida.css">
+  <title>Formulario con user-invalid</title>
+</head>
+<body class="p-6">
+  <form class="grid max-w-[24rem] gap-6" novalidate>
+    <label class="grid gap-1">
+      <span class="text-sm font-medium">Correo (mensaje después del campo)</span>
+      <input type="email" required placeholder="nombre@ejemplo.com"
+        class="peer rounded-md border border-slate-300 px-3 py-2 user-invalid:border-red-600" />
+      <p class="invisible text-sm text-red-600 peer-user-invalid:visible">Escribe un correo válido.</p>
+    </label>
+
+    <label class="grid gap-1">
+      <p class="invisible text-sm text-red-600 peer-user-invalid:visible">Escribe un correo válido.</p>
+      <span class="text-sm font-medium">Correo (mensaje antes del campo)</span>
+      <input type="email" required placeholder="nombre@ejemplo.com"
+        class="peer rounded-md border border-slate-300 px-3 py-2 user-invalid:border-red-600" />
+    </label>
+  </form>
+</body>
+</html>

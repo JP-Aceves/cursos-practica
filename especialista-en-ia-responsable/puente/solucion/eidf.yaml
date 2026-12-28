@@ -1,0 +1,11 @@
+# Un resultado por derecho. No hay media: un derecho no paga por otro.
+# De 1 a 4: probabilidad y gravedad. Manda la más alta.
+sistema: PU-01
+fecha: 2026-12-10
+obligatoria: "no, salvo contrato con un servicio público de empleo (art. 27)"
+derechos:
+  no discriminación: {antes: [4, 3], queda: [3, 3], por: "llama menos a mujeres; se mide cada mes"}
+  trabajar: {antes: [3, 3], queda: [2, 2], por: "quien no sale puede pedir que lo revise otra persona"}
+  protección de datos: {antes: [3, 2], queda: [2, 2], por: "ver eipd.yaml"}
+  defenderse: {antes: [3, 3], queda: [2, 2], por: "dos motivos y un correo que contesta en siete días"}
+  personas con discapacidad: {antes: [3, 4], queda: [2, 4], por: "los turnos castigan a quien necesita una adaptación; esas solicitudes no se ordenan"}

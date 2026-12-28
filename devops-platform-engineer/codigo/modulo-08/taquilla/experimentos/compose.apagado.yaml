@@ -1,0 +1,11 @@
+# Se usa junto a compose.yaml: el worker pasa a ser el de trabajos de 20 s.
+# PLAZO fija el stop_grace_period (por defecto 10 s).
+services:
+  api:
+    volumes:
+      - ./experimentos:/app/experimentos:ro
+  worker:
+    command: ["node", "experimentos/40-worker-lento.ts"]
+    stop_grace_period: ${PLAZO:-10s}
+    volumes:
+      - ./experimentos:/app/experimentos:ro

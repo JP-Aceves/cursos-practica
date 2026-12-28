@@ -1,0 +1,15 @@
+services:
+  con-variable:
+    image: postgres:18
+    environment:
+      POSTGRES_PASSWORD: ${CLAVE}
+  con-secreto:
+    image: postgres:18
+    environment:
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets:
+      - db_password
+
+secrets:
+  db_password:
+    file: ./db_password

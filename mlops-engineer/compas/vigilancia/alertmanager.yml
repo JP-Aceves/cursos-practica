@@ -1,0 +1,14 @@
+route:
+  receiver: equipo
+  group_by: [alertname]
+  group_wait: 10s
+  group_interval: 1m
+  repeat_interval: 4h
+  routes:
+    - matchers: [urgencia="ahora"]
+      receiver: guardia
+receivers:
+  - name: equipo
+    webhook_configs: [{url: "http://buzon:8080/equipo"}]
+  - name: guardia
+    webhook_configs: [{url: "http://buzon:8080/guardia"}]

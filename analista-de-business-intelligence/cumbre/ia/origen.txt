@@ -1,0 +1,8 @@
+Base PostgreSQL de Cumbre, una cadena de tiendas de montaña. Tablas:
+origen.tiendas(tienda_id, nombre, ciudad, zona, apertura)
+origen.productos(producto_id, nombre, categoria, precio, coste)
+origen.clientes(cliente_id, alta, ciudad, canal)
+origen.pedidos(pedido_id, momento, tienda_id, cliente_id)
+origen.lineas(pedido_id, linea, producto_id, unidades, precio, descuento)
+origen.devoluciones(devolucion_id, pedido_id, linea, fecha, unidades)
+origen.visitas(fecha, tienda_id, visitas)

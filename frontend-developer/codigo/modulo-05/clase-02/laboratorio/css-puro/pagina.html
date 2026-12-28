@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<style>
+  aside, main { float: left; margin-right: 1rem; }
+  .ficha { container-type: inline-size; border: 1px solid #94a3b8; padding: 1rem; }
+  .ficha > div { display: flex; flex-direction: column; gap: 0.75rem; }
+  @container (width >= 28rem) {
+    .ficha > div { flex-direction: row; align-items: center; justify-content: space-between; }
+  }
+</style>
+<title>Contenedores en CSS puro</title>
+</head>
+<body>
+<aside id="estrecha" style="width: 16rem"><article class="ficha"><div><h2>Git</h2><span>6 h</span></div></article></aside>
+<main id="ancha" style="width: 36rem"><article class="ficha"><div><h2>Git</h2><span>6 h</span></div></article></main>
+<pre id="r" style="clear: both"></pre>
+<script>
+  const f = (id) => id + ": " + getComputedStyle(document.querySelector("#" + id + " .ficha > div")).flexDirection;
+  document.getElementById("r").textContent = f("estrecha") + "\n" + f("ancha");
+</script>
+</body>
+</html>

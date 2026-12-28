@@ -1,0 +1,290 @@
+[
+ {
+  "contexto": "origen",
+  "pregunta": "¿Cuáles fueron las ventas brutas de noviembre de 2026?",
+  "buena": 1046847.95,
+  "dada": 1374930.3,
+  "bien": false,
+  "sql": "SELECT SUM(lineas.unidades * lineas.precio) AS ventas_brutas\nFROM lineas\nJOIN pedidos ON lineas.pedido_id = pedidos.pedido_id\nWHERE EXTRACT(YEAR FROM pedidos.momento) = 2026\n  AND EXTRACT(MONTH FROM pedidos.momento) = 11"
+ },
+ {
+  "contexto": "origen",
+  "pregunta": "¿Cuáles fueron las ventas brutas de la web en octubre de 2026?",
+  "buena": 297149.43,
+  "dada": 392478.56,
+  "bien": false,
+  "sql": "SELECT SUM(lineas.unidades * lineas.precio) AS ventas_brutas\nFROM lineas\nJOIN pedidos ON lineas.pedido_id = pedidos.pedido_id\nJOIN clientes ON pedidos.cliente_id = clientes.cliente_id\nWHERE EXTRACT(YEAR FROM pedidos.momento) = 2026\n  AND EXTRACT(MONTH FROM pedidos.momento) = 10\n  AND clientes.canal = 'web'"
+ },
+ {
+  "contexto": "origen",
+  "pregunta": "¿Cuántos pedidos hubo en noviembre de 2026?",
+  "buena": 8018.0,
+  "dada": 8018.0,
+  "bien": true,
+  "sql": "SELECT COUNT(*) FROM origen.pedidos WHERE momento >= '2026-11-01' AND momento < '2026-12-01'"
+ },
+ {
+  "contexto": "origen",
+  "pregunta": "¿Cuál fue el ticket medio de noviembre de 2026?",
+  "buena": 130.56222873534549,
+  "dada": 109.39,
+  "bien": false,
+  "sql": "SELECT ROUND(AVG(precio * unidades), 2) AS ticket_medio\nFROM origen.lineas\nJOIN origen.pedidos ON lineas.pedido_id = pedidos.pedido_id\nWHERE pedidos.momento >= '2026-11-01' AND pedidos.momento < '2026-12-01'"
+ },
+ {
+  "contexto": "origen",
+  "pregunta": "¿Cuántas unidades se devolvieron en noviembre de 2026?",
+  "buena": 922.0,
+  "dada": 922.0,
+  "bien": true,
+  "sql": "SELECT SUM(unidades) FROM origen.devoluciones WHERE EXTRACT(MONTH FROM fecha) = 11 AND EXTRACT(YEAR FROM fecha) = 2026"
+ },
+ {
+  "contexto": "origen",
+  "pregunta": "¿Cuáles fueron las ventas netas de noviembre de 2026?",
+  "buena": 963226.36,
+  "dada": 1373867.4,
+  "bien": false,
+  "sql": "SELECT SUM(lineas.unidades * lineas.precio - lineas.unidades * lineas.descuento) AS ventas_netas\nFROM lineas\nJOIN pedidos ON lineas.pedido_id = pedidos.pedido_id\nWHERE EXTRACT(YEAR FROM pedidos.momento) = 2026\n  AND EXTRACT(MONTH FROM pedidos.momento) = 11"
+ },
+ {
+  "contexto": "origen",
+  "pregunta": "¿Cuál fue el margen en euros de octubre de 2026?",
+  "buena": 371401.85,
+  "dada": "UndefinedColumn: column lineas.coste does not exist",
+  "bien": false,
+  "sql": "SELECT SUM(lineas.precio * lineas.unidades) - SUM(lineas.coste * lineas.unidades) AS margen\nFROM lineas\nJOIN pedidos ON lineas.pedido_id = pedidos.pedido_id\nWHERE EXTRACT(YEAR FROM pedidos.momento) = 2026\n  AND EXTRACT(MONTH FROM pedidos.momento) = 10"
+ },
+ {
+  "contexto": "origen",
+  "pregunta": "¿Cuál fue la conversión de noviembre de 2026, en porcentaje?",
+  "buena": 5.221683859539439,
+  "dada": 642828.5714285715,
+  "bien": false,
+  "sql": "SELECT (COUNT(DISTINCT pedidos.cliente_id) * 100.0 / COUNT(DISTINCT visitas.tienda_id)) AS conversion\nFROM visitas\nJOIN pedidos ON visitas.tienda_id = pedidos.tienda_id\nWHERE visitas.fecha BETWEEN '2026-11-01' AND '2026-11-30'"
+ },
+ {
+  "contexto": "origen",
+  "pregunta": "¿Cuáles fueron las ventas brutas de la categoría Escalada en mayo de 2026?",
+  "buena": 43431.52,
+  "dada": 57681.19,
+  "bien": false,
+  "sql": "SELECT SUM(lineas.precio * lineas.unidades) AS ventas_brutas\nFROM lineas\nJOIN pedidos ON lineas.pedido_id = pedidos.pedido_id\nJOIN productos ON lineas.producto_id = productos.producto_id\nWHERE productos.categoria = 'Escalada'\n  AND pedidos.momento >= '2026-05-01'\n  AND pedidos.momento < '2026-06-01'"
+ },
+ {
+  "contexto": "origen",
+  "pregunta": "¿Cuáles fueron las ventas brutas de las tiendas de siempre en noviembre de 2026?",
+  "buena": 544620.93,
+  "dada": null,
+  "bien": false,
+  "sql": "SELECT SUM(lineas.unidades * lineas.precio) AS ventas_brutas\nFROM lineas\nJOIN pedidos ON lineas.pedido_id = pedidos.pedido_id\nJOIN tiendas ON pedidos.tienda_id = tiendas.tienda_id\nWHERE tiendas.nombre = 'siempre' AND pedidos.momento >= '2026-11-01' AND pedidos.momento < '2026-12-01'"
+ },
+ {
+  "contexto": "origen",
+  "pregunta": "¿Cuántas unidades de Calzado se vendieron en la web en noviembre de 2026?",
+  "buena": 1697.0,
+  "dada": "UndefinedTable: missing FROM-clause entry for table \"productos\"",
+  "bien": false,
+  "sql": "SELECT SUM(unidades) FROM origen.lineas JOIN origen.pedidos ON lineas.pedido_id = pedidos.pedido_id JOIN origen.clientes ON pedidos.cliente_id = clientes.cliente_id WHERE clientes.canal = 'web' AND EXTRACT(MONTH FROM pedidos.momento) = 11 AND EXTRACT(YEAR FROM pedidos.momento) = 2026 AND origen.productos.categoria = 'Calzado'"
+ },
+ {
+  "contexto": "origen",
+  "pregunta": "¿Cuáles fueron las ventas brutas del viernes 27 de noviembre de 2026?",
+  "buena": 98465.02,
+  "dada": 148928.69,
+  "bien": false,
+  "sql": "SELECT SUM(lineas.precio * lineas.unidades) AS ventas_brutas\nFROM lineas\nJOIN pedidos ON lineas.pedido_id = pedidos.pedido_id\nWHERE pedidos.momento::date = '2026-11-27'"
+ },
+ {
+  "contexto": "origen_reglas",
+  "pregunta": "¿Cuáles fueron las ventas brutas de noviembre de 2026?",
+  "buena": 1046847.95,
+  "dada": "UndefinedColumn: column \"devolucion_id\" does not exist",
+  "bien": false,
+  "sql": "SELECT \n  SUM(unidades * precio * (1 - descuento) / 1.21) AS ventas_brutas\nFROM \n  origen.lineas\nWHERE \n  pedido_id IN (\n    SELECT \n      pedido_id\n    FROM \n      origen.pedidos\n    WHERE \n      momento >= '2026-11-01' AND momento < '2027-01-01'\n  )\n  AND devolucion_id IS NULL"
+ },
+ {
+  "contexto": "origen_reglas",
+  "pregunta": "¿Cuáles fueron las ventas brutas de la web en octubre de 2026?",
+  "buena": 297149.43,
+  "dada": 297149.3404958678,
+  "bien": true,
+  "sql": "SELECT \n  SUM(unidades * precio * (1 - descuento) / 1.21) AS ventas_brutas\nFROM \n  origen.lineas\nJOIN \n  origen.pedidos ON lineas.pedido_id = pedidos.pedido_id\nJOIN \n  origen.tiendas ON pedidos.tienda_id = tiendas.tienda_id\nWHERE \n  tiendas.tienda_id = 7\n  AND pedidos.momento >= '2026-10-01'\n  AND pedidos.momento < '2026-11-01'"
+ },
+ {
+  "contexto": "origen_reglas",
+  "pregunta": "¿Cuántos pedidos hubo en noviembre de 2026?",
+  "buena": 8018.0,
+  "dada": 8018.0,
+  "bien": true,
+  "sql": "SELECT COUNT(*) FROM origen.pedidos WHERE momento >= '2026-11-01' AND momento < '2026-12-01'"
+ },
+ {
+  "contexto": "origen_reglas",
+  "pregunta": "¿Cuál fue el ticket medio de noviembre de 2026?",
+  "buena": 130.56222873534549,
+  "dada": 84.1339182153354,
+  "bien": false,
+  "sql": "SELECT \n  (SUM(lineas.precio * (1 - lineas.descuento) / 1.21 * lineas.unidades) / COUNT(pedidos.pedido_id)) AS ticket_medio\nFROM \n  lineas\nJOIN \n  pedidos ON lineas.pedido_id = pedidos.pedido_id\nJOIN \n  tiendas ON pedidos.tienda_id = tiendas.tienda_id\nWHERE \n  pedidos.momento >= '2026-11-01' AND pedidos.momento < '2026-12-01'\n  AND tiendas.tienda_id IN (SELECT tienda_id FROM tiendas WHERE zona IN (SELECT zona FROM tiendas WHERE tienda_id IN (1,2,3,4,5)) AND apertura < '2025-01-01')\n  AND NOT EXISTS (\n    SELECT 1\n    FROM devoluciones\n    WHERE devoluciones.pedido_id = pedidos.pedido_id\n      AND devoluciones.fecha >= '2026-11-01'\n      AND devoluciones.fecha < '2026-12-01'\n  )"
+ },
+ {
+  "contexto": "origen_reglas",
+  "pregunta": "¿Cuántas unidades se devolvieron en noviembre de 2026?",
+  "buena": 922.0,
+  "dada": 922.0,
+  "bien": true,
+  "sql": "SELECT SUM(unidades) FROM origen.devoluciones WHERE fecha >= '2026-11-01' AND fecha < '2027-01-01'"
+ },
+ {
+  "contexto": "origen_reglas",
+  "pregunta": "¿Cuáles fueron las ventas netas de noviembre de 2026?",
+  "buena": 963226.36,
+  "dada": "SyntaxError: syntax error at end of input",
+  "bien": false,
+  "sql": "SELECT \n  (SELECT SUM(unidades * (precio * (1 - descuento) / 1.21)) - SUM(unidades * coste) \n   FROM origen.lineas \n   JOIN origen.pedidos ON lineas.pedido_id = pedidos.pedido_id \n   WHERE EXTRACT(YEAR FROM pedidos.momento) = 2026 \n     AND EXTRACT(MONTH FROM pedidos.momento) = 11 \n     AND pedidos.tienda_id IN (SELECT tienda_id FROM origen.tiendas WHERE tienda_id NOT IN (7, 6)) \n   ) - \n  (SELECT SUM(unidades * (precio * (1 - descuento) / 1.21)) \n   FROM origen.devoluciones \n   JOIN origen.lineas ON devoluciones.linea = lineas.linea \n   WHERE EXTRACT(YEAR FROM devoluciones.fecha) = 2026 \n     AND EXTRACT(MONTH FROM devoluciones.fecha) = 11 \n     AND lineas.pedido_id IN (SELECT pedido_id FROM origen.pedidos WHERE EXTRACT(YEAR FROM momento) = 2026 AND EXTRACT(MONTH FROM momento) ="
+ },
+ {
+  "contexto": "origen_reglas",
+  "pregunta": "¿Cuál fue el margen en euros de octubre de 2026?",
+  "buena": 371401.85,
+  "dada": "UndefinedColumn: column \"coste\" does not exist",
+  "bien": false,
+  "sql": "SELECT (SUM(unidades * (precio * (1 - descuento) / 1.21)) - SUM(unidades * coste)) AS margen\nFROM origen.lineas\nJOIN origen.pedidos ON lineas.pedido_id = pedidos.pedido_id\nJOIN origen.clientes ON pedidos.cliente_id = clientes.cliente_id\nJOIN origen.tiendas ON pedidos.tienda_id = tiendas.tienda_id\nWHERE EXTRACT(YEAR FROM pedidos.momento) = 2026\n  AND EXTRACT(MONTH FROM pedidos.momento) = 10\n  AND tiendas.tienda_id NOT IN (7, 6, 5, 4, 3, 2, 1)\n  AND EXISTS (\n    SELECT 1\n    FROM origen.visitas\n    WHERE visitas.fecha = EXTRACT(DATE FROM pedidos.momento)\n      AND visitas.tienda_id = tiendas.tienda_id\n  )\n  AND NOT EXISTS (\n    SELECT 1\n    FROM origen.devoluciones\n    WHERE devoluciones.pedido_id = pedidos.pedido_id\n      AND devoluciones.fecha = EXTRACT(DATE FROM pedidos.momento)\n  )"
+ },
+ {
+  "contexto": "origen_reglas",
+  "pregunta": "¿Cuál fue la conversión de noviembre de 2026, en porcentaje?",
+  "buena": 5.221683859539439,
+  "dada": 364133.33,
+  "bien": false,
+  "sql": "SELECT \n  ROUND(100 * COUNT(DISTINCT pedidos.pedido_id) * 1.0 / COUNT(DISTINCT visitas.fecha) * 1.0, 2) AS conversion\nFROM \n  origen.pedidos pedidos\nJOIN \n  origen.visitas visitas ON pedidos.tienda_id = visitas.tienda_id\nWHERE \n  visitas.fecha BETWEEN '2026-11-01' AND '2026-11-30'"
+ },
+ {
+  "contexto": "origen_reglas",
+  "pregunta": "¿Cuáles fueron las ventas brutas de la categoría Escalada en mayo de 2026?",
+  "buena": 43431.52,
+  "dada": "AmbiguousColumn: column reference \"precio\" is ambiguous",
+  "bien": false,
+  "sql": "SELECT SUM(unidades * precio * (1 - descuento) / 1.21) AS ventas_brutas\nFROM origen.lineas\nJOIN origen.pedidos ON lineas.pedido_id = pedidos.pedido_id\nJOIN origen.productos ON lineas.producto_id = productos.producto_id\nWHERE productos.categoria = 'Escalada'\n  AND EXTRACT(YEAR FROM pedidos.momento) = 2026\n  AND EXTRACT(MONTH FROM pedidos.momento) = 5"
+ },
+ {
+  "contexto": "origen_reglas",
+  "pregunta": "¿Cuáles fueron las ventas brutas de las tiendas de siempre en noviembre de 2026?",
+  "buena": 544620.93,
+  "dada": "UndefinedColumn: column \"tienda_id\" does not exist",
+  "bien": false,
+  "sql": "SELECT SUM(unidades * precio * (1 - descuento) / 1.21) AS ventas_brutas\nFROM lineas\nWHERE pedido_id IN (\n    SELECT pedido_id\n    FROM pedidos\n    WHERE momento >= '2026-11-01' AND momento < '2027-01-01'\n) AND tienda_id IN (\n    SELECT tienda_id\n    FROM tiendas\n    WHERE tienda_id BETWEEN 1 AND 5 AND apertura < '2025-01-01'\n)"
+ },
+ {
+  "contexto": "origen_reglas",
+  "pregunta": "¿Cuántas unidades de Calzado se vendieron en la web en noviembre de 2026?",
+  "buena": 1697.0,
+  "dada": 1697.0,
+  "bien": true,
+  "sql": "SELECT SUM(unidades) \nFROM lineas \nJOIN pedidos ON lineas.pedido_id = pedidos.pedido_id \nJOIN tiendas ON pedidos.tienda_id = tiendas.tienda_id \nJOIN productos ON lineas.producto_id = productos.producto_id \nWHERE productos.categoria = 'Calzado' \n  AND tiendas.tienda_id = 7 \n  AND pedidos.momento >= '2026-11-01' \n  AND pedidos.momento < '2027-01-01'"
+ },
+ {
+  "contexto": "origen_reglas",
+  "pregunta": "¿Cuáles fueron las ventas brutas del viernes 27 de noviembre de 2026?",
+  "buena": 98465.02,
+  "dada": "UndefinedColumn: column \"fecha_devolucion\" does not exist",
+  "bien": false,
+  "sql": "SELECT SUM(unidades * precio * (1 - descuento) / 1.21) AS ventas_brutas\nFROM origen.lineas\nWHERE pedido_id IN (\n    SELECT pedido_id\n    FROM origen.pedidos\n    WHERE momento >= '2026-11-27 00:00:00' AND momento < '2026-11-28 00:00:00'\n)\nAND fecha_devolucion IS NULL"
+ },
+ {
+  "contexto": "estrella",
+  "pregunta": "¿Cuáles fueron las ventas brutas de noviembre de 2026?",
+  "buena": 1046847.95,
+  "dada": "InvalidDatetimeFormat: invalid input syntax for type date: \"noviembre\"",
+  "bien": false,
+  "sql": "SELECT SUM(hechos_ventas.importe) AS ventas_brutas\nFROM bi.hechos_ventas\nJOIN bi.dim_fecha ON hechos_ventas.fecha = dim_fecha.fecha\nWHERE dim_fecha.mes = 'noviembre' AND dim_fecha.anio = 2026"
+ },
+ {
+  "contexto": "estrella",
+  "pregunta": "¿Cuáles fueron las ventas brutas de la web en octubre de 2026?",
+  "buena": 297149.43,
+  "dada": "InvalidDatetimeFormat: invalid input syntax for type date: \"octubre\"",
+  "bien": false,
+  "sql": "SELECT SUM(hechos_ventas.importe) AS ventas_brutas\nFROM bi.hechos_ventas\nJOIN bi.dim_fecha ON hechos_ventas.fecha = dim_fecha.fecha\nWHERE dim_fecha.mes = 'octubre' AND dim_fecha.anio = 2026\n  AND bi.dim_tienda.canal = 'Web'"
+ },
+ {
+  "contexto": "estrella",
+  "pregunta": "¿Cuántos pedidos hubo en noviembre de 2026?",
+  "buena": 8018.0,
+  "dada": 8018.0,
+  "bien": true,
+  "sql": "SELECT COUNT(DISTINCT pedido_id) FROM bi.hechos_ventas WHERE fecha >= '2026-11-01' AND fecha < '2027-01-01'"
+ },
+ {
+  "contexto": "estrella",
+  "pregunta": "¿Cuál fue el ticket medio de noviembre de 2026?",
+  "buena": 130.56222873534549,
+  "dada": "InvalidDatetimeFormat: invalid input syntax for type date: \"noviembre\"",
+  "bien": false,
+  "sql": "SELECT (SUM(v.importe) * 1.0) / COUNT(DISTINCT v.pedido_id) AS ticket_medio\nFROM bi.hechos_ventas v\nJOIN bi.dim_fecha f ON v.fecha = f.fecha\nWHERE f.anio = 2026 AND f.mes = 'noviembre'"
+ },
+ {
+  "contexto": "estrella",
+  "pregunta": "¿Cuántas unidades se devolvieron en noviembre de 2026?",
+  "buena": 922.0,
+  "dada": 922.0,
+  "bien": true,
+  "sql": "SELECT SUM(unidades) FROM bi.hechos_devoluciones WHERE fecha >= '2026-11-01' AND fecha < '2027-11-01'"
+ },
+ {
+  "contexto": "estrella",
+  "pregunta": "¿Cuáles fueron las ventas netas de noviembre de 2026?",
+  "buena": 963226.36,
+  "dada": 963226.36,
+  "bien": true,
+  "sql": "SELECT (SELECT SUM(ventas.importe) FROM bi.hechos_ventas ventas WHERE ventas.fecha >= '2026-11-01' AND ventas.fecha < '2027-11-01') - (SELECT SUM(devoluciones.importe) FROM bi.hechos_devoluciones devoluciones WHERE devoluciones.fecha >= '2026-11-01' AND devoluciones.fecha < '2027-11-01') AS ventas_netas_noviembre_2026"
+ },
+ {
+  "contexto": "estrella",
+  "pregunta": "¿Cuál fue el margen en euros de octubre de 2026?",
+  "buena": 371401.85,
+  "dada": 371401.85,
+  "bien": true,
+  "sql": "SELECT (SUM(hechos_ventas.importe) - SUM(hechos_ventas.coste)) AS margen\nFROM bi.hechos_ventas\nJOIN bi.dim_fecha ON hechos_ventas.fecha = dim_fecha.fecha\nWHERE dim_fecha.anio = 2026 AND dim_fecha.mes_num = 10"
+ },
+ {
+  "contexto": "estrella",
+  "pregunta": "¿Cuál fue la conversión de noviembre de 2026, en porcentaje?",
+  "buena": 5.221683859539439,
+  "dada": "UndefinedColumn: column \"visitas\" does not exist",
+  "bien": false,
+  "sql": "SELECT \n  (COUNT(DISTINCT pedido_id) * 100.0 / COUNT(DISTINCT visitas)) AS conversion\nFROM \n  bi.hechos_ventas hv\nJOIN \n  bi.dim_fecha df ON hv.fecha = df.fecha\nWHERE \n  df.anio = 2026 AND df.mes = 'noviembre'"
+ },
+ {
+  "contexto": "estrella",
+  "pregunta": "¿Cuáles fueron las ventas brutas de la categoría Escalada en mayo de 2026?",
+  "buena": 43431.52,
+  "dada": 43431.52,
+  "bien": true,
+  "sql": "SELECT SUM(hechos_ventas.importe) AS ventas_brutas\nFROM bi.hechos_ventas\nJOIN bi.dim_producto ON bi.hechos_ventas.producto_clave = bi.dim_producto.producto_clave\nWHERE bi.dim_producto.categoria = 'Escalada'\n  AND bi.hechos_ventas.fecha >= '2026-05-01'\n  AND bi.hechos_ventas.fecha < '2026-06-01'"
+ },
+ {
+  "contexto": "estrella",
+  "pregunta": "¿Cuáles fueron las ventas brutas de las tiendas de siempre en noviembre de 2026?",
+  "buena": 544620.93,
+  "dada": 544620.93,
+  "bien": true,
+  "sql": "SELECT SUM(hechos_ventas.importe) AS ventas_brutas\nFROM bi.hechos_ventas\nJOIN bi.dim_tienda ON hechos_ventas.tienda_id = dim_tienda.tienda_id\nWHERE dim_tienda.canal = 'Tienda'\n  AND dim_tienda.comparable = TRUE\n  AND hechos_ventas.fecha >= '2026-11-01'\n  AND hechos_ventas.fecha < '2027-12-01'"
+ },
+ {
+  "contexto": "estrella",
+  "pregunta": "¿Cuántas unidades de Calzado se vendieron en la web en noviembre de 2026?",
+  "buena": 1697.0,
+  "dada": 1697.0,
+  "bien": true,
+  "sql": "SELECT SUM(unidades) \nFROM bi.hechos_ventas \nJOIN bi.dim_producto ON bi.hechos_ventas.producto_clave = bi.dim_producto.producto_clave \nWHERE bi.dim_producto.categoria = 'Calzado' \n  AND bi.hechos_ventas.tienda_id IN (SELECT tienda_id FROM bi.dim_tienda WHERE canal = 'Web') \n  AND EXTRACT(MONTH FROM bi.hechos_ventas.fecha) = 11 \n  AND EXTRACT(YEAR FROM bi.hechos_ventas.fecha) = 2026"
+ },
+ {
+  "contexto": "estrella",
+  "pregunta": "¿Cuáles fueron las ventas brutas del viernes 27 de noviembre de 2026?",
+  "buena": 98465.02,
+  "dada": 98465.02,
+  "bien": true,
+  "sql": "SELECT SUM(importe) \nFROM bi.hechos_ventas \nWHERE fecha = '2026-11-27' AND EXTRACT(DOW FROM fecha) = 5"
+ }
+]

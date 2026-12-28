@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Productos con retardo</title>
+  </head>
+  <body>
+    <h1>Productos con retardo</h1>
+    <button type="button" id="anadir">Añadir producto</button>
+    <ul aria-label="Productos"></ul>
+    <script>
+      let contador = 0
+      document.getElementById('anadir').addEventListener('click', () => {
+        const numero = ++contador
+        // Simula un servidor: el producto aparece entre 0 y 130 ms después.
+        setTimeout(() => {
+          const li = document.createElement('li')
+          li.textContent = `Producto ${numero}`
+          document.querySelector('ul').append(li)
+        }, Math.random() * 130)
+      })
+    </script>
+  </body>
+</html>

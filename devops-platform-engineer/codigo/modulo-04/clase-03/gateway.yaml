@@ -1,0 +1,21 @@
+# El punto de entrada, en su propio namespace: lo gobierna plataforma.
+# Acepta rutas de cualquier namespace; cada equipo adjunta las suyas.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: infraestructura
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: entrada
+  namespace: infraestructura
+spec:
+  gatewayClassName: eg
+  listeners:
+    - name: http
+      protocol: HTTP
+      port: 80
+      allowedRoutes:
+        namespaces:
+          from: All

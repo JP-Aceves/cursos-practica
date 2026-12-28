@@ -1,0 +1,7 @@
+@import "tailwindcss" source(none);
+@source "./pagina.html";
+
+@theme {
+  --color-*: initial;
+  --color-marca-600: oklch(0.55 0.15 160);
+}

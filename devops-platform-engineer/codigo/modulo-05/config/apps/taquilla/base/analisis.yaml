@@ -1,0 +1,20 @@
+# Mide la tasa de respuestas 5xx de la versión nueva (solo sus Pods, por el hash de la plantilla).
+# Si supera el 5 % dos veces, el Rollout aborta y el tráfico vuelve a la versión estable.
+apiVersion: argoproj.io/v1alpha1
+kind: AnalysisTemplate
+metadata:
+  name: sin-5xx
+spec:
+  args:
+    - name: canary-hash
+  metrics:
+    - name: tasa-5xx
+      interval: 20s
+      failureLimit: 1
+      successCondition: result[0] < 0.05
+      provider:
+        prometheus:
+          address: http://prometheus.monitoring:9090
+          query: |
+            (sum(rate(http_requests_total{code=~"5..", hash="{{args.canary-hash}}"}[1m])) or vector(0))
+            / sum(rate(http_requests_total{hash="{{args.canary-hash}}"}[1m]))

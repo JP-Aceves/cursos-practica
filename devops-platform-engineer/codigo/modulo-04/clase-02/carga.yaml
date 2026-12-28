@@ -1,0 +1,30 @@
+# Genera carga contra el Service «api» con la propia imagen de Taquilla: 24 bucles de fetch a /health
+# durante 240 s. No hace falta bajar ninguna herramienta de carga.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: carga
+spec:
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 300
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: carga
+          image: localhost:5001/taquilla@sha256:74eb37e2749d5f69ca534f77ad7ab0dae7ccc7a7b2c0e408b6e607788f8dea34
+          command:
+            - node
+            - -e
+            - |
+              const fin = Date.now() + 240_000;
+              let n = 0;
+              const bucle = async () => {
+                while (Date.now() < fin) { await fetch('http://api/health').then(r => r.arrayBuffer()).catch(() => {}); n++; }
+              };
+              await Promise.all(Array.from({ length: 24 }, bucle));
+              console.log('peticiones:', n);
+          resources:
+            requests:
+              cpu: 100m
+              memory: 64Mi

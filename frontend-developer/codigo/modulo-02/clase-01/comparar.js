@@ -1,0 +1,14 @@
+console.log(1 == "1");
+console.log(1 === "1");
+console.log(0 == "");
+console.log(null == undefined);
+console.log(null === undefined);
+console.log(NaN === NaN);
+console.log("5" + 1);
+console.log("5" - 1);
+console.log(0 || "sin dato");
+console.log(0 ?? "sin dato");
+console.log(null ?? "sin dato");
+const lectura = { titulo: "Dune", autor: { nombre: "Herbert" } };
+console.log(lectura.autor?.nombre);
+console.log(lectura.editorial?.nombre);

@@ -1,0 +1,901 @@
+comentario_id,texto,tema
+1,"Esta semana en general contento, aunque faltaban las patatas. Espero respuesta.",producto
+2,la fruta sin madurar. Espero respuesta.,producto
+3,"La verdad, mi pareja dice que pago más por lo mismo y había moho en las fresas.",precio
+4,"no suelo quejarme, cambiaron la hora sin avisar. Gracias.",entrega
+5,el repartidor no llamó. Lo pensaré.,entrega
+6,"Buenas, no suelo quejarme, había moho en las fresas y cambiaron la hora sin avisar. Lo pensaré.",producto
+7,Esta semana la caja está bien pero vino menos verdura. Gracias.,producto
+8,"Buenas, llevo meses con vosotros y los tomates venían golpeados. Lo pensaré.",producto
+9,"Buenas, en general contento, aunque faltaban las patatas y vino otro día. Así no sigo.",producto
+10,la caja está bien pero nadie avisó del retraso y la fruta sin madurar. Un saludo.,entrega
+11,Otra vez: vino menos verdura. Gracias.,producto
+12,"Hola, mi pareja dice que los tomates venían golpeados.",producto
+13,"Hola, no suelo quejarme, faltaban las patatas. Gracias.",producto
+14,"Hola, llevo meses con vosotros y sale más cara que el mercado y la dejaron en el portal. Lo pensaré.",precio
+15,"Esta semana no suelo quejarme, el descuento no se aplicó. Espero respuesta.",precio
+16,Otra vez: llegó dos horas tarde. Un saludo.,entrega
+17,Otra vez: mi pareja dice que la lechuga estaba mustia y el repartidor no llamó. Gracias.,producto
+18,"no suelo quejarme, faltaban las patatas. Espero respuesta.",producto
+19,"La verdad, en general contento, aunque la fruta sin madurar y cambiaron la hora sin avisar. Gracias.",producto
+20,"La verdad, mi pareja dice que sale más cara que el mercado. Así no sigo.",precio
+21,"no suelo quejarme, no entiendo la factura y vino menos verdura. Lo pensaré.",precio
+22,mi pareja dice que nadie avisó del retraso. Un saludo.,entrega
+23,"Hola, no suelo quejarme, había moho en las fresas. Un saludo.",producto
+24,"Buenas, me cobraron dos veces. Espero respuesta.",precio
+25,"Buenas, llevo meses con vosotros y vino menos verdura y llegó dos horas tarde. Así no sigo.",producto
+26,"La verdad, no suelo quejarme, vino menos verdura. Así no sigo.",producto
+27,Esta semana mi pareja dice que nadie avisó del retraso y el descuento no se aplicó. Así no sigo.,entrega
+28,"La verdad, mi pareja dice que nadie avisó del retraso.",entrega
+29,Otra vez: vino otro día.,entrega
+30,"Otra vez: en general contento, aunque faltaban las patatas. Lo pensaré.",producto
+31,"La verdad, había moho en las fresas. Espero respuesta.",producto
+32,la caja está bien pero los tomates venían golpeados. Gracias.,producto
+33,"Hola, no suelo quejarme, vino menos verdura. Lo pensaré.",producto
+34,"Buenas, mi pareja dice que faltaban las patatas y el descuento no se aplicó. Lo pensaré.",producto
+35,"Otra vez: en general contento, aunque vino menos verdura. Espero respuesta.",producto
+36,"Esta semana en general contento, aunque el repartidor no llamó y el descuento no se aplicó. Gracias.",entrega
+37,la caja está bien pero sale más cara que el mercado y la lechuga estaba mustia. Gracias.,precio
+38,"Buenas, llevo meses con vosotros y faltaban las patatas. Espero respuesta.",producto
+39,"Hola, la caja está bien pero la dejaron en el portal y la lechuga estaba mustia. Espero respuesta.",entrega
+40,"Otra vez: no suelo quejarme, no entiendo la factura. Lo pensaré.",precio
+41,Otra vez: la caja está bien pero los tomates venían golpeados. Lo pensaré.,producto
+42,"Otra vez: en general contento, aunque ha subido demasiado y nadie avisó del retraso. Espero respuesta.",precio
+43,Otra vez: mi pareja dice que el repartidor no llamó.,entrega
+44,Esta semana mi pareja dice que nadie avisó del retraso. Un saludo.,entrega
+45,"Otra vez: no suelo quejarme, nadie avisó del retraso. Así no sigo.",entrega
+46,"Buenas, la caja está bien pero los tomates venían golpeados. Así no sigo.",producto
+47,"Buenas, llevo meses con vosotros y vino menos verdura y cambiaron la hora sin avisar. Así no sigo.",producto
+48,Otra vez: llevo meses con vosotros y llegó dos horas tarde. Gracias.,entrega
+49,"Buenas, nadie avisó del retraso. Un saludo.",entrega
+50,Esta semana vino otro día. Así no sigo.,entrega
+51,la caja está bien pero la dejaron en el portal. Un saludo.,entrega
+52,Esta semana mi pareja dice que el repartidor no llamó.,entrega
+53,llevo meses con vosotros y la dejaron en el portal. Espero respuesta.,entrega
+54,"Buenas, mi pareja dice que me cobraron dos veces y los tomates venían golpeados. Espero respuesta.",precio
+55,la caja está bien pero vino menos verdura. Lo pensaré.,producto
+56,"La verdad, llevo meses con vosotros y cambiaron la hora sin avisar y los tomates venían golpeados. Gracias.",entrega
+57,"Buenas, los tomates venían golpeados. Así no sigo.",producto
+58,"Buenas, la caja está bien pero vino otro día.",entrega
+59,"Otra vez: en general contento, aunque los tomates venían golpeados. Así no sigo.",producto
+60,"Otra vez: no suelo quejarme, sale más cara que el mercado.",precio
+61,"Hola, no suelo quejarme, faltaban las patatas. Un saludo.",producto
+62,"Buenas, no suelo quejarme, faltaban las patatas. Un saludo.",producto
+63,"Hola, mi pareja dice que la lechuga estaba mustia. Un saludo.",producto
+64,"Otra vez: no suelo quejarme, nadie avisó del retraso. Gracias.",entrega
+65,"Hola, no suelo quejarme, había moho en las fresas. Un saludo.",producto
+66,Esta semana la caja está bien pero sale más cara que el mercado. Gracias.,precio
+67,Esta semana la caja está bien pero vino otro día.,entrega
+68,"Hola, mi pareja dice que nadie avisó del retraso.",entrega
+69,"no suelo quejarme, vino otro día. Un saludo.",entrega
+70,Esta semana faltaban las patatas. Un saludo.,producto
+71,me cobraron dos veces.,precio
+72,"Hola, nadie avisó del retraso. Espero respuesta.",entrega
+73,"Buenas, la fruta sin madurar. Espero respuesta.",producto
+74,"Hola, la caja está bien pero había moho en las fresas. Lo pensaré.",producto
+75,"Buenas, llevo meses con vosotros y vino otro día.",entrega
+76,"Hola, la caja está bien pero la lechuga estaba mustia. Lo pensaré.",producto
+77,llevo meses con vosotros y llegó dos horas tarde. Un saludo.,entrega
+78,"Buenas, mi pareja dice que el repartidor no llamó y pago más por lo mismo. Un saludo.",entrega
+79,"La verdad, llevo meses con vosotros y el repartidor no llamó y pago más por lo mismo. Espero respuesta.",entrega
+80,"Esta semana en general contento, aunque sale más cara que el mercado y el repartidor no llamó. Lo pensaré.",precio
+81,"Hola, en general contento, aunque nadie avisó del retraso. Gracias.",entrega
+82,"La verdad, pago más por lo mismo. Así no sigo.",precio
+83,Otra vez: llevo meses con vosotros y el repartidor no llamó.,entrega
+84,"Buenas, llevo meses con vosotros y vino otro día. Gracias.",entrega
+85,"Hola, la caja está bien pero el repartidor no llamó. Espero respuesta.",entrega
+86,"Hola, no suelo quejarme, faltaban las patatas.",producto
+87,"La verdad, la caja está bien pero la dejaron en el portal y pago más por lo mismo. Gracias.",entrega
+88,"Otra vez: no suelo quejarme, los tomates venían golpeados y pago más por lo mismo.",producto
+89,Esta semana llevo meses con vosotros y cambiaron la hora sin avisar. Un saludo.,entrega
+90,"Esta semana en general contento, aunque el descuento no se aplicó. Espero respuesta.",precio
+91,Otra vez: no entiendo la factura. Así no sigo.,precio
+92,la caja está bien pero llegó dos horas tarde. Así no sigo.,entrega
+93,"La verdad, la caja está bien pero la dejaron en el portal.",entrega
+94,"Buenas, en general contento, aunque los tomates venían golpeados. Espero respuesta.",producto
+95,Esta semana mi pareja dice que llegó dos horas tarde.,entrega
+96,la caja está bien pero llegó dos horas tarde. Espero respuesta.,entrega
+97,Esta semana mi pareja dice que cambiaron la hora sin avisar. Lo pensaré.,entrega
+98,Otra vez: la caja está bien pero no entiendo la factura. Gracias.,precio
+99,Otra vez: llevo meses con vosotros y cambiaron la hora sin avisar. Lo pensaré.,entrega
+100,"Esta semana no suelo quejarme, cambiaron la hora sin avisar. Así no sigo.",entrega
+101,Otra vez: mi pareja dice que había moho en las fresas. Un saludo.,producto
+102,mi pareja dice que la dejaron en el portal. Lo pensaré.,entrega
+103,"La verdad, la caja está bien pero había moho en las fresas. Así no sigo.",producto
+104,"Buenas, la caja está bien pero cambiaron la hora sin avisar. Espero respuesta.",entrega
+105,Esta semana llevo meses con vosotros y vino otro día y no entiendo la factura.,entrega
+106,"Hola, no suelo quejarme, ha subido demasiado. Así no sigo.",precio
+107,Otra vez: la caja está bien pero nadie avisó del retraso. Espero respuesta.,entrega
+108,Otra vez: llevo meses con vosotros y no entiendo la factura y los tomates venían golpeados. Así no sigo.,precio
+109,"Hola, llevo meses con vosotros y sale más cara que el mercado. Espero respuesta.",precio
+110,"Hola, mi pareja dice que nadie avisó del retraso.",entrega
+111,Esta semana mi pareja dice que el repartidor no llamó y pago más por lo mismo. Lo pensaré.,entrega
+112,"Buenas, mi pareja dice que la lechuga estaba mustia. Lo pensaré.",producto
+113,"Otra vez: no suelo quejarme, había moho en las fresas. Así no sigo.",producto
+114,Esta semana llevo meses con vosotros y vino menos verdura y no entiendo la factura. Gracias.,producto
+115,"La verdad, mi pareja dice que la fruta sin madurar. Un saludo.",producto
+116,mi pareja dice que cambiaron la hora sin avisar. Así no sigo.,entrega
+117,"no suelo quejarme, llegó dos horas tarde. Espero respuesta.",entrega
+118,"Hola, en general contento, aunque cambiaron la hora sin avisar. Gracias.",entrega
+119,"La verdad, la caja está bien pero el repartidor no llamó.",entrega
+120,Otra vez: la caja está bien pero había moho en las fresas. Espero respuesta.,producto
+121,Esta semana mi pareja dice que el repartidor no llamó y no entiendo la factura. Gracias.,entrega
+122,"Hola, la caja está bien pero nadie avisó del retraso. Así no sigo.",entrega
+123,"La verdad, la caja está bien pero el repartidor no llamó. Lo pensaré.",entrega
+124,Otra vez: llevo meses con vosotros y pago más por lo mismo y la lechuga estaba mustia. Así no sigo.,precio
+125,Otra vez: la caja está bien pero nadie avisó del retraso. Así no sigo.,entrega
+126,Otra vez: mi pareja dice que el descuento no se aplicó. Así no sigo.,precio
+127,"La verdad, llevo meses con vosotros y la lechuga estaba mustia y vino otro día.",producto
+128,llevo meses con vosotros y la dejaron en el portal. Espero respuesta.,entrega
+129,"Buenas, no suelo quejarme, vino otro día.",entrega
+130,"La verdad, la dejaron en el portal. Espero respuesta.",entrega
+131,"Buenas, en general contento, aunque el descuento no se aplicó y la lechuga estaba mustia. Así no sigo.",precio
+132,"Buenas, la caja está bien pero había moho en las fresas y llegó dos horas tarde. Así no sigo.",producto
+133,"Hola, en general contento, aunque ha subido demasiado. Así no sigo.",precio
+134,Otra vez: llevo meses con vosotros y vino otro día y faltaban las patatas. Un saludo.,entrega
+135,Esta semana la dejaron en el portal. Espero respuesta.,entrega
+136,Esta semana mi pareja dice que cambiaron la hora sin avisar y vino menos verdura. Espero respuesta.,entrega
+137,"Hola, llevo meses con vosotros y vino menos verdura y ha subido demasiado.",producto
+138,"Otra vez: en general contento, aunque pago más por lo mismo. Gracias.",precio
+139,"Otra vez: no suelo quejarme, cambiaron la hora sin avisar y sale más cara que el mercado. Así no sigo.",entrega
+140,"Hola, en general contento, aunque vino otro día. Gracias.",entrega
+141,Esta semana mi pareja dice que vino otro día. Lo pensaré.,entrega
+142,"La verdad, mi pareja dice que vino menos verdura. Así no sigo.",producto
+143,"Hola, la caja está bien pero sale más cara que el mercado y llegó dos horas tarde. Gracias.",precio
+144,"La verdad, la caja está bien pero llegó dos horas tarde. Espero respuesta.",entrega
+145,vino menos verdura. Gracias.,producto
+146,"Hola, no suelo quejarme, la lechuga estaba mustia y el descuento no se aplicó. Un saludo.",producto
+147,"Buenas, no suelo quejarme, había moho en las fresas y el descuento no se aplicó. Un saludo.",producto
+148,Otra vez: vino otro día. Espero respuesta.,entrega
+149,"Esta semana en general contento, aunque cambiaron la hora sin avisar. Gracias.",entrega
+150,"La verdad, llevo meses con vosotros y faltaban las patatas. Gracias.",producto
+151,"Buenas, no suelo quejarme, vino menos verdura. Un saludo.",producto
+152,Esta semana llegó dos horas tarde. Así no sigo.,entrega
+153,"Otra vez: en general contento, aunque la fruta sin madurar y la dejaron en el portal. Un saludo.",producto
+154,"La verdad, nadie avisó del retraso.",entrega
+155,"Esta semana no suelo quejarme, vino menos verdura. Así no sigo.",producto
+156,"Esta semana en general contento, aunque me cobraron dos veces. Un saludo.",precio
+157,"Hola, en general contento, aunque cambiaron la hora sin avisar. Lo pensaré.",entrega
+158,"Otra vez: en general contento, aunque faltaban las patatas. Gracias.",producto
+159,"Buenas, mi pareja dice que la dejaron en el portal. Lo pensaré.",entrega
+160,llevo meses con vosotros y pago más por lo mismo. Gracias.,precio
+161,"La verdad, cambiaron la hora sin avisar. Gracias.",entrega
+162,"Hola, mi pareja dice que el repartidor no llamó. Espero respuesta.",entrega
+163,Otra vez: ha subido demasiado. Espero respuesta.,precio
+164,Otra vez: llevo meses con vosotros y vino menos verdura. Espero respuesta.,producto
+165,"Hola, la caja está bien pero sale más cara que el mercado y la lechuga estaba mustia. Así no sigo.",precio
+166,Esta semana la caja está bien pero la dejaron en el portal. Un saludo.,entrega
+167,la lechuga estaba mustia. Gracias.,producto
+168,"Buenas, vino otro día. Gracias.",entrega
+169,"La verdad, la caja está bien pero la dejaron en el portal. Gracias.",entrega
+170,"La verdad, ha subido demasiado. Lo pensaré.",precio
+171,"La verdad, llevo meses con vosotros y nadie avisó del retraso. Un saludo.",entrega
+172,mi pareja dice que el repartidor no llamó. Así no sigo.,entrega
+173,"Otra vez: en general contento, aunque nadie avisó del retraso. Espero respuesta.",entrega
+174,Otra vez: mi pareja dice que la lechuga estaba mustia. Lo pensaré.,producto
+175,"La verdad, mi pareja dice que ha subido demasiado. Gracias.",precio
+176,"La verdad, llevo meses con vosotros y pago más por lo mismo. Espero respuesta.",precio
+177,"La verdad, llevo meses con vosotros y los tomates venían golpeados y llegó dos horas tarde. Lo pensaré.",producto
+178,"Buenas, en general contento, aunque sale más cara que el mercado y faltaban las patatas. Un saludo.",precio
+179,llevo meses con vosotros y faltaban las patatas. Un saludo.,producto
+180,"Buenas, la caja está bien pero los tomates venían golpeados. Espero respuesta.",producto
+181,"Hola, la caja está bien pero la lechuga estaba mustia. Espero respuesta.",producto
+182,"La verdad, nadie avisó del retraso. Así no sigo.",entrega
+183,Esta semana la dejaron en el portal. Lo pensaré.,entrega
+184,"en general contento, aunque vino otro día. Un saludo.",entrega
+185,"La verdad, mi pareja dice que el descuento no se aplicó y nadie avisó del retraso. Un saludo.",precio
+186,"La verdad, mi pareja dice que el repartidor no llamó y vino menos verdura. Un saludo.",entrega
+187,"Buenas, la caja está bien pero el repartidor no llamó. Lo pensaré.",entrega
+188,Otra vez: la caja está bien pero la lechuga estaba mustia. Lo pensaré.,producto
+189,"Hola, la caja está bien pero la fruta sin madurar y ha subido demasiado. Lo pensaré.",producto
+190,Otra vez: faltaban las patatas. Gracias.,producto
+191,"no suelo quejarme, había moho en las fresas. Espero respuesta.",producto
+192,"Buenas, llevo meses con vosotros y la lechuga estaba mustia.",producto
+193,Otra vez: llevo meses con vosotros y vino menos verdura.,producto
+194,mi pareja dice que faltaban las patatas.,producto
+195,Otra vez: mi pareja dice que la dejaron en el portal. Lo pensaré.,entrega
+196,Otra vez: mi pareja dice que sale más cara que el mercado. Espero respuesta.,precio
+197,Otra vez: llevo meses con vosotros y la lechuga estaba mustia. Un saludo.,producto
+198,"La verdad, no suelo quejarme, faltaban las patatas. Espero respuesta.",producto
+199,Esta semana la caja está bien pero la fruta sin madurar y pago más por lo mismo. Gracias.,producto
+200,"Buenas, no suelo quejarme, vino menos verdura. Así no sigo.",producto
+201,"Hola, no suelo quejarme, la dejaron en el portal y no entiendo la factura. Así no sigo.",entrega
+202,Esta semana la caja está bien pero faltaban las patatas. Un saludo.,producto
+203,"La verdad, llevo meses con vosotros y el descuento no se aplicó. Espero respuesta.",precio
+204,"Hola, mi pareja dice que pago más por lo mismo. Lo pensaré.",precio
+205,"Esta semana no suelo quejarme, vino menos verdura y vino otro día. Lo pensaré.",producto
+206,Esta semana mi pareja dice que la dejaron en el portal. Gracias.,entrega
+207,Otra vez: la caja está bien pero sale más cara que el mercado. Así no sigo.,precio
+208,"Buenas, no suelo quejarme, ha subido demasiado. Espero respuesta.",precio
+209,"La verdad, no suelo quejarme, la fruta sin madurar. Un saludo.",producto
+210,la caja está bien pero vino menos verdura. Así no sigo.,producto
+211,"La verdad, cambiaron la hora sin avisar. Espero respuesta.",entrega
+212,nadie avisó del retraso. Así no sigo.,entrega
+213,"Hola, mi pareja dice que vino menos verdura. Así no sigo.",producto
+214,Esta semana no entiendo la factura. Así no sigo.,precio
+215,"Otra vez: no suelo quejarme, llegó dos horas tarde. Espero respuesta.",entrega
+216,"en general contento, aunque no entiendo la factura. Gracias.",precio
+217,"Buenas, no suelo quejarme, el descuento no se aplicó. Un saludo.",precio
+218,"Buenas, mi pareja dice que el descuento no se aplicó.",precio
+219,Otra vez: mi pareja dice que ha subido demasiado. Un saludo.,precio
+220,Otra vez: vino menos verdura. Gracias.,producto
+221,Esta semana había moho en las fresas.,producto
+222,"Hola, llegó dos horas tarde. Lo pensaré.",entrega
+223,"Buenas, en general contento, aunque nadie avisó del retraso. Espero respuesta.",entrega
+224,Esta semana mi pareja dice que faltaban las patatas y el descuento no se aplicó. Gracias.,producto
+225,"Buenas, no suelo quejarme, el repartidor no llamó.",entrega
+226,"Hola, mi pareja dice que vino menos verdura. Espero respuesta.",producto
+227,"Hola, mi pareja dice que pago más por lo mismo. Así no sigo.",precio
+228,mi pareja dice que me cobraron dos veces y vino menos verdura. Lo pensaré.,precio
+229,"Hola, en general contento, aunque faltaban las patatas y no entiendo la factura. Gracias.",producto
+230,"Esta semana no suelo quejarme, había moho en las fresas. Gracias.",producto
+231,"Otra vez: no suelo quejarme, había moho en las fresas. Un saludo.",producto
+232,"Hola, llevo meses con vosotros y vino menos verdura y ha subido demasiado. Así no sigo.",producto
+233,"La verdad, la caja está bien pero no entiendo la factura. Un saludo.",precio
+234,"Buenas, mi pareja dice que vino menos verdura. Lo pensaré.",producto
+235,mi pareja dice que había moho en las fresas.,producto
+236,"Otra vez: no suelo quejarme, los tomates venían golpeados. Gracias.",producto
+237,llevo meses con vosotros y la dejaron en el portal y no entiendo la factura. Así no sigo.,entrega
+238,"La verdad, llevo meses con vosotros y llegó dos horas tarde. Gracias.",entrega
+239,"Buenas, no suelo quejarme, la fruta sin madurar. Espero respuesta.",producto
+240,"Esta semana no suelo quejarme, nadie avisó del retraso. Así no sigo.",entrega
+241,"La verdad, cambiaron la hora sin avisar y me cobraron dos veces. Gracias.",entrega
+242,"La verdad, la caja está bien pero nadie avisó del retraso. Gracias.",entrega
+243,Otra vez: la caja está bien pero pago más por lo mismo. Un saludo.,precio
+244,Esta semana me cobraron dos veces y había moho en las fresas.,precio
+245,Otra vez: mi pareja dice que nadie avisó del retraso.,entrega
+246,Esta semana la caja está bien pero nadie avisó del retraso y la lechuga estaba mustia. Un saludo.,entrega
+247,"La verdad, llegó dos horas tarde. Gracias.",entrega
+248,la caja está bien pero los tomates venían golpeados. Espero respuesta.,producto
+249,Esta semana mi pareja dice que cambiaron la hora sin avisar y la lechuga estaba mustia.,entrega
+250,mi pareja dice que ha subido demasiado. Un saludo.,precio
+251,Otra vez: mi pareja dice que llegó dos horas tarde. Gracias.,entrega
+252,"La verdad, la caja está bien pero ha subido demasiado.",precio
+253,Esta semana la caja está bien pero la lechuga estaba mustia. Así no sigo.,producto
+254,Esta semana llevo meses con vosotros y vino otro día. Espero respuesta.,entrega
+255,Esta semana la fruta sin madurar. Un saludo.,producto
+256,mi pareja dice que había moho en las fresas y vino otro día. Gracias.,producto
+257,"Buenas, la caja está bien pero el descuento no se aplicó. Gracias.",precio
+258,"Hola, la caja está bien pero vino otro día. Un saludo.",entrega
+259,"Buenas, en general contento, aunque la fruta sin madurar. Espero respuesta.",producto
+260,"La verdad, no suelo quejarme, el repartidor no llamó. Así no sigo.",entrega
+261,Otra vez: llevo meses con vosotros y la dejaron en el portal y no entiendo la factura. Así no sigo.,entrega
+262,"Buenas, en general contento, aunque no entiendo la factura y había moho en las fresas. Así no sigo.",precio
+263,"Hola, la caja está bien pero el repartidor no llamó. Lo pensaré.",entrega
+264,"La verdad, mi pareja dice que el descuento no se aplicó. Así no sigo.",precio
+265,"Hola, llevo meses con vosotros y me cobraron dos veces y el repartidor no llamó. Espero respuesta.",precio
+266,"Hola, la caja está bien pero había moho en las fresas. Un saludo.",producto
+267,Otra vez: la fruta sin madurar y llegó dos horas tarde. Así no sigo.,producto
+268,mi pareja dice que el repartidor no llamó. Espero respuesta.,entrega
+269,llevo meses con vosotros y el repartidor no llamó. Gracias.,entrega
+270,"Hola, mi pareja dice que ha subido demasiado.",precio
+271,"Buenas, el descuento no se aplicó.",precio
+272,"Buenas, la dejaron en el portal y no entiendo la factura.",entrega
+273,"no suelo quejarme, la dejaron en el portal.",entrega
+274,Otra vez: la caja está bien pero cambiaron la hora sin avisar. Un saludo.,entrega
+275,"La verdad, no suelo quejarme, la lechuga estaba mustia y ha subido demasiado. Gracias.",producto
+276,"La verdad, llevo meses con vosotros y había moho en las fresas. Un saludo.",producto
+277,llevo meses con vosotros y me cobraron dos veces y el repartidor no llamó. Así no sigo.,precio
+278,llevo meses con vosotros y me cobraron dos veces. Un saludo.,precio
+279,"La verdad, la caja está bien pero vino otro día y los tomates venían golpeados.",entrega
+280,Esta semana llevo meses con vosotros y los tomates venían golpeados. Gracias.,producto
+281,"Hola, no suelo quejarme, llegó dos horas tarde. Así no sigo.",entrega
+282,"Otra vez: en general contento, aunque llegó dos horas tarde. Así no sigo.",entrega
+283,"Hola, en general contento, aunque el repartidor no llamó. Gracias.",entrega
+284,"Esta semana en general contento, aunque había moho en las fresas y me cobraron dos veces. Así no sigo.",producto
+285,"Hola, mi pareja dice que los tomates venían golpeados.",producto
+286,Esta semana la caja está bien pero cambiaron la hora sin avisar. Espero respuesta.,entrega
+287,"La verdad, mi pareja dice que cambiaron la hora sin avisar.",entrega
+288,"no suelo quejarme, vino menos verdura. Un saludo.",producto
+289,"Otra vez: no suelo quejarme, pago más por lo mismo y había moho en las fresas. Lo pensaré.",precio
+290,"La verdad, en general contento, aunque ha subido demasiado. Gracias.",precio
+291,"Otra vez: en general contento, aunque el descuento no se aplicó. Lo pensaré.",precio
+292,había moho en las fresas.,producto
+293,"Hola, la caja está bien pero la fruta sin madurar y el repartidor no llamó. Gracias.",producto
+294,"Hola, nadie avisó del retraso. Un saludo.",entrega
+295,la caja está bien pero la lechuga estaba mustia.,producto
+296,la caja está bien pero pago más por lo mismo. Gracias.,precio
+297,"Esta semana en general contento, aunque había moho en las fresas.",producto
+298,Otra vez: nadie avisó del retraso y la fruta sin madurar.,entrega
+299,"Otra vez: en general contento, aunque la fruta sin madurar.",producto
+300,"Otra vez: en general contento, aunque el repartidor no llamó y el descuento no se aplicó. Lo pensaré.",entrega
+301,Esta semana los tomates venían golpeados. Espero respuesta.,producto
+302,Esta semana llevo meses con vosotros y el descuento no se aplicó y la fruta sin madurar. Espero respuesta.,precio
+303,"Hola, el repartidor no llamó. Lo pensaré.",entrega
+304,llevo meses con vosotros y vino menos verdura y sale más cara que el mercado. Espero respuesta.,producto
+305,Otra vez: la caja está bien pero la dejaron en el portal.,entrega
+306,la caja está bien pero la lechuga estaba mustia. Así no sigo.,producto
+307,"Buenas, en general contento, aunque faltaban las patatas. Espero respuesta.",producto
+308,los tomates venían golpeados y llegó dos horas tarde. Un saludo.,producto
+309,Esta semana la caja está bien pero cambiaron la hora sin avisar. Gracias.,entrega
+310,"Hola, llevo meses con vosotros y nadie avisó del retraso. Espero respuesta.",entrega
+311,Esta semana mi pareja dice que faltaban las patatas.,producto
+312,"La verdad, llevo meses con vosotros y la lechuga estaba mustia. Un saludo.",producto
+313,Esta semana había moho en las fresas. Un saludo.,producto
+314,"La verdad, mi pareja dice que ha subido demasiado y la lechuga estaba mustia. Un saludo.",precio
+315,Esta semana vino otro día.,entrega
+316,"La verdad, llevo meses con vosotros y vino otro día. Así no sigo.",entrega
+317,"Hola, la caja está bien pero cambiaron la hora sin avisar. Gracias.",entrega
+318,Otra vez: llevo meses con vosotros y la fruta sin madurar. Lo pensaré.,producto
+319,"Otra vez: en general contento, aunque la lechuga estaba mustia. Espero respuesta.",producto
+320,"Esta semana no suelo quejarme, nadie avisó del retraso y la fruta sin madurar. Espero respuesta.",entrega
+321,"Buenas, el repartidor no llamó. Lo pensaré.",entrega
+322,"Hola, no suelo quejarme, vino otro día y los tomates venían golpeados.",entrega
+323,"Buenas, la caja está bien pero el repartidor no llamó y faltaban las patatas. Espero respuesta.",entrega
+324,"La verdad, la fruta sin madurar. Así no sigo.",producto
+325,"La verdad, no suelo quejarme, ha subido demasiado y la fruta sin madurar.",precio
+326,"Buenas, mi pareja dice que el descuento no se aplicó. Gracias.",precio
+327,"Otra vez: no suelo quejarme, nadie avisó del retraso. Lo pensaré.",entrega
+328,Esta semana llevo meses con vosotros y la dejaron en el portal y había moho en las fresas. Así no sigo.,entrega
+329,"en general contento, aunque cambiaron la hora sin avisar. Lo pensaré.",entrega
+330,Otra vez: la fruta sin madurar y el descuento no se aplicó. Un saludo.,producto
+331,"Hola, llevo meses con vosotros y vino otro día. Gracias.",entrega
+332,"Hola, llevo meses con vosotros y llegó dos horas tarde. Lo pensaré.",entrega
+333,"La verdad, mi pareja dice que la dejaron en el portal. Lo pensaré.",entrega
+334,"La verdad, llevo meses con vosotros y vino otro día. Gracias.",entrega
+335,"Hola, nadie avisó del retraso. Así no sigo.",entrega
+336,Otra vez: la caja está bien pero pago más por lo mismo.,precio
+337,Otra vez: la caja está bien pero llegó dos horas tarde. Lo pensaré.,entrega
+338,"La verdad, llevo meses con vosotros y los tomates venían golpeados. Gracias.",producto
+339,"Hola, mi pareja dice que había moho en las fresas y la dejaron en el portal. Un saludo.",producto
+340,"Esta semana en general contento, aunque la fruta sin madurar. Un saludo.",producto
+341,Otra vez: mi pareja dice que vino menos verdura. Espero respuesta.,producto
+342,"La verdad, llevo meses con vosotros y la lechuga estaba mustia y la dejaron en el portal.",producto
+343,"Hola, llevo meses con vosotros y el repartidor no llamó. Lo pensaré.",entrega
+344,"Buenas, cambiaron la hora sin avisar. Espero respuesta.",entrega
+345,"Hola, llevo meses con vosotros y había moho en las fresas. Así no sigo.",producto
+346,la caja está bien pero la lechuga estaba mustia. Un saludo.,producto
+347,"La verdad, no suelo quejarme, había moho en las fresas. Un saludo.",producto
+348,"La verdad, la caja está bien pero había moho en las fresas y ha subido demasiado. Gracias.",producto
+349,"no suelo quejarme, los tomates venían golpeados. Un saludo.",producto
+350,"no suelo quejarme, nadie avisó del retraso. Espero respuesta.",entrega
+351,"Buenas, el repartidor no llamó. Gracias.",entrega
+352,la caja está bien pero el descuento no se aplicó. Así no sigo.,precio
+353,Esta semana cambiaron la hora sin avisar. Gracias.,entrega
+354,"Buenas, cambiaron la hora sin avisar y vino menos verdura. Espero respuesta.",entrega
+355,"Esta semana en general contento, aunque sale más cara que el mercado y faltaban las patatas.",precio
+356,"Buenas, llevo meses con vosotros y cambiaron la hora sin avisar.",entrega
+357,"Buenas, llevo meses con vosotros y la fruta sin madurar y vino otro día. Gracias.",producto
+358,"Hola, no suelo quejarme, pago más por lo mismo y la lechuga estaba mustia. Espero respuesta.",precio
+359,Esta semana llevo meses con vosotros y el repartidor no llamó. Lo pensaré.,entrega
+360,nadie avisó del retraso. Espero respuesta.,entrega
+361,"no suelo quejarme, nadie avisó del retraso. Un saludo.",entrega
+362,"La verdad, la dejaron en el portal.",entrega
+363,"Buenas, en general contento, aunque llegó dos horas tarde. Un saludo.",entrega
+364,Otra vez: faltaban las patatas. Gracias.,producto
+365,"Esta semana no suelo quejarme, llegó dos horas tarde. Lo pensaré.",entrega
+366,"Esta semana no suelo quejarme, nadie avisó del retraso y los tomates venían golpeados. Un saludo.",entrega
+367,"Buenas, en general contento, aunque nadie avisó del retraso.",entrega
+368,llevo meses con vosotros y nadie avisó del retraso. Un saludo.,entrega
+369,"Buenas, el descuento no se aplicó. Gracias.",precio
+370,"no suelo quejarme, cambiaron la hora sin avisar.",entrega
+371,"Hola, llevo meses con vosotros y el repartidor no llamó. Un saludo.",entrega
+372,"La verdad, la caja está bien pero ha subido demasiado. Así no sigo.",precio
+373,Esta semana llevo meses con vosotros y nadie avisó del retraso y el descuento no se aplicó. Espero respuesta.,entrega
+374,"no suelo quejarme, la dejaron en el portal y los tomates venían golpeados. Así no sigo.",entrega
+375,"Buenas, el repartidor no llamó. Gracias.",entrega
+376,"La verdad, mi pareja dice que el repartidor no llamó. Lo pensaré.",entrega
+377,"Hola, la lechuga estaba mustia. Lo pensaré.",producto
+378,"La verdad, mi pareja dice que faltaban las patatas. Lo pensaré.",producto
+379,"Hola, la caja está bien pero vino otro día. Así no sigo.",entrega
+380,"Buenas, llevo meses con vosotros y me cobraron dos veces. Así no sigo.",precio
+381,"La verdad, en general contento, aunque me cobraron dos veces y cambiaron la hora sin avisar. Gracias.",precio
+382,Esta semana los tomates venían golpeados. Un saludo.,producto
+383,"Hola, la fruta sin madurar. Espero respuesta.",producto
+384,nadie avisó del retraso. Lo pensaré.,entrega
+385,"La verdad, mi pareja dice que nadie avisó del retraso.",entrega
+386,Otra vez: llevo meses con vosotros y pago más por lo mismo. Gracias.,precio
+387,"La verdad, llevo meses con vosotros y no entiendo la factura. Gracias.",precio
+388,Otra vez: la dejaron en el portal. Así no sigo.,entrega
+389,"Buenas, no suelo quejarme, pago más por lo mismo. Lo pensaré.",precio
+390,"Buenas, no suelo quejarme, cambiaron la hora sin avisar y los tomates venían golpeados. Gracias.",entrega
+391,"Hola, el repartidor no llamó. Así no sigo.",entrega
+392,"La verdad, no suelo quejarme, nadie avisó del retraso. Gracias.",entrega
+393,"Buenas, la caja está bien pero me cobraron dos veces. Así no sigo.",precio
+394,Esta semana mi pareja dice que la dejaron en el portal.,entrega
+395,"Hola, la caja está bien pero vino otro día. Lo pensaré.",entrega
+396,"La verdad, llevo meses con vosotros y había moho en las fresas y vino otro día. Un saludo.",producto
+397,Esta semana mi pareja dice que cambiaron la hora sin avisar. Un saludo.,entrega
+398,Esta semana la caja está bien pero los tomates venían golpeados y sale más cara que el mercado. Espero respuesta.,producto
+399,había moho en las fresas. Espero respuesta.,producto
+400,"Hola, la caja está bien pero los tomates venían golpeados y pago más por lo mismo. Un saludo.",producto
+401,"Buenas, en general contento, aunque cambiaron la hora sin avisar. Espero respuesta.",entrega
+402,"Hola, en general contento, aunque vino otro día.",entrega
+403,Otra vez: mi pareja dice que había moho en las fresas. Así no sigo.,producto
+404,"Hola, la caja está bien pero los tomates venían golpeados. Gracias.",producto
+405,la caja está bien pero cambiaron la hora sin avisar.,entrega
+406,Otra vez: mi pareja dice que me cobraron dos veces. Lo pensaré.,precio
+407,"en general contento, aunque la dejaron en el portal. Espero respuesta.",entrega
+408,"Buenas, llevo meses con vosotros y había moho en las fresas. Un saludo.",producto
+409,"Buenas, la caja está bien pero no entiendo la factura y vino menos verdura. Un saludo.",precio
+410,Otra vez: llevo meses con vosotros y la dejaron en el portal. Gracias.,entrega
+411,"Hola, la caja está bien pero la fruta sin madurar. Gracias.",producto
+412,Otra vez: la caja está bien pero los tomates venían golpeados. Espero respuesta.,producto
+413,"Hola, no suelo quejarme, la fruta sin madurar. Así no sigo.",producto
+414,la caja está bien pero la lechuga estaba mustia. Espero respuesta.,producto
+415,"Buenas, en general contento, aunque cambiaron la hora sin avisar. Espero respuesta.",entrega
+416,"en general contento, aunque el repartidor no llamó. Espero respuesta.",entrega
+417,"Esta semana en general contento, aunque la dejaron en el portal. Así no sigo.",entrega
+418,"Buenas, mi pareja dice que faltaban las patatas. Espero respuesta.",producto
+419,llevo meses con vosotros y faltaban las patatas. Así no sigo.,producto
+420,"Hola, no suelo quejarme, los tomates venían golpeados. Así no sigo.",producto
+421,"Buenas, en general contento, aunque vino otro día y el descuento no se aplicó. Gracias.",entrega
+422,Otra vez: mi pareja dice que nadie avisó del retraso y ha subido demasiado. Lo pensaré.,entrega
+423,llevo meses con vosotros y sale más cara que el mercado y faltaban las patatas. Un saludo.,precio
+424,"La verdad, llevo meses con vosotros y la fruta sin madurar.",producto
+425,Esta semana la fruta sin madurar.,producto
+426,mi pareja dice que nadie avisó del retraso. Lo pensaré.,entrega
+427,"Otra vez: en general contento, aunque faltaban las patatas y ha subido demasiado. Espero respuesta.",producto
+428,"Esta semana en general contento, aunque la dejaron en el portal. Así no sigo.",entrega
+429,llevo meses con vosotros y los tomates venían golpeados. Gracias.,producto
+430,"no suelo quejarme, la fruta sin madurar. Gracias.",producto
+431,"Buenas, nadie avisó del retraso. Así no sigo.",entrega
+432,"Hola, en general contento, aunque cambiaron la hora sin avisar. Espero respuesta.",entrega
+433,Esta semana nadie avisó del retraso.,entrega
+434,mi pareja dice que ha subido demasiado. Lo pensaré.,precio
+435,nadie avisó del retraso. Un saludo.,entrega
+436,"Hola, no suelo quejarme, llegó dos horas tarde. Así no sigo.",entrega
+437,"Hola, mi pareja dice que el descuento no se aplicó y nadie avisó del retraso. Espero respuesta.",precio
+438,"La verdad, en general contento, aunque nadie avisó del retraso y no entiendo la factura. Así no sigo.",entrega
+439,vino otro día. Gracias.,entrega
+440,Otra vez: mi pareja dice que vino menos verdura. Lo pensaré.,producto
+441,"Otra vez: no suelo quejarme, el repartidor no llamó. Gracias.",entrega
+442,Esta semana me cobraron dos veces y faltaban las patatas. Lo pensaré.,precio
+443,"La verdad, no suelo quejarme, la dejaron en el portal y faltaban las patatas. Espero respuesta.",entrega
+444,Esta semana la caja está bien pero sale más cara que el mercado. Así no sigo.,precio
+445,"Hola, la fruta sin madurar y no entiendo la factura. Así no sigo.",producto
+446,"Buenas, en general contento, aunque había moho en las fresas. Espero respuesta.",producto
+447,"no suelo quejarme, la dejaron en el portal. Espero respuesta.",entrega
+448,"Hola, mi pareja dice que vino menos verdura y el repartidor no llamó.",producto
+449,"Buenas, en general contento, aunque nadie avisó del retraso. Lo pensaré.",entrega
+450,"Buenas, la caja está bien pero nadie avisó del retraso. Un saludo.",entrega
+451,"La verdad, la caja está bien pero sale más cara que el mercado. Espero respuesta.",precio
+452,Otra vez: la caja está bien pero la fruta sin madurar y cambiaron la hora sin avisar. Así no sigo.,producto
+453,"Hola, no suelo quejarme, cambiaron la hora sin avisar.",entrega
+454,sale más cara que el mercado. Gracias.,precio
+455,llevo meses con vosotros y no entiendo la factura y llegó dos horas tarde. Un saludo.,precio
+456,"Buenas, llevo meses con vosotros y no entiendo la factura. Así no sigo.",precio
+457,"en general contento, aunque había moho en las fresas. Espero respuesta.",producto
+458,"no suelo quejarme, el descuento no se aplicó y nadie avisó del retraso. Gracias.",precio
+459,"Hola, mi pareja dice que la lechuga estaba mustia. Lo pensaré.",producto
+460,"La verdad, en general contento, aunque el descuento no se aplicó. Un saludo.",precio
+461,"Hola, en general contento, aunque me cobraron dos veces y vino otro día.",precio
+462,Otra vez: mi pareja dice que sale más cara que el mercado y el repartidor no llamó. Lo pensaré.,precio
+463,"La verdad, mi pareja dice que pago más por lo mismo y la dejaron en el portal.",precio
+464,"La verdad, mi pareja dice que llegó dos horas tarde. Gracias.",entrega
+465,"Buenas, la caja está bien pero los tomates venían golpeados. Un saludo.",producto
+466,"Buenas, no suelo quejarme, vino otro día y la fruta sin madurar. Un saludo.",entrega
+467,"Hola, en general contento, aunque el repartidor no llamó. Lo pensaré.",entrega
+468,el descuento no se aplicó. Gracias.,precio
+469,"La verdad, llevo meses con vosotros y la lechuga estaba mustia y pago más por lo mismo. Así no sigo.",producto
+470,"La verdad, no suelo quejarme, vino menos verdura. Lo pensaré.",producto
+471,"Esta semana en general contento, aunque nadie avisó del retraso. Un saludo.",entrega
+472,"Otra vez: no suelo quejarme, la dejaron en el portal. Gracias.",entrega
+473,Otra vez: llevo meses con vosotros y ha subido demasiado. Lo pensaré.,precio
+474,Otra vez: la caja está bien pero el repartidor no llamó.,entrega
+475,mi pareja dice que faltaban las patatas. Así no sigo.,producto
+476,Otra vez: la lechuga estaba mustia. Lo pensaré.,producto
+477,"Buenas, no suelo quejarme, vino menos verdura.",producto
+478,"Buenas, mi pareja dice que la dejaron en el portal y faltaban las patatas. Un saludo.",entrega
+479,"Hola, no suelo quejarme, nadie avisó del retraso y los tomates venían golpeados. Un saludo.",entrega
+480,Otra vez: llevo meses con vosotros y pago más por lo mismo. Gracias.,precio
+481,"Buenas, la caja está bien pero la dejaron en el portal. Así no sigo.",entrega
+482,"La verdad, llevo meses con vosotros y vino menos verdura. Espero respuesta.",producto
+483,"La verdad, llevo meses con vosotros y la fruta sin madurar. Gracias.",producto
+484,"no suelo quejarme, vino otro día y la lechuga estaba mustia. Gracias.",entrega
+485,vino otro día. Espero respuesta.,entrega
+486,Otra vez: el repartidor no llamó.,entrega
+487,Otra vez: había moho en las fresas. Lo pensaré.,producto
+488,Esta semana llevo meses con vosotros y había moho en las fresas. Lo pensaré.,producto
+489,"La verdad, mi pareja dice que vino menos verdura. Espero respuesta.",producto
+490,"La verdad, no suelo quejarme, sale más cara que el mercado. Así no sigo.",precio
+491,"Buenas, mi pareja dice que pago más por lo mismo.",precio
+492,"Buenas, no suelo quejarme, la fruta sin madurar y me cobraron dos veces. Gracias.",producto
+493,"Buenas, el repartidor no llamó. Espero respuesta.",entrega
+494,"Buenas, la caja está bien pero llegó dos horas tarde. Un saludo.",entrega
+495,"Hola, no suelo quejarme, había moho en las fresas. Así no sigo.",producto
+496,"La verdad, no suelo quejarme, nadie avisó del retraso y el descuento no se aplicó. Lo pensaré.",entrega
+497,"Hola, mi pareja dice que llegó dos horas tarde. Espero respuesta.",entrega
+498,"en general contento, aunque sale más cara que el mercado. Gracias.",precio
+499,vino menos verdura y el descuento no se aplicó.,producto
+500,llevo meses con vosotros y vino otro día. Gracias.,entrega
+501,"Buenas, la caja está bien pero vino menos verdura. Un saludo.",producto
+502,Esta semana llevo meses con vosotros y la dejaron en el portal.,entrega
+503,"Hola, no suelo quejarme, la fruta sin madurar. Lo pensaré.",producto
+504,"La verdad, vino otro día y los tomates venían golpeados. Así no sigo.",entrega
+505,"Otra vez: en general contento, aunque había moho en las fresas y la dejaron en el portal.",producto
+506,"Hola, la caja está bien pero pago más por lo mismo y el repartidor no llamó. Lo pensaré.",precio
+507,"Hola, llevo meses con vosotros y faltaban las patatas. Un saludo.",producto
+508,llevo meses con vosotros y el repartidor no llamó. Un saludo.,entrega
+509,"La verdad, mi pareja dice que la dejaron en el portal y el descuento no se aplicó.",entrega
+510,Otra vez: mi pareja dice que vino otro día.,entrega
+511,Otra vez: mi pareja dice que nadie avisó del retraso. Así no sigo.,entrega
+512,"Hola, la caja está bien pero vino otro día y ha subido demasiado.",entrega
+513,"Buenas, llevo meses con vosotros y nadie avisó del retraso. Lo pensaré.",entrega
+514,Esta semana llevo meses con vosotros y me cobraron dos veces. Así no sigo.,precio
+515,"en general contento, aunque cambiaron la hora sin avisar. Espero respuesta.",entrega
+516,"Esta semana no suelo quejarme, llegó dos horas tarde. Lo pensaré.",entrega
+517,"Hola, la caja está bien pero cambiaron la hora sin avisar. Así no sigo.",entrega
+518,"en general contento, aunque el descuento no se aplicó. Gracias.",precio
+519,"Hola, la caja está bien pero vino otro día. Así no sigo.",entrega
+520,"Buenas, la caja está bien pero vino menos verdura. Lo pensaré.",producto
+521,"Otra vez: no suelo quejarme, faltaban las patatas y pago más por lo mismo. Un saludo.",producto
+522,"La verdad, mi pareja dice que el repartidor no llamó. Lo pensaré.",entrega
+523,"La verdad, llevo meses con vosotros y el repartidor no llamó y los tomates venían golpeados. Gracias.",entrega
+524,"Buenas, vino otro día. Gracias.",entrega
+525,"Otra vez: en general contento, aunque el repartidor no llamó.",entrega
+526,"Hola, en general contento, aunque faltaban las patatas. Espero respuesta.",producto
+527,nadie avisó del retraso. Un saludo.,entrega
+528,"Otra vez: en general contento, aunque llegó dos horas tarde. Gracias.",entrega
+529,"Otra vez: no suelo quejarme, los tomates venían golpeados. Lo pensaré.",producto
+530,llevo meses con vosotros y cambiaron la hora sin avisar. Así no sigo.,entrega
+531,nadie avisó del retraso y la lechuga estaba mustia. Gracias.,entrega
+532,Otra vez: mi pareja dice que la fruta sin madurar. Gracias.,producto
+533,Otra vez: cambiaron la hora sin avisar. Espero respuesta.,entrega
+534,el repartidor no llamó y vino menos verdura. Así no sigo.,entrega
+535,llevo meses con vosotros y vino menos verdura. Lo pensaré.,producto
+536,"Buenas, llevo meses con vosotros y faltaban las patatas.",producto
+537,"Buenas, llevo meses con vosotros y el descuento no se aplicó. Espero respuesta.",precio
+538,el descuento no se aplicó. Un saludo.,precio
+539,"Hola, vino otro día y ha subido demasiado. Lo pensaré.",entrega
+540,"Buenas, mi pareja dice que el repartidor no llamó y el descuento no se aplicó.",entrega
+541,"Buenas, en general contento, aunque los tomates venían golpeados. Espero respuesta.",producto
+542,"no suelo quejarme, los tomates venían golpeados. Lo pensaré.",producto
+543,llevo meses con vosotros y vino otro día y me cobraron dos veces. Así no sigo.,entrega
+544,Esta semana nadie avisó del retraso. Gracias.,entrega
+545,"Buenas, llevo meses con vosotros y faltaban las patatas. Lo pensaré.",producto
+546,"no suelo quejarme, cambiaron la hora sin avisar. Espero respuesta.",entrega
+547,Otra vez: la caja está bien pero pago más por lo mismo. Espero respuesta.,precio
+548,"La verdad, no suelo quejarme, sale más cara que el mercado. Lo pensaré.",precio
+549,"La verdad, pago más por lo mismo y cambiaron la hora sin avisar. Así no sigo.",precio
+550,Esta semana vino otro día. Espero respuesta.,entrega
+551,"Esta semana en general contento, aunque los tomates venían golpeados y el descuento no se aplicó.",producto
+552,"La verdad, llevo meses con vosotros y había moho en las fresas. Lo pensaré.",producto
+553,Esta semana el repartidor no llamó. Espero respuesta.,entrega
+554,Esta semana llevo meses con vosotros y había moho en las fresas y cambiaron la hora sin avisar. Espero respuesta.,producto
+555,Otra vez: sale más cara que el mercado. Un saludo.,precio
+556,"Esta semana en general contento, aunque la dejaron en el portal. Así no sigo.",entrega
+557,"Buenas, en general contento, aunque vino menos verdura y cambiaron la hora sin avisar. Gracias.",producto
+558,"no suelo quejarme, vino menos verdura y vino otro día. Lo pensaré.",producto
+559,"La verdad, no suelo quejarme, cambiaron la hora sin avisar y no entiendo la factura.",entrega
+560,la caja está bien pero la lechuga estaba mustia. Así no sigo.,producto
+561,"Hola, en general contento, aunque no entiendo la factura.",precio
+562,"Buenas, llevo meses con vosotros y sale más cara que el mercado. Así no sigo.",precio
+563,"Hola, en general contento, aunque ha subido demasiado.",precio
+564,Esta semana llevo meses con vosotros y la fruta sin madurar y el descuento no se aplicó. Lo pensaré.,producto
+565,"Esta semana no suelo quejarme, los tomates venían golpeados. Lo pensaré.",producto
+566,"Hola, mi pareja dice que nadie avisó del retraso. Gracias.",entrega
+567,"Hola, en general contento, aunque los tomates venían golpeados. Lo pensaré.",producto
+568,"Hola, había moho en las fresas.",producto
+569,"Hola, en general contento, aunque la fruta sin madurar. Lo pensaré.",producto
+570,"Buenas, mi pareja dice que la lechuga estaba mustia. Lo pensaré.",producto
+571,"Esta semana en general contento, aunque la lechuga estaba mustia y llegó dos horas tarde. Lo pensaré.",producto
+572,"Esta semana no suelo quejarme, la lechuga estaba mustia. Gracias.",producto
+573,"Buenas, sale más cara que el mercado. Espero respuesta.",precio
+574,"no suelo quejarme, había moho en las fresas. Espero respuesta.",producto
+575,"Buenas, no suelo quejarme, la fruta sin madurar. Así no sigo.",producto
+576,"Otra vez: no suelo quejarme, había moho en las fresas. Gracias.",producto
+577,"Hola, la caja está bien pero llegó dos horas tarde. Gracias.",entrega
+578,"Hola, llevo meses con vosotros y no entiendo la factura. Espero respuesta.",precio
+579,"Buenas, llevo meses con vosotros y cambiaron la hora sin avisar. Un saludo.",entrega
+580,"en general contento, aunque cambiaron la hora sin avisar. Espero respuesta.",entrega
+581,"Esta semana no suelo quejarme, me cobraron dos veces. Gracias.",precio
+582,"Buenas, la caja está bien pero me cobraron dos veces. Un saludo.",precio
+583,Otra vez: la lechuga estaba mustia. Lo pensaré.,producto
+584,Esta semana la dejaron en el portal. Espero respuesta.,entrega
+585,"no suelo quejarme, había moho en las fresas. Así no sigo.",producto
+586,"Buenas, la caja está bien pero pago más por lo mismo. Un saludo.",precio
+587,"La verdad, no suelo quejarme, nadie avisó del retraso. Lo pensaré.",entrega
+588,Esta semana la caja está bien pero la dejaron en el portal y vino menos verdura. Un saludo.,entrega
+589,"Hola, no suelo quejarme, llegó dos horas tarde. Lo pensaré.",entrega
+590,"en general contento, aunque ha subido demasiado. Lo pensaré.",precio
+591,"Otra vez: no suelo quejarme, los tomates venían golpeados. Así no sigo.",producto
+592,"Hola, no suelo quejarme, cambiaron la hora sin avisar y vino menos verdura. Espero respuesta.",entrega
+593,"Hola, vino otro día. Espero respuesta.",entrega
+594,"Buenas, en general contento, aunque llegó dos horas tarde. Un saludo.",entrega
+595,"Buenas, la caja está bien pero el repartidor no llamó y no entiendo la factura.",entrega
+596,"Buenas, llevo meses con vosotros y llegó dos horas tarde. Lo pensaré.",entrega
+597,los tomates venían golpeados.,producto
+598,"Hola, en general contento, aunque llegó dos horas tarde. Espero respuesta.",entrega
+599,"en general contento, aunque la dejaron en el portal. Así no sigo.",entrega
+600,Otra vez: pago más por lo mismo.,precio
+601,"Esta semana en general contento, aunque nadie avisó del retraso. Lo pensaré.",entrega
+602,"no suelo quejarme, el descuento no se aplicó. Así no sigo.",precio
+603,mi pareja dice que cambiaron la hora sin avisar. Lo pensaré.,entrega
+604,Otra vez: llevo meses con vosotros y la dejaron en el portal. Así no sigo.,entrega
+605,no entiendo la factura.,precio
+606,Otra vez: la caja está bien pero el repartidor no llamó. Gracias.,entrega
+607,"Otra vez: en general contento, aunque la fruta sin madurar.",producto
+608,"en general contento, aunque la fruta sin madurar. Gracias.",producto
+609,la fruta sin madurar. Lo pensaré.,producto
+610,Otra vez: llevo meses con vosotros y ha subido demasiado y el repartidor no llamó. Un saludo.,precio
+611,"La verdad, la caja está bien pero la lechuga estaba mustia. Así no sigo.",producto
+612,"Esta semana no suelo quejarme, los tomates venían golpeados. Gracias.",producto
+613,"La verdad, llevo meses con vosotros y faltaban las patatas. Un saludo.",producto
+614,Esta semana faltaban las patatas. Un saludo.,producto
+615,Esta semana no entiendo la factura y los tomates venían golpeados. Un saludo.,precio
+616,Esta semana llevo meses con vosotros y la lechuga estaba mustia. Un saludo.,producto
+617,"Buenas, llevo meses con vosotros y la dejaron en el portal. Lo pensaré.",entrega
+618,pago más por lo mismo. Gracias.,precio
+619,"La verdad, vino menos verdura y nadie avisó del retraso. Espero respuesta.",producto
+620,"Esta semana no suelo quejarme, la lechuga estaba mustia. Así no sigo.",producto
+621,"Hola, llevo meses con vosotros y la dejaron en el portal. Un saludo.",entrega
+622,"La verdad, en general contento, aunque sale más cara que el mercado y los tomates venían golpeados. Lo pensaré.",precio
+623,"La verdad, llevo meses con vosotros y la lechuga estaba mustia y pago más por lo mismo.",producto
+624,Otra vez: nadie avisó del retraso. Así no sigo.,entrega
+625,"Hola, en general contento, aunque no entiendo la factura. Espero respuesta.",precio
+626,"Hola, en general contento, aunque sale más cara que el mercado. Espero respuesta.",precio
+627,sale más cara que el mercado. Un saludo.,precio
+628,Esta semana la caja está bien pero llegó dos horas tarde. Lo pensaré.,entrega
+629,"Buenas, en general contento, aunque me cobraron dos veces.",precio
+630,"La verdad, llevo meses con vosotros y la lechuga estaba mustia.",producto
+631,Otra vez: la caja está bien pero me cobraron dos veces. Lo pensaré.,precio
+632,"La verdad, la lechuga estaba mustia.",producto
+633,Otra vez: mi pareja dice que el descuento no se aplicó. Lo pensaré.,precio
+634,Otra vez: la caja está bien pero pago más por lo mismo. Así no sigo.,precio
+635,"La verdad, la lechuga estaba mustia y sale más cara que el mercado. Así no sigo.",producto
+636,Esta semana llevo meses con vosotros y llegó dos horas tarde. Un saludo.,entrega
+637,"Buenas, había moho en las fresas. Espero respuesta.",producto
+638,"Buenas, la lechuga estaba mustia. Un saludo.",producto
+639,"no suelo quejarme, nadie avisó del retraso.",entrega
+640,"La verdad, la caja está bien pero vino menos verdura. Lo pensaré.",producto
+641,Esta semana llevo meses con vosotros y había moho en las fresas.,producto
+642,"en general contento, aunque me cobraron dos veces. Así no sigo.",precio
+643,"Otra vez: no suelo quejarme, había moho en las fresas. Un saludo.",producto
+644,la lechuga estaba mustia. Espero respuesta.,producto
+645,Esta semana llevo meses con vosotros y no entiendo la factura. Gracias.,precio
+646,"Buenas, mi pareja dice que llegó dos horas tarde y la fruta sin madurar.",entrega
+647,"Hola, no suelo quejarme, la lechuga estaba mustia. Gracias.",producto
+648,"Buenas, mi pareja dice que los tomates venían golpeados. Así no sigo.",producto
+649,"La verdad, la caja está bien pero la fruta sin madurar.",producto
+650,"Buenas, llevo meses con vosotros y había moho en las fresas. Así no sigo.",producto
+651,Otra vez: la caja está bien pero pago más por lo mismo. Espero respuesta.,precio
+652,"Hola, mi pareja dice que la dejaron en el portal. Gracias.",entrega
+653,mi pareja dice que la dejaron en el portal y vino menos verdura. Un saludo.,entrega
+654,"Otra vez: en general contento, aunque vino otro día. Así no sigo.",entrega
+655,Otra vez: mi pareja dice que vino menos verdura. Un saludo.,producto
+656,Esta semana la dejaron en el portal.,entrega
+657,"Buenas, mi pareja dice que vino otro día.",entrega
+658,"La verdad, en general contento, aunque llegó dos horas tarde y ha subido demasiado.",entrega
+659,"Buenas, llevo meses con vosotros y llegó dos horas tarde. Gracias.",entrega
+660,Esta semana los tomates venían golpeados. Un saludo.,producto
+661,"Hola, en general contento, aunque había moho en las fresas. Un saludo.",producto
+662,"La verdad, la caja está bien pero pago más por lo mismo. Lo pensaré.",precio
+663,"Hola, la caja está bien pero pago más por lo mismo. Gracias.",precio
+664,"Hola, mi pareja dice que ha subido demasiado.",precio
+665,mi pareja dice que llegó dos horas tarde. Un saludo.,entrega
+666,"Buenas, llevo meses con vosotros y vino menos verdura y pago más por lo mismo. Espero respuesta.",producto
+667,"Otra vez: en general contento, aunque no entiendo la factura. Gracias.",precio
+668,la caja está bien pero había moho en las fresas y me cobraron dos veces. Espero respuesta.,producto
+669,"Buenas, en general contento, aunque vino otro día. Gracias.",entrega
+670,Otra vez: el descuento no se aplicó y la fruta sin madurar. Gracias.,precio
+671,"La verdad, mi pareja dice que el descuento no se aplicó. Un saludo.",precio
+672,mi pareja dice que faltaban las patatas y la dejaron en el portal. Espero respuesta.,producto
+673,"Esta semana en general contento, aunque llegó dos horas tarde. Espero respuesta.",entrega
+674,"Buenas, llevo meses con vosotros y ha subido demasiado y la dejaron en el portal. Espero respuesta.",precio
+675,"Otra vez: no suelo quejarme, la fruta sin madurar y el repartidor no llamó. Un saludo.",producto
+676,"Hola, la caja está bien pero la lechuga estaba mustia. Así no sigo.",producto
+677,"La verdad, sale más cara que el mercado.",precio
+678,"Buenas, la caja está bien pero pago más por lo mismo. Gracias.",precio
+679,"Buenas, mi pareja dice que la dejaron en el portal. Gracias.",entrega
+680,Esta semana mi pareja dice que no entiendo la factura. Espero respuesta.,precio
+681,"La verdad, no suelo quejarme, faltaban las patatas. Gracias.",producto
+682,"Buenas, en general contento, aunque faltaban las patatas.",producto
+683,Esta semana la dejaron en el portal y no entiendo la factura. Gracias.,entrega
+684,"Hola, nadie avisó del retraso. Espero respuesta.",entrega
+685,"Hola, en general contento, aunque faltaban las patatas. Un saludo.",producto
+686,"no suelo quejarme, el repartidor no llamó.",entrega
+687,"no suelo quejarme, vino menos verdura. Espero respuesta.",producto
+688,Esta semana mi pareja dice que vino otro día. Así no sigo.,entrega
+689,Otra vez: llevo meses con vosotros y faltaban las patatas. Espero respuesta.,producto
+690,"Buenas, llevo meses con vosotros y el repartidor no llamó y pago más por lo mismo. Lo pensaré.",entrega
+691,"La verdad, llegó dos horas tarde y el descuento no se aplicó. Lo pensaré.",entrega
+692,"La verdad, en general contento, aunque la dejaron en el portal y la lechuga estaba mustia. Lo pensaré.",entrega
+693,"Buenas, en general contento, aunque faltaban las patatas y sale más cara que el mercado. Lo pensaré.",producto
+694,"Hola, cambiaron la hora sin avisar. Espero respuesta.",entrega
+695,"La verdad, mi pareja dice que la lechuga estaba mustia. Gracias.",producto
+696,"Esta semana no suelo quejarme, nadie avisó del retraso. Un saludo.",entrega
+697,"Buenas, sale más cara que el mercado. Gracias.",precio
+698,"La verdad, en general contento, aunque nadie avisó del retraso. Gracias.",entrega
+699,"Otra vez: en general contento, aunque nadie avisó del retraso. Gracias.",entrega
+700,llevo meses con vosotros y me cobraron dos veces. Espero respuesta.,precio
+701,"Otra vez: no suelo quejarme, el repartidor no llamó. Espero respuesta.",entrega
+702,mi pareja dice que vino menos verdura y cambiaron la hora sin avisar. Un saludo.,producto
+703,Otra vez: la caja está bien pero ha subido demasiado y el repartidor no llamó. Un saludo.,precio
+704,"La verdad, mi pareja dice que cambiaron la hora sin avisar.",entrega
+705,"Hola, mi pareja dice que cambiaron la hora sin avisar. Así no sigo.",entrega
+706,"Buenas, la caja está bien pero vino menos verdura. Un saludo.",producto
+707,"Buenas, mi pareja dice que vino menos verdura. Un saludo.",producto
+708,Esta semana sale más cara que el mercado.,precio
+709,"Esta semana no suelo quejarme, había moho en las fresas. Así no sigo.",producto
+710,"Hola, en general contento, aunque la fruta sin madurar. Así no sigo.",producto
+711,"La verdad, en general contento, aunque los tomates venían golpeados. Así no sigo.",producto
+712,la caja está bien pero no entiendo la factura y los tomates venían golpeados. Un saludo.,precio
+713,Otra vez: llevo meses con vosotros y el descuento no se aplicó. Un saludo.,precio
+714,Esta semana llevo meses con vosotros y había moho en las fresas. Gracias.,producto
+715,Esta semana ha subido demasiado y el repartidor no llamó. Gracias.,precio
+716,Esta semana cambiaron la hora sin avisar y los tomates venían golpeados.,entrega
+717,ha subido demasiado. Gracias.,precio
+718,Otra vez: llevo meses con vosotros y llegó dos horas tarde.,entrega
+719,"Hola, llevo meses con vosotros y la dejaron en el portal. Espero respuesta.",entrega
+720,"La verdad, no suelo quejarme, la lechuga estaba mustia y el descuento no se aplicó. Espero respuesta.",producto
+721,"Buenas, llevo meses con vosotros y llegó dos horas tarde. Un saludo.",entrega
+722,"Buenas, no suelo quejarme, cambiaron la hora sin avisar y el descuento no se aplicó. Espero respuesta.",entrega
+723,"La verdad, mi pareja dice que la dejaron en el portal. Un saludo.",entrega
+724,"no suelo quejarme, vino otro día. Así no sigo.",entrega
+725,Esta semana mi pareja dice que vino menos verdura y la dejaron en el portal. Lo pensaré.,producto
+726,"La verdad, la caja está bien pero había moho en las fresas.",producto
+727,"Hola, mi pareja dice que vino otro día y sale más cara que el mercado. Lo pensaré.",entrega
+728,Otra vez: la caja está bien pero llegó dos horas tarde. Así no sigo.,entrega
+729,"no suelo quejarme, pago más por lo mismo y llegó dos horas tarde. Espero respuesta.",precio
+730,el repartidor no llamó. Un saludo.,entrega
+731,vino menos verdura y vino otro día. Un saludo.,producto
+732,mi pareja dice que vino otro día. Un saludo.,entrega
+733,Otra vez: llevo meses con vosotros y el descuento no se aplicó. Gracias.,precio
+734,Otra vez: mi pareja dice que llegó dos horas tarde. Así no sigo.,entrega
+735,"en general contento, aunque la fruta sin madurar. Así no sigo.",producto
+736,"Hola, llevo meses con vosotros y el descuento no se aplicó. Espero respuesta.",precio
+737,"no suelo quejarme, vino menos verdura.",producto
+738,Otra vez: la caja está bien pero el repartidor no llamó. Gracias.,entrega
+739,Esta semana la caja está bien pero llegó dos horas tarde. Gracias.,entrega
+740,"La verdad, no suelo quejarme, la dejaron en el portal. Un saludo.",entrega
+741,"La verdad, los tomates venían golpeados.",producto
+742,"La verdad, mi pareja dice que no entiendo la factura. Espero respuesta.",precio
+743,llevo meses con vosotros y llegó dos horas tarde. Espero respuesta.,entrega
+744,"Buenas, llevo meses con vosotros y cambiaron la hora sin avisar. Lo pensaré.",entrega
+745,Otra vez: el repartidor no llamó. Lo pensaré.,entrega
+746,llevo meses con vosotros y vino menos verdura. Gracias.,producto
+747,"La verdad, en general contento, aunque el repartidor no llamó. Así no sigo.",entrega
+748,"en general contento, aunque vino menos verdura y pago más por lo mismo.",producto
+749,Otra vez: mi pareja dice que llegó dos horas tarde. Así no sigo.,entrega
+750,"Buenas, la caja está bien pero los tomates venían golpeados. Un saludo.",producto
+751,"Buenas, la caja está bien pero llegó dos horas tarde. Así no sigo.",entrega
+752,"La verdad, mi pareja dice que sale más cara que el mercado. Lo pensaré.",precio
+753,"Otra vez: en general contento, aunque vino menos verdura. Gracias.",producto
+754,"Buenas, mi pareja dice que llegó dos horas tarde y el descuento no se aplicó. Espero respuesta.",entrega
+755,Esta semana mi pareja dice que el repartidor no llamó. Así no sigo.,entrega
+756,vino otro día y sale más cara que el mercado. Lo pensaré.,entrega
+757,Otra vez: la lechuga estaba mustia. Espero respuesta.,producto
+758,la caja está bien pero sale más cara que el mercado.,precio
+759,"Esta semana en general contento, aunque llegó dos horas tarde.",entrega
+760,Otra vez: mi pareja dice que ha subido demasiado. Lo pensaré.,precio
+761,"Esta semana en general contento, aunque nadie avisó del retraso. Un saludo.",entrega
+762,"Hola, vino menos verdura. Gracias.",producto
+763,"La verdad, la caja está bien pero vino otro día. Un saludo.",entrega
+764,"La verdad, mi pareja dice que había moho en las fresas y la dejaron en el portal. Así no sigo.",producto
+765,"La verdad, en general contento, aunque los tomates venían golpeados y cambiaron la hora sin avisar. Así no sigo.",producto
+766,"La verdad, el descuento no se aplicó.",precio
+767,"Buenas, en general contento, aunque llegó dos horas tarde. Gracias.",entrega
+768,"en general contento, aunque la fruta sin madurar y pago más por lo mismo.",producto
+769,"Hola, llevo meses con vosotros y había moho en las fresas. Gracias.",producto
+770,Esta semana mi pareja dice que cambiaron la hora sin avisar y la lechuga estaba mustia. Espero respuesta.,entrega
+771,"Hola, la dejaron en el portal. Espero respuesta.",entrega
+772,"Buenas, la caja está bien pero no entiendo la factura y faltaban las patatas. Gracias.",precio
+773,Otra vez: llevo meses con vosotros y llegó dos horas tarde y no entiendo la factura.,entrega
+774,Esta semana mi pareja dice que no entiendo la factura. Lo pensaré.,precio
+775,llevo meses con vosotros y la dejaron en el portal. Así no sigo.,entrega
+776,Otra vez: la caja está bien pero llegó dos horas tarde y me cobraron dos veces.,entrega
+777,Otra vez: la caja está bien pero nadie avisó del retraso.,entrega
+778,Otra vez: llevo meses con vosotros y me cobraron dos veces. Así no sigo.,precio
+779,"Hola, la lechuga estaba mustia. Gracias.",producto
+780,Esta semana la caja está bien pero nadie avisó del retraso. Espero respuesta.,entrega
+781,"La verdad, los tomates venían golpeados. Así no sigo.",producto
+782,Otra vez: llevo meses con vosotros y los tomates venían golpeados. Espero respuesta.,producto
+783,me cobraron dos veces. Lo pensaré.,precio
+784,"Buenas, en general contento, aunque sale más cara que el mercado y había moho en las fresas. Lo pensaré.",precio
+785,"en general contento, aunque sale más cara que el mercado.",precio
+786,"La verdad, la caja está bien pero la fruta sin madurar. Espero respuesta.",producto
+787,Esta semana la caja está bien pero había moho en las fresas. Espero respuesta.,producto
+788,Otra vez: mi pareja dice que llegó dos horas tarde y me cobraron dos veces. Así no sigo.,entrega
+789,"Hola, llevo meses con vosotros y sale más cara que el mercado. Un saludo.",precio
+790,Esta semana la caja está bien pero la dejaron en el portal y la lechuga estaba mustia.,entrega
+791,Otra vez: llevo meses con vosotros y el descuento no se aplicó.,precio
+792,"Hola, la fruta sin madurar y llegó dos horas tarde. Así no sigo.",producto
+793,"La verdad, llevo meses con vosotros y nadie avisó del retraso. Un saludo.",entrega
+794,"Esta semana en general contento, aunque ha subido demasiado y llegó dos horas tarde. Un saludo.",precio
+795,"Buenas, en general contento, aunque la fruta sin madurar. Lo pensaré.",producto
+796,"Buenas, mi pareja dice que los tomates venían golpeados. Gracias.",producto
+797,"Hola, llevo meses con vosotros y llegó dos horas tarde. Un saludo.",entrega
+798,"Esta semana no suelo quejarme, nadie avisó del retraso. Un saludo.",entrega
+799,"Esta semana no suelo quejarme, había moho en las fresas. Un saludo.",producto
+800,"Esta semana no suelo quejarme, vino menos verdura. Lo pensaré.",producto
+801,faltaban las patatas y sale más cara que el mercado. Lo pensaré.,producto
+802,"Buenas, cambiaron la hora sin avisar. Así no sigo.",entrega
+803,"Otra vez: en general contento, aunque faltaban las patatas y vino otro día. Un saludo.",producto
+804,"Hola, mi pareja dice que me cobraron dos veces. Espero respuesta.",precio
+805,la caja está bien pero la dejaron en el portal. Así no sigo.,entrega
+806,Otra vez: llevo meses con vosotros y ha subido demasiado.,precio
+807,"Otra vez: no suelo quejarme, los tomates venían golpeados. Espero respuesta.",producto
+808,Otra vez: la lechuga estaba mustia. Así no sigo.,producto
+809,Otra vez: cambiaron la hora sin avisar y la fruta sin madurar. Espero respuesta.,entrega
+810,"Buenas, cambiaron la hora sin avisar. Gracias.",entrega
+811,Esta semana la caja está bien pero me cobraron dos veces. Un saludo.,precio
+812,"La verdad, mi pareja dice que pago más por lo mismo. Un saludo.",precio
+813,"en general contento, aunque la lechuga estaba mustia y sale más cara que el mercado. Un saludo.",producto
+814,llevo meses con vosotros y nadie avisó del retraso. Un saludo.,entrega
+815,Otra vez: llevo meses con vosotros y los tomates venían golpeados. Espero respuesta.,producto
+816,"Buenas, vino otro día. Así no sigo.",entrega
+817,"no suelo quejarme, ha subido demasiado.",precio
+818,"La verdad, la caja está bien pero vino otro día. Un saludo.",entrega
+819,"no suelo quejarme, sale más cara que el mercado. Un saludo.",precio
+820,llevo meses con vosotros y los tomates venían golpeados. Gracias.,producto
+821,"La verdad, no suelo quejarme, los tomates venían golpeados y el descuento no se aplicó. Gracias.",producto
+822,"Esta semana en general contento, aunque no entiendo la factura. Así no sigo.",precio
+823,Esta semana mi pareja dice que la fruta sin madurar. Lo pensaré.,producto
+824,Otra vez: la caja está bien pero nadie avisó del retraso y pago más por lo mismo. Así no sigo.,entrega
+825,"Buenas, no suelo quejarme, los tomates venían golpeados.",producto
+826,"Hola, llevo meses con vosotros y llegó dos horas tarde.",entrega
+827,"Otra vez: en general contento, aunque la fruta sin madurar. Gracias.",producto
+828,"Otra vez: no suelo quejarme, no entiendo la factura y vino menos verdura.",precio
+829,"Hola, en general contento, aunque vino otro día y ha subido demasiado. Espero respuesta.",entrega
+830,"La verdad, en general contento, aunque vino otro día. Gracias.",entrega
+831,Esta semana llevo meses con vosotros y el repartidor no llamó.,entrega
+832,Esta semana mi pareja dice que vino otro día. Gracias.,entrega
+833,Otra vez: llegó dos horas tarde. Gracias.,entrega
+834,"Hola, en general contento, aunque el descuento no se aplicó.",precio
+835,"Hola, llevo meses con vosotros y faltaban las patatas y vino otro día. Lo pensaré.",producto
+836,"La verdad, la caja está bien pero cambiaron la hora sin avisar. Lo pensaré.",entrega
+837,la caja está bien pero los tomates venían golpeados y sale más cara que el mercado. Espero respuesta.,producto
+838,"Buenas, no suelo quejarme, la dejaron en el portal. Espero respuesta.",entrega
+839,la caja está bien pero llegó dos horas tarde. Espero respuesta.,entrega
+840,"Hola, la caja está bien pero cambiaron la hora sin avisar. Lo pensaré.",entrega
+841,"La verdad, no suelo quejarme, me cobraron dos veces y faltaban las patatas. Gracias.",precio
+842,"Esta semana en general contento, aunque cambiaron la hora sin avisar y los tomates venían golpeados. Espero respuesta.",entrega
+843,"Esta semana en general contento, aunque la fruta sin madurar. Gracias.",producto
+844,"en general contento, aunque la dejaron en el portal. Espero respuesta.",entrega
+845,"Esta semana no suelo quejarme, la lechuga estaba mustia. Gracias.",producto
+846,"La verdad, no suelo quejarme, cambiaron la hora sin avisar. Lo pensaré.",entrega
+847,"no suelo quejarme, la lechuga estaba mustia y cambiaron la hora sin avisar. Lo pensaré.",producto
+848,"Buenas, mi pareja dice que había moho en las fresas y la dejaron en el portal. Lo pensaré.",producto
+849,mi pareja dice que nadie avisó del retraso. Así no sigo.,entrega
+850,Esta semana la caja está bien pero ha subido demasiado. Espero respuesta.,precio
+851,Esta semana llevo meses con vosotros y nadie avisó del retraso. Gracias.,entrega
+852,"La verdad, la caja está bien pero la dejaron en el portal. Lo pensaré.",entrega
+853,Esta semana había moho en las fresas y el repartidor no llamó. Un saludo.,producto
+854,mi pareja dice que sale más cara que el mercado y la fruta sin madurar. Lo pensaré.,precio
+855,"Buenas, la caja está bien pero cambiaron la hora sin avisar. Así no sigo.",entrega
+856,"Hola, llevo meses con vosotros y llegó dos horas tarde. Lo pensaré.",entrega
+857,"La verdad, la caja está bien pero vino otro día. Espero respuesta.",entrega
+858,llevo meses con vosotros y ha subido demasiado y el repartidor no llamó. Así no sigo.,precio
+859,"La verdad, la caja está bien pero llegó dos horas tarde.",entrega
+860,"Otra vez: no suelo quejarme, cambiaron la hora sin avisar. Lo pensaré.",entrega
+861,Esta semana mi pareja dice que la dejaron en el portal.,entrega
+862,Otra vez: llevo meses con vosotros y la dejaron en el portal.,entrega
+863,la caja está bien pero llegó dos horas tarde. Un saludo.,entrega
+864,"Hola, no suelo quejarme, vino menos verdura. Lo pensaré.",producto
+865,"La verdad, la dejaron en el portal y faltaban las patatas.",entrega
+866,mi pareja dice que no entiendo la factura.,precio
+867,"Buenas, en general contento, aunque había moho en las fresas. Lo pensaré.",producto
+868,"Esta semana no suelo quejarme, cambiaron la hora sin avisar y sale más cara que el mercado. Espero respuesta.",entrega
+869,"La verdad, no suelo quejarme, la fruta sin madurar. Espero respuesta.",producto
+870,llevo meses con vosotros y nadie avisó del retraso.,entrega
+871,"en general contento, aunque sale más cara que el mercado y faltaban las patatas.",precio
+872,"Buenas, la caja está bien pero pago más por lo mismo y el repartidor no llamó.",precio
+873,"Hola, en general contento, aunque los tomates venían golpeados y la dejaron en el portal. Gracias.",producto
+874,"Otra vez: en general contento, aunque llegó dos horas tarde. Lo pensaré.",entrega
+875,"Hola, mi pareja dice que pago más por lo mismo y llegó dos horas tarde. Así no sigo.",precio
+876,la dejaron en el portal y pago más por lo mismo. Lo pensaré.,entrega
+877,"Buenas, en general contento, aunque nadie avisó del retraso y los tomates venían golpeados.",entrega
+878,"en general contento, aunque el descuento no se aplicó. Espero respuesta.",precio
+879,"La verdad, en general contento, aunque la dejaron en el portal.",entrega
+880,Otra vez: la caja está bien pero había moho en las fresas. Así no sigo.,producto
+881,"La verdad, no suelo quejarme, nadie avisó del retraso.",entrega
+882,la caja está bien pero pago más por lo mismo y llegó dos horas tarde. Un saludo.,precio
+883,"La verdad, llevo meses con vosotros y la lechuga estaba mustia. Lo pensaré.",producto
+884,Otra vez: llevo meses con vosotros y vino otro día. Espero respuesta.,entrega
+885,"La verdad, no suelo quejarme, faltaban las patatas. Un saludo.",producto
+886,"Hola, no suelo quejarme, me cobraron dos veces y nadie avisó del retraso.",precio
+887,Otra vez: la lechuga estaba mustia.,producto
+888,llevo meses con vosotros y había moho en las fresas. Lo pensaré.,producto
+889,Otra vez: mi pareja dice que la fruta sin madurar. Así no sigo.,producto
+890,"Otra vez: no suelo quejarme, no entiendo la factura. Así no sigo.",precio
+891,"Otra vez: no suelo quejarme, nadie avisó del retraso. Así no sigo.",entrega
+892,la caja está bien pero la dejaron en el portal. Así no sigo.,entrega
+893,"Hola, en general contento, aunque llegó dos horas tarde.",entrega
+894,"Buenas, en general contento, aunque nadie avisó del retraso. Gracias.",entrega
+895,Esta semana mi pareja dice que el repartidor no llamó. Gracias.,entrega
+896,"Esta semana en general contento, aunque nadie avisó del retraso. Así no sigo.",entrega
+897,"La verdad, mi pareja dice que cambiaron la hora sin avisar. Así no sigo.",entrega
+898,Esta semana los tomates venían golpeados. Lo pensaré.,producto
+899,"Esta semana en general contento, aunque faltaban las patatas. Espero respuesta.",producto
+900,llevo meses con vosotros y la fruta sin madurar y cambiaron la hora sin avisar. Así no sigo.,producto

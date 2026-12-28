@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="salida.css">
+<title>Contenedores</title>
+</head>
+<body class="p-4">
+<div class="flex items-start gap-4">
+  <aside id="estrecha" class="w-[16rem]">
+    <article class="@container rounded-xl border border-slate-300 bg-white p-4">
+      <div class="flex flex-col gap-3 @md:flex-row @md:items-center @md:justify-between">
+        <h2 class="text-lg font-semibold">Introducción a Git</h2>
+        <span class="text-sm text-slate-500">6 h</span>
+      </div>
+    </article>
+  </aside>
+  <main id="ancha" class="w-[36rem]">
+    <article class="@container rounded-xl border border-slate-300 bg-white p-4">
+      <div class="flex flex-col gap-3 @md:flex-row @md:items-center @md:justify-between">
+        <h2 class="text-lg font-semibold">Introducción a Git</h2>
+        <span class="text-sm text-slate-500">6 h</span>
+      </div>
+    </article>
+  </main>
+</div>
+<pre id="r" class="mt-4"></pre>
+<script>
+  const fila = (id) => {
+    const caja = document.querySelector("#" + id + " .flex");
+    return id + ": contenedor " + Math.round(caja.parentElement.getBoundingClientRect().width) +
+      " px, flex-direction " + getComputedStyle(caja).flexDirection;
+  };
+  document.getElementById("r").textContent = fila("estrecha") + "\n" + fila("ancha") + "\nventana " + innerWidth + " px";
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+table inet nat {
+    chain pre {
+        type nat hook prerouting priority dstnat; policy accept;
+        iifname "eth0" tcp dport 8080 dnat ip to 172.30.1.15:80
+    }
+    chain post {
+        type nat hook postrouting priority srcnat; policy accept;
+        oifname "eth1" masquerade
+    }
+}

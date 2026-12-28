@@ -1,0 +1,4 @@
+Taquilla {{ .Chart.AppVersion }} instalada como «{{ .Release.Name }}» en {{ .Release.Namespace }}.
+{{- if .Values.route.enabled }}
+Entrada: Host {{ .Values.route.host }} por el Gateway {{ .Values.route.gateway.namespace }}/{{ .Values.route.gateway.name }}.
+{{- end }}

@@ -1,0 +1,4 @@
+* * * * * date +%F >/tmp/p.out
+* * * * * date +\%F >/tmp/e.out 2>&1
+* * * * * echo "SHELL=$SHELL PATH=$PATH" >/tmp/entorno.out
+* * * * * { [[ 1 == 1 ]] && echo bash; } >/tmp/dobles.out 2>&1

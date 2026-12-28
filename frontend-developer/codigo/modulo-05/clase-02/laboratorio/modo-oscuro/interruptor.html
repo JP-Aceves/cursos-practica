@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="interruptor.salida.css">
+  <title>Modo oscuro con interruptor</title>
+  <script>
+    document.documentElement.classList.toggle(
+      "dark",
+      localStorage.theme === "dark" ||
+        (!("theme" in localStorage) && window.matchMedia("(prefers-color-scheme: dark)").matches),
+    );
+  </script>
+</head>
+<body>
+  <div id="caja" class="bg-white text-slate-900 dark:bg-slate-900 dark:text-white p-4">Caja</div>
+</body>
+</html>

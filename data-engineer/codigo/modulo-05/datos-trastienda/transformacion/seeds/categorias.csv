@@ -1,0 +1,42 @@
+categoria_id,nombre,categoria_padre_id
+1,Herramientas,
+2,Herramientas eléctricas,1
+3,Taladros,2
+4,Atornilladores,2
+5,Sierras eléctricas,2
+6,Herramientas manuales,1
+7,Martillos y mazas,6
+8,Destornilladores,6
+9,Llaves y alicates,6
+10,Medición,1
+11,Metros y flexómetros,10
+12,Niveles,10
+13,Jardín,
+14,Riego,13
+15,Mangueras,14
+16,Aspersores y programadores,14
+17,Césped,13
+18,Cortacéspedes,17
+19,Abonos y semillas,17
+20,Iluminación,
+21,Interior,22
+22,Lámparas de techo,21
+23,Lámparas de mesa,21
+24,Bombillas LED,21
+25,Exterior,20
+26,Focos solares,25
+27,Apliques de pared,25
+28,Baño y cocina,
+29,Grifería,28
+30,Grifos de cocina,29
+31,Grifos de lavabo,29
+32,Accesorios de baño,28
+33,Toalleros,32
+34,Espejos,32
+35,Pintura y decoración,
+36,Pintura,35
+37,Pintura plástica,36
+38,Esmaltes,36
+39,Útiles de pintura,35
+40,Rodillos y brochas,39
+41,Cintas y plásticos,39

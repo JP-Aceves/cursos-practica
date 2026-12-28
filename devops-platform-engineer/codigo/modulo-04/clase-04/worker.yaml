@@ -1,0 +1,54 @@
+# El worker de correos: sin servidor HTTP, así que no lleva probes de HTTP.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: worker
+  template:
+    metadata:
+      labels:
+        app: worker
+    spec:
+      # No habla con la API de Kubernetes: sin token montado.
+      automountServiceAccountToken: false
+      # El worker cierra en hasta 25 s (apagar() en src/worker.ts): el plazo de parada lo cubre.
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: worker
+          image: localhost:5001/taquilla@sha256:74eb37e2749d5f69ca534f77ad7ab0dae7ccc7a7b2c0e408b6e607788f8dea34
+          args: ["node", "src/worker.ts"]
+          envFrom:
+            - configMapRef:
+                name: taquilla-config
+          env:
+            - name: DATABASE_URL_FILE
+              value: /run/secrets/taquilla/database_url
+          volumeMounts:
+            - name: secretos
+              mountPath: /run/secrets/taquilla
+              readOnly: true
+          resources:
+            requests:
+              cpu: 50m
+              memory: 96Mi
+            limits:
+              memory: 256Mi
+          securityContext:
+            runAsNonRoot: true
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+            seccompProfile:
+              type: RuntimeDefault
+      volumes:
+        - name: secretos
+          secret:
+            secretName: taquilla-secretos
+            items:
+              - key: database_url
+                path: database_url

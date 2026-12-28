@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Fallos</title></head>
+<body><pre id="salida"></pre><button id="b">b</button>
+<script type="module">
+const salida = [];
+const b = document.querySelector("#b");
+function guardar() { salida.push("guardar se ejecutó"); }
+b.onclick = guardar();
+b.click();
+salida.push("tras el clic: " + typeof b.onclick);
+b.onclick = guardar;
+b.click();
+const lista = document.createElement("ul");
+lista.addEventListener("click", (e) => salida.push("this vs currentTarget: " + (e.currentTarget === lista) + " " + (e.target === lista)));
+lista.click();
+salida.push("startViewTransition: " + typeof document.startViewTransition);
+const t = document.startViewTransition(() => { salida.push("callback de la transición ejecutado"); });
+await t.updateCallbackDone;
+document.querySelector("#salida").textContent = salida.join("\n");
+</script></body></html>

@@ -1,0 +1,44 @@
+# Las migraciones corren como hook de Argo CD: tras PostgreSQL (ola 1) y fuera del estado deseado,
+# así que el Job puede borrarse y repetirse sin contar como diferencia.
+# Aplica las migraciones una vez. ESPERAR hace que el entrypoint de la imagen espere al puerto de PostgreSQL.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: migrar
+  annotations:
+    argocd.argoproj.io/hook: Sync
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
+    argocd.argoproj.io/sync-wave: "1"
+spec:
+  backoffLimit: 3
+  template:
+    spec:
+      automountServiceAccountToken: false
+      restartPolicy: OnFailure
+      containers:
+        - name: migrar
+          image: taquilla
+          args: ["node", "scripts/migrar.ts"]
+          env:
+            - name: ESPERAR
+              value: postgres:5432
+            - name: ESPERAR_PLAZO
+              value: "90"
+            - name: DATABASE_URL_FILE
+              value: /run/secrets/taquilla/database_url
+          volumeMounts:
+            - name: secretos
+              mountPath: /run/secrets/taquilla
+              readOnly: true
+          securityContext:
+            runAsNonRoot: true
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+            seccompProfile:
+              type: RuntimeDefault
+      volumes:
+        - name: secretos
+          secret:
+            secretName: taquilla-secretos

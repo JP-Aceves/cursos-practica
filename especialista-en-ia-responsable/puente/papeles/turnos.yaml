@@ -1,0 +1,25 @@
+# Lo que se pidió a quien vende Turnos y lo que contestó. 2 de junio de 2026
+sistema: PU-03
+nivel: alto riesgo
+preguntas:
+  - pide: instrucciones de uso, con para qué no
+    contesta: un PDF de 40 páginas
+    vale: true
+  - pide: con qué datos aprendió
+    contesta: datos de clientes, sin más detalle
+    vale: false
+  - pide: diferencias entre hombres y mujeres, con intervalo
+    contesta: "«nuestro sistema no discrimina»"
+    vale: false
+  - pide: aviso treinta días antes de cambiar de versión
+    contesta: sí, por correo
+    vale: true
+  - pide: los registros, y dónde se guardan
+    contesta: seis meses, se pueden bajar
+    vale: true
+  - pide: no usar nuestros datos para otra cosa
+    contesta: está en las condiciones generales, que lo permiten
+    vale: false
+  - pide: cómo se sale y en qué formato
+    contesta: un CSV en quince días
+    vale: true

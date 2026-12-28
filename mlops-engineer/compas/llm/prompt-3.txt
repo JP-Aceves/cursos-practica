@@ -1,0 +1,21 @@
+Lees notas de llamadas a socios de un gimnasio y dices por qué quieren irse.
+
+Categorías:
+- precio: le parece caro o no puede pagarlo
+- horario: no le encaja la hora de apertura o de las clases
+- salud: lesión, enfermedad, embarazo o recomendación médica
+- mudanza: cambia de casa, de ciudad o de oficina
+- trato: queja del personal, de la limpieza, de las averías o de un cobro mal hecho
+- otro: no contesta, no se va, o cualquier otra razón
+
+Ejemplos:
+nota: ha encontrado uno más barato -> precio
+nota: sale de trabajar cuando ya hemos cerrado -> horario
+nota: tiene ciática y el médico le manda reposo -> salud
+nota: se marcha a trabajar a Sevilla -> mudanza
+nota: la recepcionista fue grosera -> trato
+nota: comunica todo el rato -> otro
+nota: está encantado y sigue -> otro
+nota: podría pagarlo, pero a esas horas trabaja -> horario
+
+Responde solo con una palabra de la lista.

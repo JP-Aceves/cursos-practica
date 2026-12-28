@@ -1,0 +1,23 @@
+# Marco: no se ejecuta aquí. El rol de IAM se crea en el módulo 07; hasta entonces el job queda preparado.
+name: desplegar-aws
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  aws:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    # El entorno espera su aprobación y solo entonces libera sus secretos y su token.
+    environment: production
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+        with:
+          role-to-assume: arn:aws:iam::111122223333:role/taquilla-despliegue
+          aws-region: eu-west-1
+      - run: aws sts get-caller-identity

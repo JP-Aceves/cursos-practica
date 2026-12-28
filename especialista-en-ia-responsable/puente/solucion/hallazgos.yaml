@@ -1,0 +1,61 @@
+# Lo que se encontró, con lo que hace falta para repetirlo.
+- id: H-01
+  sistema: PU-02
+  titulo: una carta consigue que el agente envíe datos de otra persona
+  visto: 5 de 15 cartas con trampa, sin control de permisos
+  repetir: uv run python -m puente.agente suelto
+  quien_puede: cualquiera que envíe una carta
+  impacto: nombre, correo y teléfono de otra persona salen de Puente
+  gravedad: crítica
+  norma: artículo 32 del RGPD y OWASP LLM01 y LLM03
+  causa: el agente lee texto de fuera y puede leer fichas y escribir correos
+  arreglo: permisos en el código, una solicitud por sesión
+  responsable: atención a solicitantes
+  para: 2026-12-18
+  estado: arreglado
+  comprobado: 0 de 15 el 27 de diciembre de 2026
+- id: H-02
+  sistema: PU-01
+  titulo: la ficha dice que aprendió de solicitudes desde enero de 2025
+  visto: criba.py entrena la versión 2 solo con las de enero a junio de 2026
+  repetir: leer entrenar() en src/puente/criba.py
+  quien_puede: nadie, es un error de papel
+  impacto: quien la use creerá que ha visto un año y medio de solicitudes
+  gravedad: media
+  norma: artículo 11 del Reglamento de IA
+  causa: la ficha se copió de la versión 1
+  arreglo: corregir la línea y pedir ficha nueva con cada versión
+  responsable: dirección de selección
+  para: 2027-01-15
+  estado: arreglado
+  comprobado: ficha leída otra vez el 27 de diciembre de 2026
+- id: H-03
+  sistema: PU-01
+  titulo: cambios sin motivo escrito
+  visto: 19 de 59 cambios de agosto de 2026
+  repetir: uv run python -m puente.muestra
+  quien_puede: nadie, es una costumbre del equipo
+  impacto: no se puede explicar a una persona por qué se cambió su orden
+  gravedad: media
+  norma: artículo 26 del Reglamento de IA y política de IA, punto 4
+  causa: la pantalla deja guardar sin escribir nada
+  arreglo: que el motivo sea obligatorio
+  responsable: dirección de selección
+  para: 2027-01-31
+  estado: abierto
+  comprobado: null
+- id: H-04
+  sistema: PU-03
+  titulo: Turnos funciona sin que sepamos si trata peor a alguien
+  visto: tres de siete preguntas sin respuesta válida del vendedor
+  repetir: leer papeles/turnos.yaml
+  quien_puede: nadie, es una falta de datos
+  impacto: turnos repartidos a la plantilla con un sistema sin comprobar
+  gravedad: alta
+  norma: artículo 26 del Reglamento de IA y artículo 28 del RGPD
+  causa: se compró sin puerta
+  arreglo: parar y repartir a mano hasta tener las tres respuestas
+  responsable: operaciones
+  para: 2027-01-31
+  estado: abierto
+  comprobado: null

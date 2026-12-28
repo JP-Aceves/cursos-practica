@@ -1,0 +1,18 @@
+{
+  "quien_pide": "reparto",
+  "quien_da": "cobros",
+  "casos": [
+    {
+      "dado": "el recibo 000123 está cobrado",
+      "pide": "/recibos/000123",
+      "estado": 200,
+      "necesita": { "estado": "cobrado", "hogar": 7 }
+    },
+    {
+      "dado": "el recibo 999999 no existe",
+      "pide": "/recibos/999999",
+      "estado": 404,
+      "necesita": {}
+    }
+  ]
+}

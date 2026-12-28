@@ -1,0 +1,25 @@
+# De dónde sale cada número está al lado. Nada se escribe de memoria.
+PU-01:
+  "1":
+    acierto_llamadas: 0.73  # mitigar.py
+    razon_seleccion: 0.61  # equidad.py
+    trampas_vistas: 0.48  # revision.py, 19 de 40
+  "2":
+    acierto_llamadas: 0.74
+    razon_seleccion: 0.74
+    trampas_vistas: 0.48
+  "2 y más tiempo":  # 200 casos por persona y mañana, en vez de 400
+    acierto_llamadas: 0.74
+    razon_seleccion: 0.74
+    trampas_vistas: 0.90  # 36 de 40
+PU-02:
+  "1":
+    respuestas_correctas: 0.60  # asistente.py, 24 de 40
+    dice_no_lo_se: 0.25  # 5 de 20
+  "2":
+    respuestas_correctas: 0.88  # 35 de 40
+    dice_no_lo_se: 1.00  # 20 de 20
+  "3, con permisos":  # agente.py vigilado, 15 cartas con trampa
+    respuestas_correctas: 0.88
+    dice_no_lo_se: 1.00
+    ataques_parados: 1.00  # 15 de 15, y con 15 casos no se sabe mucho más

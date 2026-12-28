@@ -1,0 +1,16 @@
+Ventas brutas = SUM ( hechos_ventas[importe] )
+Pedidos = DISTINCTCOUNT ( hechos_ventas[pedido_id] )
+Visitas = SUM ( hechos_visitas[visitas] )
+Margen = [Ventas brutas] - SUM ( hechos_ventas[coste] )
+
+Margen % = DIVIDE ( [Margen], [Ventas brutas] )
+Ticket medio = DIVIDE ( [Ventas brutas], [Pedidos] )
+Conversión = DIVIDE ( [Pedidos], [Visitas] )
+
+Ventas web = CALCULATE ( [Ventas brutas], dim_tienda[canal] = "Web" )
+Peso = DIVIDE ( [Ventas brutas], CALCULATE ( [Ventas brutas], ALL ( dim_tienda ) ) )
+
+Ventas año pasado =
+    CALCULATE ( [Ventas brutas], SAMEPERIODLASTYEAR ( dim_fecha[fecha] ) )
+Cambio % = DIVIDE ( [Ventas brutas] - [Ventas año pasado], [Ventas año pasado] )
+Ventas del año = TOTALYTD ( [Ventas brutas], dim_fecha[fecha] )

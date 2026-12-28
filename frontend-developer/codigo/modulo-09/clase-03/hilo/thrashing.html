@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Layout thrashing</title>
+  <link rel="icon" href="data:,">
+  <style>.caja { width: 100px; height: 8px; background: #8a6a4f; margin: 1px 0; }</style>
+</head>
+<body>
+  <div id="cajas"></div>
+  <script type="module">
+    const contenedor = document.querySelector('#cajas');
+    for (let i = 0; i < 1500; i++) {
+      const caja = document.createElement('div');
+      caja.className = 'caja';
+      contenedor.append(caja);
+    }
+    const cajas = [...contenedor.children];
+
+    function alternando() {
+      for (const caja of cajas) {
+        const ancho = caja.offsetWidth;
+        caja.style.width = `${ancho + 1}px`;
+      }
+    }
+
+    function separando() {
+      const anchos = cajas.map((caja) => caja.offsetWidth);
+      cajas.forEach((caja, i) => {
+        caja.style.width = `${anchos[i] + 1}px`;
+      });
+    }
+
+    window.alternando = alternando;
+    window.separando = separando;
+  </script>
+</body>
+</html>

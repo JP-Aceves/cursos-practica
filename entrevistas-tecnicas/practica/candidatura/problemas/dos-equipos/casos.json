@@ -1,0 +1,47 @@
+{
+ "patron": "backtracking",
+ "visibles": [
+  {
+   "entrada": "4\n5 8 3 6\n",
+   "salida": "0"
+  },
+  {
+   "entrada": "2\n10 1\n",
+   "salida": "9"
+  }
+ ],
+ "ocultos": [
+  {
+   "entrada": "1\n7\n",
+   "salida": "7"
+  },
+  {
+   "entrada": "2\n4 4\n",
+   "salida": "0"
+  },
+  {
+   "entrada": "3\n1 1 1\n",
+   "salida": "1"
+  },
+  {
+   "entrada": "5\n9 2 2 2 3\n",
+   "salida": "0"
+  },
+  {
+   "entrada": "8\n10 19 9 9 16 10 17 20\n",
+   "salida": "0"
+  },
+  {
+   "entrada": "8\n2 10 18 19 19 20 11 15\n",
+   "salida": "0"
+  },
+  {
+   "entrada": "2\n11 4\n",
+   "salida": "7"
+  },
+  {
+   "entrada": "18\n983741 492913 896178 165444 12642 686328 175253 794866 171807 908494 16867 145225 361532 453922 540600 759151 26569 562128\n",
+   "salida": "28"
+  }
+ ]
+}

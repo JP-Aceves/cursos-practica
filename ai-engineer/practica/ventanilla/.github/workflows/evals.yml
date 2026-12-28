@@ -1,0 +1,29 @@
+name: evals
+on:
+  pull_request:
+    paths: ["src/ventanilla/prompts/**", "src/ventanilla/buscador/**", "corpus/**", "datos/suite.jsonl", "evals/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  suite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      bd:
+        image: pgvector/pgvector:0.8.7-pg18-trixie
+        env: {POSTGRES_PASSWORD: practica, POSTGRES_DB: ventanilla}
+        ports: ["5433:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 10
+    env:
+      VENTANILLA_CLAVE: simulada
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.0
+      - run: uv sync --locked
+      - run: uv run pytest -q tests/test_evals.py
+      - run: |
+          uv run python simulador.py &
+          uv run python -m ventanilla.buscador.base corpus/articulos.jsonl
+          uv run python -m ventanilla.evals.suite datos/suite.jsonl --base evals/base.json

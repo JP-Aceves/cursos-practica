@@ -1,0 +1,20 @@
+info:
+  name: Producto sin cambios (304)
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{baseURL}}/productos/1"
+  headers:
+    - name: If-None-Match
+      value: '"62867b90aa0379f0"'
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "304"
+
+settings:
+  encodeUrl: true

@@ -1,0 +1,10 @@
+# El Role que «te dan hecho»: comodín en recursos y verbos. Sirve para el ejercicio de reescribirlo.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: desplegador
+  namespace: equipo-a
+rules:
+  - apiGroups: ["*"]
+    resources: ["*"]
+    verbs: ["*"]

@@ -1,0 +1,37 @@
+name: android
+on:
+  pull_request:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: read
+jobs:
+  comprobar:
+    runs-on: ubuntu-24.04
+    defaults: { run: { working-directory: android } }
+    steps:
+      - uses: actions/checkout@v7
+      - run: echo "JAVA_HOME=$JAVA_HOME_21_X64" >> "$GITHUB_ENV"
+      - run: ./gradlew testDebugUnitTest lintDebug
+
+  interna:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: comprobar
+    runs-on: ubuntu-24.04
+    environment: tienda                    # aquí viven las claves, y aquí se pide permiso
+    defaults: { run: { working-directory: android } }
+    steps:
+      - uses: actions/checkout@v7
+      - run: echo "JAVA_HOME=$JAVA_HOME_21_X64" >> "$GITHUB_ENV"
+      - uses: ruby/setup-ruby@v1
+        with: { ruby-version: "3.4", bundler-cache: true, working-directory: android }
+      - name: Rehacer el almacén de claves
+        run: echo "$ALMACEN_B64" | base64 --decode > "$RUNNER_TEMP/subida.jks"
+        env:
+          ALMACEN_B64: ${{ secrets.ALMACEN_B64 }}
+      - run: bundle exec fastlane interna
+        env:
+          NUMERO: ${{ github.run_number }}
+          SENDA_ALMACEN: ${{ runner.temp }}/subida.jks
+          SENDA_CLAVE: ${{ secrets.SENDA_CLAVE }}
+          PLAY_JSON: ${{ secrets.PLAY_JSON }}

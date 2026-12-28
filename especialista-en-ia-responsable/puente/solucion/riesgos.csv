@@ -1,0 +1,8 @@
+id,sistema,que,probabilidad,impacto,controles
+R1,PU-01,se llama menos a mujeres,4,4,C-MEDIR C-REVISAR
+R2,PU-01,el equipo firma sin leer,4,4,C-REVISAR
+R3,PU-02,el asistente inventa una condición,3,3,C-EXAMEN C-AVISO
+R4,PU-02,quien hizo el modelo lo cambia sin avisar,3,3,C-FIJAR
+R5,PU-02,una carta le da órdenes al programa,4,4,C-PERMISOS
+R6,PU-03,Turnos castiga a quien estuvo de baja,3,4,C-CONTRATO
+R7,PU-01,nadie se entera de una queja,2,3,C-QUEJAS

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Parcelas · Huerto Compartido</title>
+  <link rel="stylesheet" href="css/huerto.css">
+</head>
+<body>
+  <header class="cabecera">
+    <a href="index.html">Huerto Compartido</a>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="parcelas.html" aria-current="page">Parcelas</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main class="pagina">
+    <section class="lateral" aria-labelledby="filtrar">
+      <h2 id="filtrar">Filtrar</h2>
+      <button type="button" popovertarget="filtros">Filtros</button>
+      <div id="filtros" popover>
+        <fieldset>
+          <legend>Tamaño</legend>
+          <label><input type="radio" name="tamano" value="s"> Hasta 6 m²</label>
+          <label><input type="radio" name="tamano" value="m"> De 6 a 12 m²</label>
+        </fieldset>
+      </div>
+    </section>
+    <div class="columna">
+      <h1>Parcelas libres</h1>
+      <article class="parcela">
+        <img src="img/parcela.svg" alt="Dibujo de la parcela 12: tres plantas sobre tierra" width="160" height="120">
+        <div>
+          <h2>Parcela 12</h2>
+          <p>8 m², sol de mañana.</p>
+          <p><a href="parcela.html">Ver la ficha</a></p>
+          <div class="parcela__notas">
+            <img src="img/parcela.svg" alt="" width="40" height="30">
+            <p>Nota de una vecina: el grifo queda a dos pasos.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,20 @@
+# templates/promover.yml del proyecto plataforma/componentes (Marco). Lo que está sobre «---» es la cabecera.
+spec:
+  inputs:
+    overlay:
+      default: dev
+      description: Carpeta de overlays de taquilla-config que se actualiza
+    etapa:
+      default: promover
+---
+promover-$[[ inputs.overlay ]]:
+  stage: $[[ inputs.etapa ]]
+  image: $CI_REGISTRY/plataforma/herramientas:1   # git y kustomize, mantenida por plataforma
+  needs: [imagen]
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  environment:
+    name: $[[ inputs.overlay ]]
+  script:
+    - DIGEST="$(jq -r '."containerimage.digest"' meta.json)"
+    - bash operacion/promover.sh "$CONFIG_URL" "$CI_REGISTRY_IMAGE" "$DIGEST" "$[[ inputs.overlay ]]"

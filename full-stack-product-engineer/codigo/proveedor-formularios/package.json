@@ -1,0 +1,16 @@
+{
+  "name": "proveedor-formularios",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Proveedor ficticio de formularios del curso: envía sugerencias firmadas con Standard Webhooks.",
+  "scripts": {
+    "enviar": "node enviar.ts"
+  },
+  "dependencies": {
+    "standardwebhooks": "^1.3.0"
+  },
+  "engines": {
+    "node": ">=26"
+  }
+}

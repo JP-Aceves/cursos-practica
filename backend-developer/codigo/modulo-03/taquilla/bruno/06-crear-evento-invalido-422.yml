@@ -1,0 +1,27 @@
+info:
+  name: Crear evento inválido (422)
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: "{{baseURL}}/eventos"
+  body:
+    type: json
+    data: |-
+      {
+        "nombre": "",
+        "aforo": 2.5
+      }
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "422"
+    - expression: res.body.errors.length
+      operator: gte
+      value: "3"
+
+settings:
+  encodeUrl: true

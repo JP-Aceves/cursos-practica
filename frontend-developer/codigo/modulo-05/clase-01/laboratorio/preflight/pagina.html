@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="salida.css">
+<title>Preflight</title>
+</head>
+<body>
+<h1 id="h">Título</h1>
+<ul id="l"><li>Uno</li><li>Dos</li></ul>
+<ul id="m" role="list"><li>Uno</li></ul>
+<div id="b" class="border">Caja</div>
+<img id="i" alt="" width="10" height="10" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">
+<pre id="r"></pre>
+<script>
+  const g = (id, p) => getComputedStyle(document.getElementById(id))[p];
+  document.getElementById("r").textContent = [
+    "h1 font-size: " + g("h", "fontSize"),
+    "h1 font-weight: " + g("h", "fontWeight"),
+    "h1 margin-top: " + g("h", "marginTop"),
+    "ul list-style-type: " + g("l", "listStyleType"),
+    "div.border border: " + g("b", "borderTopWidth") + " " + g("b", "borderTopStyle") + " " + g("b", "borderTopColor"),
+    "img display: " + g("i", "display"),
+  ].join("\n");
+</script>
+</body>
+</html>

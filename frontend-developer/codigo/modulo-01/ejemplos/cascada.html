@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Cascada · casos 1 a 10</title>
+  <style>
+    /* caso 1: orden */
+    #c1 { color: red; }
+    #c1 { color: blue; }
+  </style>
+  <style>
+    /* caso 2: clase frente a elemento */
+    .verde { color: green; }
+    p { color: red; }
+  </style>
+  <style>
+    /* caso 3: ID frente a tres clases */
+    #c3 { color: red; }
+    .a.b.c { color: blue; }
+    /* caso 4: !important */
+    #c4 { color: blue; }
+    p.caso4 { color: red !important; }
+    /* caso 6: lo que no tiene capa (el caso 5 está en capas-y-herencia.html,
+       porque el p { color: red; } sin capa del caso 2 le ganaría) */
+    @layer base { #c6 { color: red; } }
+    p.caso6 { color: blue; }
+    /* caso 7: :where pesa cero frente a una regla de tipo anterior */
+    p { color: blue; }
+    :where(.q) { color: red; }
+    /* caso 8: :is */
+    p:is(#i, .j) { color: red; }
+    .k.l.m { color: blue; }
+    /* caso 9: anidado */
+    .lista, #menu { & li { color: red; } }
+    .item.especial { color: blue; }
+    /* caso 10: @scope */
+    @scope (.oscuro) { p { color: white; } }
+    @scope (.claro) { p { color: black; } }
+    /* caso 11 (herencia): en capas-y-herencia.html */
+  </style>
+</head>
+<body>
+  <p id="c1">1</p>
+  <p class="verde caso2">2</p>
+  <p id="c3" class="a b c">3</p>
+  <p id="c4" class="caso4">4</p>
+  <p id="c6" class="caso6">6</p>
+  <p class="q" id="c7">7</p>
+  <p id="i" class="j k l m caso8">8</p>
+  <ul class="lista"><li class="item especial" id="c9">9</li></ul>
+  <div class="claro"><div class="oscuro"><p id="c10">10</p></div></div>
+</body>
+</html>

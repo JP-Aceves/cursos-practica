@@ -1,0 +1,15 @@
+Base PostgreSQL de Cumbre, una cadena de tiendas de montaña. Modelo en estrella:
+bi.hechos_ventas(pedido_id, linea, fecha, tienda_id, cliente_id, producto_clave, unidades, importe, coste): una fila por línea de pedido
+bi.hechos_devoluciones(devolucion_id, fecha, tienda_id, producto_clave, unidades, importe): una fila por devolución; fecha es el día en que se devuelve
+bi.hechos_visitas(fecha, tienda_id, visitas)
+bi.dim_fecha(fecha, anio, mes_num, mes, black_friday): mes es el primer día del mes, de tipo date
+bi.dim_tienda(tienda_id, nombre, ciudad, canal, comparable): canal es 'Tienda' o 'Web'; comparable es verdadero si abrió antes de 2025
+bi.dim_producto(producto_clave, producto_id, nombre, categoria): la categoría que tenía el producto al venderse
+
+Definiciones de la casa:
+- Ventas brutas = sum(importe) de hechos_ventas. Ya va sin IVA y con el descuento restado.
+- Ventas netas de un mes = ventas brutas del mes menos sum(importe) de hechos_devoluciones del mismo mes.
+- Margen = sum(importe) - sum(coste) de hechos_ventas.
+- Ticket medio = ventas brutas / pedidos distintos. Conversión = 100 * pedidos distintos / visitas.
+- Tiendas de siempre: canal 'Tienda' y comparable.
+- Dos tablas de hechos no se unen entre sí: se suma cada una en su subconsulta.

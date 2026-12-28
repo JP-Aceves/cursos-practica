@@ -1,0 +1,66 @@
+# Evaluación de impacto de Criba. De 1 a 5: probabilidad y daño.
+# «queda» es lo mismo después de la medida. Teo opina; decide Nuria.
+sistema: PU-01
+fecha: 2026-12-10
+necesidad: >-
+  Llegan 330 solicitudes por semana y se puede llamar a 100. Sin orden se
+  llama a las primeras. Probado antes: orden de llegada y una regla fija.
+opinion_dpd: a favor, si se mide cada mes si el equipo lleva la contraria
+consultados: comité de empresa y seis personas que solicitaron en 2026
+riesgos:
+  - fase: diseño
+    que: se llama menos a mujeres porque el modelo copia al equipo
+    dano: pierden un empleo que sabrían hacer
+    antes: [5, 4]
+    medida: quitar los meses sin trabajar, aprender de la prueba y medir
+    queda: [3, 3]
+    lleva: dirección de selección
+  - fase: diseño
+    que: un dato que se apunta después entra en el modelo
+    dano: ordena al azar y nadie lo sabe
+    antes: [3, 3]
+    medida: preguntar de cada columna cuándo se rellena
+    queda: [1, 3]
+    lleva: datos
+  - fase: datos
+    que: la tabla sin nombres señala a una persona
+    dano: alguien se entera de que busca trabajo
+    antes: [4, 3]
+    medida: décadas y tramos, y códigos con clave aparte
+    queda: [2, 3]
+    lleva: datos
+  - fase: datos
+    que: se guardan solicitudes más de lo dicho
+    dano: una decisión de hoy se apoya en una vida de hace años
+    antes: [4, 2]
+    medida: borrado automático a los doce meses
+    queda: [1, 2]
+    lleva: sistemas
+  - fase: entrenamiento
+    que: el modelo recuerda a quien vio
+    dano: se puede saber si alguien estuvo
+    antes: [3, 2]
+    medida: modelo sencillo y prueba del curioso en cada versión
+    queda: [1, 2]
+    lleva: datos
+  - fase: uso
+    que: el equipo firma el orden sin mirarlo
+    dano: decide la máquina y nadie responde
+    antes: [4, 4]
+    medida: disparates a propósito cada mes y aviso si no se cazan
+    queda: [2, 4]
+    lleva: dirección de selección
+  - fase: uso
+    que: no se sabe explicar por qué alguien no salió
+    dano: no puede defenderse
+    antes: [4, 3]
+    medida: dos motivos y qué habría cambiado, en cada negativa
+    queda: [2, 2]
+    lleva: atención a solicitantes
+  - fase: uso
+    que: el trabajo cambia y el orden se queda viejo
+    dano: se llama a quien no vale y se deja a quien sí
+    antes: [3, 3]
+    medida: vigilancia mensual y fecha de retirada
+    queda: [2, 2]
+    lleva: datos

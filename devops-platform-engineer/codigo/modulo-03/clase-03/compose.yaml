@@ -1,0 +1,59 @@
+# Taquilla desde la imagen publicada (por digest), con la migración como init container (pre_start)
+# y los límites de la base de datos explícitos. Necesita Compose v5.3 o posterior.
+name: taquilla-puente
+
+x-taquilla: &taquilla
+  image: "${IMAGEN:?define IMAGEN con el digest}"
+  environment: &entorno
+    DATABASE_URL_FILE: /run/secrets/database_url
+    REDIS_URL: redis://redis-cache:6379
+    REDIS_DATOS_URL: redis://redis-datos:6379
+    SESIONES: redis
+    COOKIE_SEGURA: "false"
+  secrets: [database_url]
+  depends_on:
+    db: { condition: service_healthy }
+    redis-cache: { condition: service_healthy }
+    redis-datos: { condition: service_healthy }
+
+services:
+  api:
+    <<: *taquilla
+    ports: ["127.0.0.1:3000:3000"]   # solo loopback: delante va nginx
+    restart: unless-stopped            # si el proceso muere, Docker lo arranca otra vez
+    # Init container: corre una vez, hasta terminar, antes de que arranque la API.
+    pre_start:
+      - command: ["node", "scripts/migrar.ts"]
+    healthcheck:
+      test: ["CMD", "node", "scripts/salud.ts"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: taquilla
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets: [db_password]
+    ulimits:
+      nofile: { soft: 65536, hard: 65536 }
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d taquilla"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis-cache:
+    image: redis:8
+    command: ["redis-server", "--maxmemory", "100mb", "--maxmemory-policy", "allkeys-lru", "--save", ""]
+    healthcheck: { test: ["CMD", "redis-cli", "ping"], interval: 5s, timeout: 3s, retries: 10 }
+
+  redis-datos:
+    image: redis:8
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction"]
+    healthcheck: { test: ["CMD", "redis-cli", "ping"], interval: 5s, timeout: 3s, retries: 10 }
+
+secrets:
+  database_url: { file: ../taquilla/secretos/database_url }
+  db_password: { file: ../taquilla/secretos/db_password }

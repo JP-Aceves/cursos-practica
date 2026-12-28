@@ -1,0 +1,6 @@
+apiVersion: v2
+name: taquilla
+description: API y worker de Taquilla, con PostgreSQL y Redis opcionales
+type: application
+version: 0.1.0
+appVersion: "6.0.0"

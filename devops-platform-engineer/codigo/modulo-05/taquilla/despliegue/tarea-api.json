@@ -1,0 +1,39 @@
+{
+  "family": "taquilla-api",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "256",
+  "memory": "512",
+  "executionRoleArn": "<ARN del rol de ejecución de tareas>",
+  "containerDefinitions": [
+    {
+      "name": "api",
+      "image": "ghcr.io/<usuario>/taquilla:<versión>",
+      "repositoryCredentials": {
+        "credentialsParameter": "<ARN del secreto del registro>"
+      },
+      "essential": true,
+      "portMappings": [{ "containerPort": 3000, "protocol": "tcp" }],
+      "environment": [
+        { "name": "PORT", "value": "3000" },
+        { "name": "REDIS_URL", "value": "<Redis de caché>" },
+        { "name": "REDIS_DATOS_URL", "value": "<Redis de datos>" },
+        { "name": "SESIONES", "value": "redis" }
+      ],
+      "secrets": [
+        {
+          "name": "DATABASE_URL",
+          "valueFrom": "<ARN del secreto con la URL de la base>"
+        }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/taquilla",
+          "awslogs-region": "<región>",
+          "awslogs-stream-prefix": "api"
+        }
+      }
+    }
+  ]
+}

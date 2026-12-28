@@ -1,0 +1,22 @@
+name: prompts
+on:
+  pull_request:
+    paths: ["src/ventanilla/prompts/**", "datos/buzon.jsonl"]
+
+permissions:
+  contents: read
+
+jobs:
+  acierto:
+    runs-on: ubuntu-latest
+    env:
+      VENTANILLA_CLAVE: simulada
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.0
+      - run: uv sync --locked
+      - run: uv run pytest -q
+      - run: |
+          uv run python simulador.py &
+          sleep 2
+          uv run python -m ventanilla.umbral datos/buzon.jsonl --minimo 0.9

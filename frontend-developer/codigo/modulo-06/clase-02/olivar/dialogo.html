@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Diálogo de confirmación</title>
+  </head>
+  <body>
+    <main>
+      <h1>Tu cuenta</h1>
+      <button type="button" id="abrir">Borrar cuenta</button>
+      <a href="#fuera" id="fuera">Enlace de detrás</a>
+
+      <dialog id="borrar" aria-labelledby="borrar-titulo">
+        <h2 id="borrar-titulo">¿Borrar tu cuenta?</h2>
+        <p>No se puede deshacer.</p>
+        <button type="button" id="cancelar" autofocus>Cancelar</button>
+        <button type="button" id="confirmar">Borrar</button>
+      </dialog>
+    </main>
+    <script>
+      const dialogo = document.getElementById("borrar");
+      document.getElementById("abrir").addEventListener("click", () => dialogo.showModal());
+      document.getElementById("cancelar").addEventListener("click", () => dialogo.close());
+    </script>
+  </body>
+</html>

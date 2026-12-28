@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><title>Prueba</title></head>
+<body>
+<pre id="salida"></pre>
+<iframe id="marco" src="parcela.html"></iframe>
+<script type="module">
+const salida = document.querySelector("#salida");
+const marco = document.querySelector("#marco");
+marco.addEventListener("load", () => {
+  setTimeout(() => {
+    const doc = marco.contentDocument;
+    const d = doc.querySelector("#anular");
+    const lineas = [];
+    lineas.push("antes: open=" + d.open);
+    doc.querySelector("#abrir-anular").click();
+    lineas.push("tras clic: open=" + d.open + " modal=" + d.matches(":modal"));
+    lineas.push("command en el botón: " + doc.querySelector("#abrir-anular").hasAttribute("command"));
+    d.querySelector('button[value="si"]').click();
+    lineas.push("tras Anular: open=" + d.open + " returnValue=" + d.returnValue);
+    // this en un manejador
+    const b = doc.createElement("button");
+    b.addEventListener("click", function (e) { lineas.push("function: this===currentTarget " + (this === e.currentTarget)); });
+    b.addEventListener("click", (e) => { lineas.push("flecha: this=" + this + " currentTarget=" + e.currentTarget.tagName); });
+    b.click();
+    salida.textContent = lineas.join("\n");
+  }, 300);
+});
+</script>
+</body>
+</html>

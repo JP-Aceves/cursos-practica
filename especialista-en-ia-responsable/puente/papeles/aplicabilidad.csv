@@ -1,0 +1,10 @@
+control,que_es,donde_mirarlo,aplica,por_que,prueba
+C-MEDIR,medir diferencias cada mes,comprobar en la norma,si,R1,papeles/vigilancia.yaml
+C-REVISAR,disparates a propósito,comprobar en la norma,si,R1 y R2,src/puente/revision.py
+C-EXAMEN,cuarenta preguntas antes de cada versión,comprobar en la norma,si,R3,llm/preguntas.csv
+C-AVISO,decir que es un programa,comprobar en la norma,si,R3 y artículo 50,papeles/ficha-asistente.md
+C-FIJAR,huella del modelo y examen repetido,comprobar en la norma,si,R4,src/puente/fijado.py
+C-CONTRATO,cláusulas con quien vende,comprobar en la norma,si,R6,papeles/turnos.yaml
+C-QUEJAS,un correo que contesta en siete días,comprobar en la norma,si,,
+C-FORMAR,una tarde con ejemplos por equipo,comprobar en la norma,si,artículo 4,
+C-GRANDE,aprobar entrenamientos de grandes modelos,comprobar en la norma,no,,

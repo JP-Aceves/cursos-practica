@@ -1,0 +1,15 @@
+{"url":"http://127.0.0.1:8109/base.html","lcp_ms":1224,"fcp_ms":408,"cls":0,"tbt_ms":0,"elemento_lcp":"img sala-1280.jpg","lcp_por_pasada":[1224,1232,1224]}
+{"url":"http://127.0.0.1:8109/sin-prioridad.html","lcp_ms":1228,"fcp_ms":392,"cls":0,"tbt_ms":0,"elemento_lcp":"img sala-1280.jpg","lcp_por_pasada":[1204,1232,1228]}
+{"url":"http://127.0.0.1:8109/lazy.html","lcp_ms":1420,"fcp_ms":388,"cls":0,"tbt_ms":0,"elemento_lcp":"img sala-1280.jpg","lcp_por_pasada":[1436,1420,1416]}
+{"url":"http://127.0.0.1:8109/fundido.html","lcp_ms":1228,"fcp_ms":400,"cls":0,"tbt_ms":0,"elemento_lcp":"img sala-1280.jpg","lcp_por_pasada":[1216,1240,1228]}
+{"url":"http://127.0.0.1:8109/js.html","lcp_ms":1420,"fcp_ms":396,"cls":0,"tbt_ms":0,"elemento_lcp":"img sala-1280.jpg","lcp_por_pasada":[1436,1420,1420]}
+{"url":"http://127.0.0.1:8109/fondo.html","lcp_ms":1384,"fcp_ms":396,"cls":0,"tbt_ms":0,"elemento_lcp":"div sala-1280.jpg","lcp_por_pasada":[1392,1380,1384]}
+{"url":"http://127.0.0.1:8109/banner.html","lcp_ms":1908,"fcp_ms":412,"cls":0.374,"tbt_ms":0,"elemento_lcp":"div","lcp_por_pasada":[1924,1900,1908]}
+{"url":"http://127.0.0.1:8109/preload-js.html","lcp_ms":1216,"fcp_ms":392,"cls":0,"tbt_ms":0,"elemento_lcp":"img sala-1280.jpg","lcp_por_pasada":[1228,1216,1216]}
+{"url":"http://127.0.0.1:8109/srcset.html","lcp_ms":720,"fcp_ms":392,"cls":0,"tbt_ms":0,"elemento_lcp":"img sala-1280.avif","lcp_por_pasada":[736,712,720]}
+{"url":"http://127.0.0.1:8109/una-sola.html","lcp_ms":2008,"fcp_ms":392,"cls":0,"tbt_ms":0,"elemento_lcp":"img sala-1920.jpg","lcp_por_pasada":[2016,2004,2008]}
+{"url":"http://127.0.0.1:8109/fuente-swap.html","lcp_ms":1216,"fcp_ms":416,"cls":0,"tbt_ms":0,"elemento_lcp":"img sala-1280.jpg","lcp_por_pasada":[1216,1212,1220]}
+{"url":"http://127.0.0.1:8109/fuente-ajustada.html","lcp_ms":1224,"fcp_ms":416,"cls":0,"tbt_ms":0,"elemento_lcp":"img sala-1280.jpg","lcp_por_pasada":[1224,1224,1216]}
+{"url":"http://127.0.0.1:8109/script-bloquea.html","lcp_ms":1224,"fcp_ms":928,"cls":0,"tbt_ms":0,"elemento_lcp":"img sala-1280.jpg","lcp_por_pasada":[1220,1224,1228]}
+{"url":"http://127.0.0.1:8109/script-defer.html","lcp_ms":1236,"fcp_ms":396,"cls":0,"tbt_ms":0,"elemento_lcp":"img sala-1280.jpg","lcp_por_pasada":[1236,1236,1240]}
+{"url":"http://127.0.0.1:8109/script-modulo.html","lcp_ms":1232,"fcp_ms":396,"cls":0,"tbt_ms":0,"elemento_lcp":"img sala-1280.jpg","lcp_por_pasada":[1232,1236,1232]}

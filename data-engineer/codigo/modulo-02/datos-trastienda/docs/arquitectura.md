@@ -1,0 +1,16 @@
+# Arquitectura de datos-trastienda
+
+Tres capas. Cada una promete algo y no promete otra cosa.
+
+| Capa | Dónde vive | Qué promete | Qué no promete |
+|---|---|---|---|
+| bronze | `lake/raw/` (Parquet): `origen/<tabla>/fecha_carga=AAAA-MM-DD/` (foto entera de la base ese día) y `ficheros/<tabla>/fecha=AAAA-MM-DD/` (los CSV del día) | Lo que llegó, tal cual, como texto, con `_fichero` y `_cargado_en`. Solo se añade | Tipos, filas únicas ni datos válidos |
+| silver | esquema `silver` de `almacen.duckdb`; `lake/silver/pedidos` en Delta | Tipos de verdad, importes en céntimos, una fila por clave y lo rechazado aparte con su motivo | Agregados ni dimensiones |
+| gold | `dim_*` y `fct_*` de `almacen.duckdb` | Estrella con el grano declarado y las pruebas en cero | Datos que no estén en silver |
+
+Reglas: nadie consulta bronze para informes; silver se escribe desde bronze y no desde el origen; gold se
+reconstruye entero desde silver o desde el origen sin tocar bronze.
+
+Quién escribe cada capa a lo largo del curso: módulo 02 (esta carpeta), 03 (Spark sobre `lake/silver`),
+04 (Airflow hacia `lake/raw`), 05 (dbt sobre `almacen.duckdb`), 06 (eventos hacia el almacén PostgreSQL)
+y 07 (el lago en un bucket).

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="salida.css">
+<title>Orden</title>
+</head>
+<body>
+<div id="a" class="p-4 p-8">p-4 p-8</div>
+<div id="b" class="p-8 p-4">p-8 p-4</div>
+<pre id="r"></pre>
+<script>
+  const filas = ["a", "b"].map((id) => {
+    const el = document.getElementById(id);
+    return el.className + " -> " + getComputedStyle(el).paddingTop;
+  });
+  document.getElementById("r").textContent = filas.join("\n");
+</script>
+</body>
+</html>

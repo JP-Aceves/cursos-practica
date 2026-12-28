@@ -1,0 +1,8 @@
+snapshots:
+  - name: clientes_historial
+    relation: ref('stg_clientes')
+    config:
+      schema: snapshots
+      unique_key: cliente_id
+      strategy: timestamp
+      updated_at: actualizado_en

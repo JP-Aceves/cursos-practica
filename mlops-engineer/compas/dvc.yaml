@@ -1,0 +1,21 @@
+stages:
+  preparar:
+    cmd: python -m compas.preparar
+    deps:
+      - datos/crudo
+      - src/compas/datos.py
+      - src/compas/esquema.py
+      - src/compas/preparar.py
+    params: [datos]
+    outs: [datos/listo]
+  entrenar:
+    cmd: python -m compas.entrenar
+    deps:
+      - datos/listo
+      - src/compas/modelo.py
+      - src/compas/entrenar.py
+    params: [modelo]
+    outs: [salida/modelo.skops]
+    metrics:
+      - salida/medidas.json:
+          cache: false

@@ -1,0 +1,13 @@
+# /etc/netplan/50-servidor.yaml  (permisos 0600)
+network:
+  version: 2
+  ethernets:
+    enp0s1:
+      addresses:
+        - 10.20.1.15/24
+      routes:
+        - to: default
+          via: 10.20.1.1
+      nameservers:
+        addresses: [10.20.1.2, 1.1.1.1]
+        search: [lab.internal]

@@ -1,0 +1,8 @@
+[sqlfluff]
+dialect = postgres
+# Solo las reglas que el equipo acuerda: sintaxis válida (un error de análisis siempre falla),
+# palabras clave en mayúsculas y fichero acabado en un salto de línea.
+rules = CP01, LT12
+
+[sqlfluff:rules:capitalisation.keywords]
+capitalisation_policy = upper

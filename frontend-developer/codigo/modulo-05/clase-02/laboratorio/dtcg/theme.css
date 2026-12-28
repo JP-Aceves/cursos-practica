@@ -1,0 +1,8 @@
+@import "tailwindcss" source(none);
+@source "./pagina.html";
+
+@theme {
+  --color-verde-600: #0d8c59;
+  --color-acento: var(--color-verde-600);
+  --radius-ficha: 0.875rem;
+}

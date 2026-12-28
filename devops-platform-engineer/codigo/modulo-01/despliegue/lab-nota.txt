@@ -1,0 +1,2 @@
+despliegue/ lleva lo que se instala en la VM para Taquilla: taquilla.service, taquilla.env.ejemplo (poner la clave real
+de PostgreSQL y modo 0640) y taquilla.conf (nginx). La app está en ../taquilla (copia de Backend Developer, módulo 08, v6).

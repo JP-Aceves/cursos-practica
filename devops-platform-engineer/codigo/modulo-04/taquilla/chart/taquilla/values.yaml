@@ -1,0 +1,40 @@
+image:
+  repository: localhost:5001/taquilla
+  digest: sha256:74eb37e2749d5f69ca534f77ad7ab0dae7ccc7a7b2c0e408b6e607788f8dea34
+
+# El Secret con db_password y database_url lo crea quien instala (clase-04/crear-secretos.sh).
+existingSecret: taquilla-secretos
+
+config:
+  LOG_LEVEL: info
+  SESIONES: redis
+  COOKIE_SEGURA: "false"
+  REDIS_URL: redis://redis:6379
+  REDIS_DATOS_URL: redis://redis:6379
+
+api:
+  resources:
+    requests: {cpu: 100m, memory: 128Mi}
+    limits: {memory: 256Mi}
+  autoscaling:
+    enabled: true
+    minReplicas: 1
+    maxReplicas: 2
+    cpuPercent: 50
+
+worker:
+  enabled: true
+
+# PostgreSQL y Redis dentro del release (para el laboratorio). En producción real, gestionados fuera.
+postgres:
+  enabled: true
+  storage: 1Gi
+redis:
+  enabled: true
+
+route:
+  enabled: true
+  host: taquilla.invalid
+  gateway:
+    name: entrada
+    namespace: infraestructura

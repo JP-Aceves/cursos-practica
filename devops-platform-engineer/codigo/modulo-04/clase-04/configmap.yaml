@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: taquilla-config
+data:
+  LOG_LEVEL: info
+  SESIONES: redis
+  COOKIE_SEGURA: "false"
+  REDIS_URL: redis://redis:6379
+  REDIS_DATOS_URL: redis://redis:6379

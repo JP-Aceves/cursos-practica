@@ -1,0 +1,16 @@
+# Tres errores a propósito para actionlint: un needs a un job que no existe, una variable sin comillas en run
+# y una expresión con una propiedad que no existe.
+name: roto
+on: [push]
+permissions:
+  contents: read
+jobs:
+  pruebas:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: echo "Rama ${{ github.refname }}"
+  imagen:
+    needs: [prueba]
+    runs-on: ubuntu-24.04
+    steps:
+      - run: docker build -t taquilla:$GITHUB_SHA .

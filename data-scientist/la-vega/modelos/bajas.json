@@ -1,0 +1,26 @@
+{
+  "entrenado": "2026-12-22",
+  "corte": "2026-03-01",
+  "columnas": [
+    "incidencias",
+    "pausas",
+    "gasto",
+    "retraso",
+    "ciudad",
+    "canal",
+    "caja"
+  ],
+  "clientes": 4002,
+  "notas": {
+    "auc": 0.678,
+    "ap": 0.375,
+    "precision_200": 0.455,
+    "encuentra_200": 0.229
+  },
+  "datos": {
+    "clientes": "f5cac9347351",
+    "entregas": "1a54353cabd1"
+  },
+  "python": "3.14.6",
+  "scikit-learn": "1.10.0"
+}

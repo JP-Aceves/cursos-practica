@@ -1,0 +1,17 @@
+global:
+  scrape_interval: 5s        # en producción, 15 s o 30 s; aquí 5 s para ver los datos pronto
+  evaluation_interval: 15s
+rule_files: ["/etc/prometheus/reglas/*.yml"]
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: ["alertmanager:9093"]
+scrape_configs:
+  - job_name: taquilla
+    static_configs: [{targets: ["api:3000"]}]
+  - job_name: node
+    static_configs: [{targets: ["node-exporter:9100"]}]
+  - job_name: prometheus
+    static_configs: [{targets: ["localhost:9090"]}]
+  - job_name: alertmanager
+    static_configs: [{targets: ["alertmanager:9093"]}]

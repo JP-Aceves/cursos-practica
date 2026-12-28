@@ -1,0 +1,25 @@
+info:
+  name: Comprar sin Idempotency-Key (400)
+  type: http
+  seq: 9
+
+http:
+  method: POST
+  url: "{{baseURL}}/compras"
+  body:
+    type: json
+    data: |-
+      {
+        "eventoId": 2,
+        "cantidad": 1,
+        "email": "ana@example.com"
+      }
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "400"
+
+settings:
+  encodeUrl: true

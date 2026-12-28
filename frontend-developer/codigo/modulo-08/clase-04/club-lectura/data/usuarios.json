@@ -1,0 +1,16 @@
+[
+  {
+    "id": "u-ines",
+    "nombre": "Inés",
+    "email": "ines@club.test",
+    "rol": "miembro",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$Vu9aDHkuBZ9njGrNbmKbPw$/AYuJSsMawxNYZmNYjb45Ttnc7F0DlEYGboOoqOAj/Y"
+  },
+  {
+    "id": "u-marcos",
+    "nombre": "Marcos",
+    "email": "marcos@club.test",
+    "rol": "miembro",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$rkdI2GsXlFPk+OkySk2sVw$wsa2iIMZeOdlXvLzd4/dT9aHYVIME+svBzFWD9eFq38"
+  }
+]

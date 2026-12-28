@@ -1,0 +1,9 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  .btn {
+    @apply rounded bg-marca-600 px-3 py-1.5 text-white shadow;
+  }
+}

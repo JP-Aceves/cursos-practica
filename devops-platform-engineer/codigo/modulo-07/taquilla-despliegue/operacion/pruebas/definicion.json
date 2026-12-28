@@ -1,0 +1,22 @@
+{
+  "taskDefinitionArn": "arn:aws:ecs:eu-west-1:111122223333:task-definition/plataforma-dev-taquilla:7",
+  "family": "plataforma-dev-taquilla",
+  "taskRoleArn": "arn:aws:iam::111122223333:role/plataforma-dev-taquilla-tarea",
+  "executionRoleArn": "arn:aws:iam::111122223333:role/plataforma-dev-taquilla-ejecucion",
+  "networkMode": "awsvpc",
+  "cpu": "256",
+  "memory": "512",
+  "requiresCompatibilities": ["FARGATE"],
+  "revision": 7,
+  "status": "ACTIVE",
+  "registeredAt": "2026-11-20T10:00:00Z",
+  "registeredBy": "arn:aws:sts::111122223333:assumed-role/plataforma-dev-despliegue/GitHubActions",
+  "containerDefinitions": [
+    {
+      "name": "api",
+      "image": "111122223333.dkr.ecr.eu-west-1.amazonaws.com/taquilla-dev/api@sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "essential": true,
+      "portMappings": [{ "containerPort": 3000 }]
+    }
+  ]
+}

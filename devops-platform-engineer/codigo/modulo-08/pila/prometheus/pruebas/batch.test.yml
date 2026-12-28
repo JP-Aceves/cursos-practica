@@ -1,0 +1,23 @@
+rule_files: ["../reglas/batch.yml"]
+evaluation_interval: 1h
+tests:
+  - interval: 1h
+    input_series:
+      # Éxitos a las 0 h, 4 h y 8 h; el de las 12 h falla y todos los siguientes también.
+      # El valor es la marca de tiempo (en segundos) del último éxito.
+      - series: 'taquilla_informe_ultimo_exito_seconds{job="informe"}'
+        values: "0x3 14400x3 28800x30"
+    alert_rule_test:
+      - eval_time: 12h           # un éxito perdido (4 h desde el último): no hay alerta
+        alertname: InformeSinExitoReciente
+        exp_alerts: []
+      - eval_time: 16h           # 8 h desde el último éxito: todavía no
+        alertname: InformeSinExitoReciente
+        exp_alerts: []
+      - eval_time: 18h           # 10 h: ya van dos ejecuciones perdidas
+        alertname: InformeSinExitoReciente
+        exp_alerts:
+          - exp_labels: {severity: ticket, job: informe}
+            exp_annotations:
+              summary: "El informe lleva más de 9 horas sin terminar bien"
+              runbook: "runbooks/informe.md"

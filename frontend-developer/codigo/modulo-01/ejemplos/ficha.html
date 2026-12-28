@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ficha · media query y container query</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, sans-serif; }
+    .layout { display: grid; gap: 1rem; padding: 1rem; }
+    @media (width >= 48rem) { .layout { grid-template-columns: 16rem 1fr; } }
+    .hueco { container: hueco / inline-size; }
+    .ficha-mq, .ficha-cq { display: grid; gap: .75rem; border: 1px solid; padding: 1rem; }
+    /* versión A: pregunta por la ventana */
+    @media (width >= 48rem) { .ficha-mq { grid-template-columns: 9rem 1fr; } }
+    /* versión B: pregunta por su hueco */
+    @container hueco (width > 28rem) { .ficha-cq { grid-template-columns: 9rem 1fr; } }
+    .ficha-cq h2 { font-size: clamp(1rem, 6cqi, 1.75rem); margin: 0; }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="hueco" id="lateral-a"><article class="ficha-mq"><img src="" alt="" width="144" height="100"><div><h2>Parcela 12</h2><p>8 m²</p></div></article></aside>
+    <main class="hueco" id="principal-a"><article class="ficha-mq"><img src="" alt="" width="144" height="100"><div><h2>Parcela 12</h2><p>8 m²</p></div></article></main>
+    <aside class="hueco" id="lateral-b"><article class="ficha-cq"><img src="" alt="" width="144" height="100"><div><h2>Parcela 12</h2><p>8 m²</p></div></article></aside>
+    <main class="hueco" id="principal-b"><article class="ficha-cq"><img src="" alt="" width="144" height="100"><div><h2>Parcela 12</h2><p>8 m²</p></div></article></main>
+  </div>
+</body>
+</html>

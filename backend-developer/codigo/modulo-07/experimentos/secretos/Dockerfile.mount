@@ -1,0 +1,3 @@
+# syntax=docker/dockerfile:1
+FROM node:26-slim
+RUN --mount=type=secret,id=clave test -s /run/secrets/clave

@@ -1,0 +1,18 @@
+# Guion de las medidas del módulo 09, con los nombres y puertos de las clases (proyecto taquilla).
+cargar() { docker run --rm --network taquilla_default -v "$PWD":/app -w /app node:26-slim node scripts/carga.ts "$@"; }
+q() { curl -s "localhost:9090/api/v1/query" --data-urlencode "query=$1" | python3 -c "
+import sys,json
+for r in json.load(sys.stdin)['data']['result']:
+    m={k:v for k,v in r['metric'].items() if k in ('route','status','service_instance_id')}
+    print(' ', m or '', round(float(r['value'][1]),4))"; }
+docker compose up -d --wait --force-recreate api1 api2 api3 >/dev/null 2>&1; docker compose restart lb >/dev/null 2>&1; sleep 2
+curl -s -X POST "localhost:4000/config?fallo=0.1&latencia=30&reiniciar=1" >/dev/null
+docker exec taquilla-redis-cache-1 redis-cli flushall >/dev/null
+for i in 1 2 3; do cargar http://lb/quien 150 10 >/dev/null; cargar http://lb/externo/cotizacion 120 8 > /dev/null; for n in 1 2 3 4 5 6 7 8 9 10; do curl -s -o /dev/null "localhost:8080/eventos/$n"; done; done
+sleep 12
+echo '## tráfico: peticiones por segundo por ruta (ventana de 1 min)'; q 'sum by (route) (rate(taquilla_peticiones_total[1m])) > 0'
+echo '## errores: 5xx por segundo'; q 'sum by (route, status) (rate(taquilla_peticiones_total{status=~"5.."}[1m])) > 0'
+echo '## latencia: p99 por ruta (s)'; q '(histogram_quantile(0.99, sum by (le, route) (rate(taquilla_peticion_duracion_seconds_bucket[1m])))) > 0'
+echo '## saturación: peticiones en curso y p99 del retraso del bucle (s)'; q 'max by (service_instance_id) (max_over_time(taquilla_peticiones_en_curso[5m]))'; q 'max by (service_instance_id) (max_over_time(taquilla_bucle_retraso_p99_seconds[5m]))'
+echo '## SLI: peticiones no 5xx y de menos de 250 ms, sobre el total (todo lo medido)'; q 'sum(taquilla_peticion_duracion_seconds_bucket{le="0.25",status!~"5.."}) / sum(taquilla_peticion_duracion_seconds_count)'
+echo '## series distintas de la métrica de peticiones'; q 'count(taquilla_peticiones_total)'

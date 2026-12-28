@@ -1,0 +1,35 @@
+rule_files: [avisos.yml]
+evaluation_interval: 15s
+tests:
+  - name: si falla una de cada diez, avisa al minuto
+    interval: 15s
+    input_series:
+      - series: 'compas_peticiones_total{codigo="200"}'
+        values: "0+90x20"
+      - series: 'compas_peticiones_total{codigo="503"}'
+        values: "0+10x20"
+    alert_rule_test:
+      - eval_time: 45s
+        alertname: MuchosErrores
+        exp_alerts: []
+      - eval_time: 3m
+        alertname: MuchosErrores
+        exp_alerts:
+          - exp_labels: {urgencia: ahora}
+            exp_annotations:
+              que: "Más del 5 % de las peticiones falla."
+              hacer: "Si acaba de cambiar el modelo: kubectl -n compas rollout undo deployment/compas"
+  - name: sin lista nueva en nueve días
+    interval: 1h
+    input_series:
+      - series: compas_lista_hecha_timestamp
+        values: "0x240"
+    alert_rule_test:
+      - {eval_time: 7d, alertname: SinLista, exp_alerts: []}
+      - eval_time: 9d
+        alertname: SinLista
+        exp_alerts:
+          - exp_labels: {urgencia: hoy}
+            exp_annotations:
+              que: "Hace más de 8 días que no hay lista nueva."
+              hacer: "Mirar compas_lista en Airflow. Olga sigue con la anterior."

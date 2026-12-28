@@ -1,0 +1,12 @@
+cumbre:
+  target: local
+  outputs:
+    local:
+      type: postgres
+      host: localhost
+      port: 5433
+      user: cumbre
+      password: cumbre
+      dbname: cumbre
+      schema: metricas
+      threads: 2

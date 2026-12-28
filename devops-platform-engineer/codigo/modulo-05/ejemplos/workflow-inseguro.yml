@@ -1,0 +1,13 @@
+# Cuatro errores a propósito, para el ejercicio de la clase 02. No lo uses.
+name: inseguro
+on:
+  pull_request_target:
+permissions: write-all
+jobs:
+  revisar:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - run: echo "Revisando ${{ github.event.pull_request.title }}"

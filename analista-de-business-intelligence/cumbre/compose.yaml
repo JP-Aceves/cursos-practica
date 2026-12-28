@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:19
+    environment:
+      POSTGRES_USER: cumbre
+      POSTGRES_PASSWORD: cumbre
+      POSTGRES_DB: cumbre
+    ports: ["5433:5432"]
+    volumes:
+      - datos_pg:/var/lib/postgresql
+      - ./datos:/datos:ro
+  metabase:
+    image: metabase/metabase:v0.66.3
+    ports: ["3000:3000"]
+    environment:
+      MB_DB_FILE: /metabase/metabase.db
+    volumes: ["datos_mb:/metabase"]
+    depends_on: [db]
+volumes:
+  datos_pg:
+  datos_mb:

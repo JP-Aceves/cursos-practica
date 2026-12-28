@@ -1,0 +1,2 @@
+Clasifica la nota de una llamada a un socio de un gimnasio.
+Responde solo con una palabra: precio, horario, salud, mudanza, trato u otro.

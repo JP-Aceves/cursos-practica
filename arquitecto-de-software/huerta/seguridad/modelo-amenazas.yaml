@@ -1,0 +1,50 @@
+# Qué puede salir mal y qué hacemos. Cada «evitar» apunta a la prueba que lo vigila.
+fronteras:
+  - web-pedidos        # de internet a nuestra casa
+  - pedidos-cobros     # entre dos servicios
+  - correo-lector      # un texto de fuera que lee un modelo
+amenazas:
+  - id: A1
+    donde: web-pedidos
+    tipo: suplantacion
+    que: Alguien entra con un token de otro servicio o caducado
+    decision: evitar
+    prueba: es.huerta.permisos.PermisosTest#cinco_que_no
+  - id: A2
+    donde: web-pedidos
+    tipo: elevacion
+    que: Un socio cambia el número de la dirección y ve la cesta de otro hogar
+    decision: evitar
+    prueba: es.huerta.permisos.PermisosTest#la_tabla_entera
+  - id: A3
+    donde: web-pedidos
+    tipo: denegacion
+    que: Una cooperativa pide informes enormes y deja a las demás sin sitio
+    decision: evitar
+    prueba: es.huerta.casas.TurnosTest#cada_casa_tiene_lo_suyo
+  - id: A4
+    donde: pedidos-cobros
+    tipo: manipulacion
+    que: Un mensaje repetido aparta dos veces la misma cesta
+    decision: evitar
+    prueba: es.huerta.mensajes.MensajesTest#de_punta_a_punta_con_el_cartero_muerto_a_mitad
+  - id: A5
+    donde: pedidos-cobros
+    tipo: revelacion
+    que: Una copia de la base acaba fuera con las direcciones
+    decision: evitar
+    prueba: es.huerta.cifrado.LlaveroTest#olvidar_a_uno_no_toca_al_otro
+  - id: A6
+    donde: correo-lector
+    tipo: manipulacion
+    que: Un correo lleva órdenes escritas para el modelo
+    decision: evitar
+    prueba: es.huerta.lector.GuardianTest#el_correo_que_manda_ordenes_no_llega_lejos
+  - id: A7
+    donde: pedidos-cobros
+    tipo: repudio
+    que: Alguien del equipo cambia un saldo a mano y no queda rastro
+    decision: aceptar
+    por_que: Solo dos personas entran en la base. Se revisa al llegar la segunda cooperativa.
+    quien: Nora
+    revisar: 2027-06-01

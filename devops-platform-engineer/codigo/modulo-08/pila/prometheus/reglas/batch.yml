@@ -1,0 +1,12 @@
+# Ejercicio 5: un trabajo cada 4 horas que dura 1 hora. La métrica clave de un batch es la marca de
+# tiempo del último éxito: el trabajo la publica al terminar bien (aquí, taquilla_informe_ultimo_exito_seconds).
+# Umbral: 9 horas = dos ejecuciones completas (2 x 4 h) más una hora de margen.
+groups:
+  - name: batch
+    rules:
+      - alert: InformeSinExitoReciente
+        expr: time() - taquilla_informe_ultimo_exito_seconds > 9 * 3600
+        labels: {severity: ticket}
+        annotations:
+          summary: "El informe lleva más de 9 horas sin terminar bien"
+          runbook: "runbooks/informe.md"

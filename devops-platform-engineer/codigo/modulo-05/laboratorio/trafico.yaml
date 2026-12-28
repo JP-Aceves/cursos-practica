@@ -1,0 +1,26 @@
+# Tráfico de prueba contra el Service «api»: unas diez peticiones por segundo a /eventos.
+# Está fuera del repositorio de configuración a propósito: es del laboratorio, no de la aplicación.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: trafico
+  namespace: taquilla-dev
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: trafico
+  template:
+    metadata:
+      labels:
+        app: trafico
+    spec:
+      containers:
+        - name: curl
+          image: curlimages/curl:8.10.1
+          command: ["/bin/sh", "-c"]
+          args:
+            - while true; do curl -s -o /dev/null http://api/eventos; sleep 0.1; done
+          resources:
+            requests: {cpu: 20m, memory: 16Mi}
+            limits: {memory: 64Mi}

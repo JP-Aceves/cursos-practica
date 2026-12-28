@@ -1,0 +1,18 @@
+[project]
+name = "muelle"
+version = "0.1.0"
+description = "Práctica del curso Cloud Architect. Empresa y datos inventados."
+requires-python = ">=3.13,<3.15"
+dependencies = ["boto3", "moto[server,stepfunctions]", "pyjwt[crypto]", "azure-storage-blob", "matplotlib"]
+[dependency-groups]
+dev = ["pytest", "ruff"]
+[tool.uv]
+package = false
+[tool.ruff]
+line-length = 150
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+ignore = ["B905", "E731"]
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

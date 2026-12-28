@@ -1,0 +1,24 @@
+name: de-datos
+
+services:
+  almacen:
+    image: postgres:18
+    profiles: ["almacen"]
+    environment:
+      POSTGRES_USER: ${ALMACEN_USUARIO:-datos}
+      POSTGRES_PASSWORD: ${ALMACEN_CLAVE:-datos_prueba}
+      POSTGRES_DB: ${ALMACEN_BASE:-datos}
+    ports:
+      - "127.0.0.1:${ALMACEN_PUERTO:-47310}:5432"
+    volumes:
+      - almacen-datos:/var/lib/postgresql
+      - ./export:/export:ro
+      - ./sql:/sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  almacen-datos:

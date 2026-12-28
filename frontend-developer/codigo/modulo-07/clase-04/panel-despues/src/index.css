@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Capa 1: los valores. Cambian con la clase .dark. */
+:root {
+  color-scheme: light;
+  --marca: #007a4a;
+  --marca-contraste: #ffffff;
+  --superficie: #f7f9fb;
+  --tinta: #0f172a;
+  --borde: #7a8699;
+  --peligro: #b42318;
+  --radio-ficha: 0.875rem;
+}
+
+.dark {
+  color-scheme: dark;
+  --marca: #4ade9a;
+  --marca-contraste: #06281a;
+  --superficie: #0c1118;
+  --tinta: #e8edf4;
+  --borde: #64748b;
+  --peligro: #ff8a80;
+}
+
+/* Capa 2: los nombres que ven las utilidades. */
+@theme inline {
+  --color-*: initial;
+  --color-marca: var(--marca);
+  --color-marca-contraste: var(--marca-contraste);
+  --color-superficie: var(--superficie);
+  --color-tinta: var(--tinta);
+  --color-borde: var(--borde);
+  --color-peligro: var(--peligro);
+  --radius-ficha: var(--radio-ficha);
+  --container-panel: 72rem;
+}

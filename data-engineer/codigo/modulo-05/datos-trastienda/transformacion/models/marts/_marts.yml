@@ -1,0 +1,66 @@
+models:
+  - name: fct_lineas_pedido
+    description: "Una fila por línea de pedido, con la versión del cliente vigente el día del pedido."
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: pedido_id
+        data_type: bigint
+        constraints: [{type: not_null}]
+      - name: linea
+        data_type: smallint
+        constraints: [{type: not_null}]
+      - name: fecha_sk
+        data_type: integer
+      - name: cliente_sk
+        data_type: varchar
+      - name: tienda_id
+        data_type: smallint
+      - name: producto_sk
+        data_type: integer
+      - name: estado_sk
+        data_type: integer
+      - name: cantidad
+        data_type: integer
+      - name: precio_unitario_centimos
+        data_type: bigint
+      - name: descuento_centimos
+        data_type: bigint
+      - name: importe_centimos
+        data_type: bigint
+      - name: pedido_actualizado_en
+        data_type: timestamp
+
+unit_tests:
+  - name: incremental_solo_toca_lo_que_cambio_hace_poco
+    description: "Con la tabla ya construida, solo entran los pedidos actualizados dentro del margen de 3 días."
+    model: fct_lineas_pedido
+    overrides:
+      macros:
+        is_incremental: true
+    given:
+      - input: ref('stg_lineas_pedido')
+        rows:
+          - {pedido_id: 1, linea: 1, producto_id: 7, cantidad: 2, precio_unitario_centimos: 1000, descuento_centimos: 100}
+          - {pedido_id: 2, linea: 1, producto_id: 7, cantidad: 1, precio_unitario_centimos: 500, descuento_centimos: 0}
+      - input: ref('stg_pedidos')
+        rows:
+          - {pedido_id: 1, cliente_id: 10, tienda_id: 1, estado: entregado, creado_el: "2026-11-01", actualizado_en: "2026-11-06 10:00:00"}
+          - {pedido_id: 2, cliente_id: 10, tienda_id: 1, estado: pagado, creado_el: "2026-10-01", actualizado_en: "2026-10-01 10:00:00"}
+      - input: ref('dim_estado_pedido')
+        rows:
+          - {estado_sk: 2, estado: pagado}
+          - {estado_sk: 4, estado: entregado}
+      - input: ref('dim_cliente')
+        rows:
+          - {cliente_sk: "abc", cliente_id: 10, valido_desde: "1900-01-01", valido_hasta: "9999-12-31"}
+      - input: ref('dim_producto')
+        rows:
+          - {producto_sk: 3, producto_id: 7}
+      - input: this
+        rows:
+          - {pedido_actualizado_en: "2026-11-07 09:00:00"}
+    expect:
+      rows:
+        - {pedido_id: 1, linea: 1, fecha_sk: 20261101, cliente_sk: "abc", tienda_id: 1, producto_sk: 3, estado_sk: 4, cantidad: 2, precio_unitario_centimos: 1000, descuento_centimos: 100, importe_centimos: 1900, pedido_actualizado_en: "2026-11-06 10:00:00"}

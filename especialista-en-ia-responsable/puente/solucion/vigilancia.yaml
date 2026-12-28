@@ -1,0 +1,36 @@
+# Qué se mira, cada cuánto, quién y qué se hace si salta.
+- que: acierto_llamadas
+  cada: mes
+  minimo: 0.68
+  lleva: datos
+  si_salta: volver a la versión anterior y mirar por puesto
+- que: razon_seleccion
+  cada: mes
+  minimo: 0.70
+  lleva: dirección de selección
+  si_salta: parar Criba y ordenar por fecha hasta entenderlo
+- que: trampas_vistas
+  cada: mes
+  minimo: 0.90
+  lleva: dirección de selección
+  si_salta: bajar los casos por persona y repetir en una semana
+- que: solicitudes_raras
+  cada: semana
+  minimo: 0.95
+  lleva: datos
+  si_salta: mirar qué ha cambiado en el formulario
+- que: quejas
+  cada: semana
+  minimo: null
+  lleva: atención a solicitantes
+  si_salta: contestar en siete días y contarlo en la reunión del mes
+- que: parte_elegida
+  cada: semana
+  minimo: 0.25
+  lleva: datos
+  si_salta: comparar cada columna con el semestre del examen
+- que: examen_al_azar
+  cada: trimestre
+  minimo: 0.68
+  lleva: dirección de selección
+  si_salta: volver a entrenar con las pruebas nuevas

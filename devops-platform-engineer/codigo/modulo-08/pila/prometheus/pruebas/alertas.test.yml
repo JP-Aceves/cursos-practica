@@ -1,0 +1,19 @@
+rule_files: ["../reglas/taquilla.yml"]
+evaluation_interval: 5s
+tests:
+  - name: ApiCaida salta a los 15 s y TaquillaSinSeries tambien
+    interval: 5s
+    input_series:
+      - series: 'up{job="taquilla",instance="api:3000"}'
+        values: "1 1 1 0 0 0 0 0 0 0"
+    alert_rule_test:
+      - eval_time: 10s
+        alertname: ApiCaida
+        exp_alerts: []
+      - eval_time: 45s
+        alertname: ApiCaida
+        exp_alerts:
+          - exp_labels: {severity: page, job: taquilla, instance: "api:3000"}
+            exp_annotations:
+              summary: "Prometheus no consigue leer /metrics de Taquilla"
+              runbook: "runbooks/api-caida.md"

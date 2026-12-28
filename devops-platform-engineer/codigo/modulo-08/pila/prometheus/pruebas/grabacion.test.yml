@@ -1,0 +1,21 @@
+rule_files: ["../reglas/taquilla.yml"]
+evaluation_interval: 1m
+tests:
+  - interval: 1m
+    input_series:
+      # 100 peticiones por minuto en total y 2 por minuto con código 503
+      - series: 'http_requests_total{job="taquilla",instance="a",method="GET",route="/eventos",code="200"}'
+        values: "0+98x20"
+      - series: 'http_requests_total{job="taquilla",instance="a",method="GET",route="/eventos",code="503"}'
+        values: "0+2x20"
+    promql_expr_test:
+      - expr: job:http_request_errors_per_request:ratio_rate5m
+        eval_time: 15m
+        exp_samples:
+          - labels: 'job:http_request_errors_per_request:ratio_rate5m{job="taquilla"}'
+            value: 0.02
+      - expr: job_route:http_requests:rate5m
+        eval_time: 15m
+        exp_samples:
+          - labels: 'job_route:http_requests:rate5m{job="taquilla",route="/eventos"}'
+            value: 1.6666666666666667

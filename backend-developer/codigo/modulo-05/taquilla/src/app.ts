@@ -1,0 +1,63 @@
+import { randomUUID } from 'node:crypto';
+import cookieParser from 'cookie-parser';
+import express from 'express';
+import { pino } from 'pino';
+import type { Logger } from 'pino';
+import { pinoHttp } from 'pino-http';
+import { limitesDeLogin } from './auth/limites.ts';
+import { publico } from './auth/middleware.ts';
+import { rutasAuth } from './auth/rutas.ts';
+import { rutasCompras } from './compras.ts';
+import { manejadorDeErrores, rutaNoEncontrada } from './errores.ts';
+import { rutasEventos } from './eventos.ts';
+import { endurecer } from './seguridad.ts';
+
+const ID_VALIDO = /^[A-Za-z0-9_-]{8,64}$/;
+
+export function crearLogger(): Logger {
+  return pino({
+    level: process.env.LOG_LEVEL ?? 'info',
+    // La cookie de sesión no puede quedar en el log: quien lo lea entraría como otro.
+    redact: ['req.headers.authorization', 'req.headers.cookie', 'res.headers["set-cookie"]'],
+  });
+}
+
+type Opciones = { logger?: Logger; limitesDeLogin?: Parameters<typeof limitesDeLogin> };
+
+export function crearApp({ logger = crearLogger(), limitesDeLogin: limites = [] }: Opciones = {}) {
+  const app = express();
+
+  app.use(
+    pinoHttp({
+      logger,
+      genReqId: (req, res) => {
+        const entrante = req.headers['x-request-id'];
+        const valido =
+          typeof entrante === 'string' && ID_VALIDO.test(entrante);
+        const id = valido ? entrante : randomUUID();
+        res.setHeader('X-Request-Id', id);
+        return id;
+      },
+      customLogLevel: (_req, res, err) => {
+        if (err || res.statusCode >= 500) return 'error';
+        if (res.statusCode >= 400) return 'warn';
+        return 'info';
+      },
+      autoLogging: { ignore: (req) => req.url === '/health' },
+    }),
+  );
+  endurecer(app); // después del registro de peticiones: también se anota lo que se rechaza
+  app.use(express.json());
+  app.use(cookieParser());
+
+  app.get('/health', publico, (_req, res) => {
+    res.json({ estado: 'ok' });
+  });
+  app.use('/auth', rutasAuth(limitesDeLogin(...limites)));
+  app.use('/eventos', rutasEventos);
+  app.use('/compras', rutasCompras);
+
+  app.use(rutaNoEncontrada);
+  app.use(manejadorDeErrores);
+  return app;
+}

@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self'">
+  <title>CSP</title>
+</head>
+<body>
+  <button id="a" onclick="document.title = 'cambiado por onclick'">Con onclick en el HTML</button>
+  <button id="b">Con addEventListener</button>
+  <script type="module" src="csp.js"></script>
+</body>
+</html>

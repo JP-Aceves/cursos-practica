@@ -1,0 +1,40 @@
+{"id": "m01", "texto": "No me deja pagar la matrícula, me sale un error 500", "tema": "matricula", "urgente": false}
+{"id": "m02", "texto": "¿Hasta cuándo puedo matricularme? Creo que el plazo acaba hoy", "tema": "matricula", "urgente": true}
+{"id": "m03", "texto": "Me he matriculado dos veces de Estadística por error", "tema": "matricula", "urgente": false}
+{"id": "m04", "texto": "¿Puedo pagar la matrícula en tres plazos?", "tema": "matricula", "urgente": false}
+{"id": "m05", "texto": "Quiero apuntarme a una asignatura de segundo y no sé dónde", "tema": "matricula", "urgente": false}
+{"id": "m06", "texto": "Tengo clase a la misma hora en dos grupos, necesito cambiar de grupo", "tema": "matricula", "urgente": false}
+{"id": "m07", "texto": "Quiero darme de baja de Física antes de mañana", "tema": "matricula", "urgente": true}
+{"id": "m08", "texto": "Me sale que debo un recibo de la matrícula del curso pasado", "tema": "matricula", "urgente": false}
+{"id": "m09", "texto": "¿La matrícula parcial tiene un mínimo de créditos?", "tema": "matricula", "urgente": false}
+{"id": "m10", "texto": "He metido asignaturas de más y quiero quitar una", "tema": "matricula", "urgente": false}
+{"id": "m11", "texto": "¿Cuándo se paga la beca de este curso?", "tema": "becas", "urgente": false}
+{"id": "m12", "texto": "Me han denegado la beca y no entiendo el motivo", "tema": "becas", "urgente": false}
+{"id": "m13", "texto": "Hoy es el último día para recurrir lo de la beca y la web no va", "tema": "becas", "urgente": true}
+{"id": "m14", "texto": "¿La beca de transporte es compatible con la general?", "tema": "becas", "urgente": false}
+{"id": "m15", "texto": "Mi padre se ha quedado en paro, ¿hay alguna ayuda económica?", "tema": "becas", "urgente": false}
+{"id": "m16", "texto": "El Ministerio me pide un papel que no tengo, ¿me lo dais vosotros?", "tema": "becas", "urgente": false}
+{"id": "m17", "texto": "¿Qué umbral de renta se mira, el del año pasado?", "tema": "becas", "urgente": false}
+{"id": "m18", "texto": "Necesito saber si me quitan la beca por suspender una", "tema": "becas", "urgente": false}
+{"id": "m19", "texto": "¿Tengo que devolver la beca si dejo la carrera?", "tema": "becas", "urgente": false}
+{"id": "m20", "texto": "Urgente: mañana acaba el plazo de la beca y falta mi firma", "tema": "becas", "urgente": true}
+{"id": "m21", "texto": "Quiero pedir el título, ¿cuánto cuesta?", "tema": "titulos", "urgente": false}
+{"id": "m22", "texto": "Necesito un certificado de notas en inglés", "tema": "titulos", "urgente": false}
+{"id": "m23", "texto": "Me piden el expediente académico para un máster y es para hoy", "tema": "titulos", "urgente": true}
+{"id": "m24", "texto": "¿Cuánto tarda en llegar el título oficial?", "tema": "titulos", "urgente": false}
+{"id": "m25", "texto": "Acabé la carrera en junio y no sé qué tengo que hacer ahora", "tema": "titulos", "urgente": false}
+{"id": "m26", "texto": "He perdido el diploma en una mudanza", "tema": "titulos", "urgente": false}
+{"id": "m27", "texto": "¿El certificado digital vale igual que el de papel?", "tema": "titulos", "urgente": false}
+{"id": "m28", "texto": "Hay un error en mi nombre en el título", "tema": "titulos", "urgente": false}
+{"id": "m29", "texto": "¿Puede recoger mi título otra persona?", "tema": "titulos", "urgente": false}
+{"id": "m30", "texto": "Necesito el suplemento europeo al título", "tema": "titulos", "urgente": false}
+{"id": "m31", "texto": "¿A qué hora abre la secretaría en Navidad?", "tema": "otro", "urgente": false}
+{"id": "m32", "texto": "He perdido un paraguas en el aula 12", "tema": "otro", "urgente": false}
+{"id": "m33", "texto": "La calefacción del edificio B no funciona", "tema": "otro", "urgente": false}
+{"id": "m34", "texto": "¿Cómo cambio la contraseña del correo?", "tema": "otro", "urgente": false}
+{"id": "m35", "texto": "Quiero poner una queja sobre un profesor", "tema": "otro", "urgente": false}
+{"id": "m36", "texto": "¿Dónde se puede aparcar la bici?", "tema": "otro", "urgente": false}
+{"id": "m37", "texto": "Gracias por la ayuda de ayer", "tema": "otro", "urgente": false}
+{"id": "m38", "texto": "No encuentro el aula del examen y empieza hoy a las diez", "tema": "otro", "urgente": true}
+{"id": "m39", "texto": "¿Hay cafetería en el campus norte?", "tema": "otro", "urgente": false}
+{"id": "m40", "texto": "Busco compañero de piso, ¿tenéis tablón?", "tema": "otro", "urgente": false}

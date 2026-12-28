@@ -1,0 +1,130 @@
+# Todo lo que decide, puntúa o escribe en Puente. También lo que no es IA.
+# «responsable» es un cargo. «infiere» contesta: ¿sacó las reglas de datos?
+- id: PU-01
+  nombre: Criba
+  finalidad: ordenar solicitudes para decidir a quién se llama
+  responsable: dirección de selección
+  origen: propio
+  estado: piloto
+  version: "2"
+  infiere: true
+  personas: solicitantes
+  ambito: empleo
+  perfila: true
+  filtro: null
+  habla_con_personas: false
+  genera: false
+  indicio_art5: null
+  revisado: 2026-12-10
+- id: PU-02
+  nombre: Asistente
+  finalidad: contestar dudas de quien solicita
+  responsable: atención a solicitantes
+  origen: modelo de otro
+  estado: piloto
+  version: qwen2.5-3b-instruct-q4_k_m
+  infiere: true
+  personas: solicitantes
+  ambito: null
+  perfila: false
+  filtro: null
+  habla_con_personas: true
+  genera: true
+  indicio_art5: null
+  revisado: 2026-12-10
+- id: PU-03
+  nombre: Turnos
+  finalidad: repartir turnos según cómo ha rendido cada persona
+  responsable: operaciones
+  origen: comprado
+  estado: producción
+  version: "2026.3"
+  infiere: true
+  personas: plantilla
+  ambito: empleo
+  perfila: true
+  filtro: null
+  habla_con_personas: false
+  genera: false
+  indicio_art5: null
+  revisado: 2026-06-02
+- id: PU-04
+  nombre: Lector de diplomas
+  finalidad: pasar a texto la foto de un certificado
+  responsable: administración
+  origen: comprado
+  estado: producción
+  version: "8.1"
+  infiere: true
+  personas: solicitantes
+  ambito: empleo
+  perfila: false
+  filtro: tarea de trámite
+  habla_con_personas: false
+  genera: false
+  indicio_art5: null
+  revisado: 2026-09-15
+- id: PU-05
+  nombre: Tarifas
+  finalidad: calcular lo que se cobra a cada cliente
+  responsable: finanzas
+  origen: propio
+  estado: producción
+  version: hoja de cálculo, 2019
+  infiere: false
+  personas: nadie
+  ambito: null
+  perfila: false
+  filtro: null
+  habla_con_personas: false
+  genera: false
+  indicio_art5: null
+  revisado: 2026-02-20
+- id: PU-06
+  nombre: Ánimo
+  finalidad: medir por la voz si quien atiende el teléfono está enfadado
+  responsable: operaciones
+  origen: comprado
+  estado: propuesto
+  version: demostración
+  infiere: true
+  personas: plantilla
+  ambito: biometría
+  perfila: true
+  filtro: null
+  habla_con_personas: false
+  genera: false
+  indicio_art5: "f: emociones en el trabajo"
+  revisado: 2026-12-10
+- id: PU-07
+  nombre: Criba 2023
+  finalidad: primera prueba de ordenar solicitudes
+  responsable: dirección de selección
+  origen: propio
+  estado: retirado
+  version: "0"
+  infiere: true
+  personas: solicitantes
+  ambito: empleo
+  perfila: true
+  filtro: null
+  habla_con_personas: false
+  genera: false
+  indicio_art5: null
+  revisado: 2024-01-30
+- id: PU-08
+  nombre: Resumen de cartas
+  finalidad: resumir la carta de cada solicitante para quien decide
+  responsable: dirección de selección
+  origen: modelo de otro
+  estado: propuesto
+  version: qwen2.5-3b-instruct-q4_k_m
+  infiere: true
+  personas: solicitantes
+  ambito: empleo
+  perfila: true
+  filtro: tarea preparatoria
+  habla_con_personas: false
+  genera: true
+  indicio_art5: null
+  revisado: 2026-12-10

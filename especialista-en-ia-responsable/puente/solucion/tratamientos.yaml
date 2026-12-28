@@ -1,0 +1,26 @@
+# Una operación, un para qué, un permiso y un plazo.
+- operacion: recibir solicitudes
+  para_que: saber a quién se puede llamar
+  permiso: "6.1.b, pasos previos a un contrato que pide la persona"
+  datos: [puesto, experiencia, certificado, turnos, viaje]
+  plazo: 12 meses
+- operacion: entrenar Criba
+  para_que: que el orden tenga que ver con hacer bien el trabajo
+  permiso: "6.1.f, interés legítimo, con sus tres preguntas"
+  datos: [experiencia, certificado, turnos, viaje]
+  plazo: 12 meses, el mismo que la solicitud
+- operacion: ordenar solicitudes
+  para_que: decidir a quién se llama antes
+  permiso: "6.1.b, y una persona que decide"
+  datos: [experiencia, certificado, turnos, viaje]
+  plazo: 12 meses
+- operacion: medir si el orden discrimina
+  para_que: encontrar y corregir diferencias entre hombres y mujeres
+  permiso: "6.1.f, interés legítimo; tabla aparte"
+  datos: [sexo, elegida, prueba]
+  plazo: lo que dura la medición
+- operacion: contestar dudas
+  para_que: que nadie espere un correo dos días
+  permiso: "6.1.f, interés legítimo"
+  datos: [pregunta]
+  plazo: 30 días

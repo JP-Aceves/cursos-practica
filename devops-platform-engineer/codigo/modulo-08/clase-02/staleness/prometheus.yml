@@ -1,0 +1,4 @@
+global: {scrape_interval: 5s}
+scrape_configs:
+  - job_name: juguete
+    static_configs: [{targets: ["exporter:8000"]}]

@@ -1,0 +1,10 @@
+extends:
+  - recommended
+rules:
+  # La autenticación llega en el módulo 05: hasta entonces, ninguna operación declara seguridad.
+  security-defined: off
+  # Es un ejemplo local y sin licencia que declarar.
+  info-license: off
+  no-server-example.com: off
+  # /health no tiene respuestas de error.
+  operation-4xx-response: off

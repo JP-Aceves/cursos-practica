@@ -1,0 +1,16 @@
+# Copia este fichero a terraform.tfvars y cambia los valores. No lleva secretos: son nombres, rangos y correos.
+responsable   = "tu-nombre"
+bucket_estado = "plataforma-tfstate-prod-<sufijo-de-tu-cuenta>"
+zona_id       = "Z0123456789ABCDEFGHIJ"   # la zona alojada de Route 53 de tu dominio
+dominio       = "taquilla-prod.example.com"
+correos_alertas = ["tu-correo@example.com"]
+
+# Valores exactos de sub: cópialos de un token real (formato con identificadores desde el 15 jul 2026).
+subs_plan       = ["repo:ORG@ID/plataforma-infra@ID:environment:prod-plan"]
+subs_apply      = ["repo:ORG@ID/plataforma-infra@ID:environment:prod"]
+subs_despliegue = ["repo:ORG@ID/taquilla@ID:environment:production"]
+
+# Opcionales (cobran por hora mientras existan):
+# crear_servidor = true
+# crear_eks      = true
+# mi_cidr        = ["203.0.113.7/32"]

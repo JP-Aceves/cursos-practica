@@ -1,0 +1,9 @@
+@import "tailwindcss" source(none);
+@source "./con-inline.html";
+
+:root { --superficie: #ffffff; }
+.dark { --superficie: #111111; }
+
+@theme inline {
+  --color-superficie: var(--superficie);
+}

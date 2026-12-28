@@ -1,0 +1,15 @@
+# Un intento que debe fallar: una aplicación del proyecto equipo-a que quiere desplegar en el namespace de otro equipo.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: intruso
+  namespace: argocd
+spec:
+  project: equipo-a
+  source:
+    repoURL: git://taquilla-git/taquilla-config.git
+    targetRevision: main
+    path: apps/taquilla/overlays/dev
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: equipo-b

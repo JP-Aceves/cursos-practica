@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cursos</title>
+  <link rel="icon" href="data:,">
+  <script type="speculationrules">
+  {
+    "prerender": [
+      { "where": { "selector_matches": "[data-especular=prerender]" }, "eagerness": "moderate" }
+    ],
+    "prefetch": [
+      { "where": { "and": [
+          { "href_matches": "/cursos/*" },
+          { "not": { "selector_matches": "[data-especular=no]" } } ] },
+        "eagerness": "moderate" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <h1>Cursos</h1>
+  <p><a id="uno" href="/cursos/uno.html" data-especular="prerender">Curso uno (prerender)</a></p>
+  <p><a id="dos" href="/cursos/dos.html">Curso dos (prefetch)</a></p>
+  <p><a id="salir" href="/cursos/cerrar.html" data-especular="no">Cerrar sesión (excluido)</a></p>
+</body>
+</html>

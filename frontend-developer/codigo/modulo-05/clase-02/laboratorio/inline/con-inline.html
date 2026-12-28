@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="con-inline.salida.css"><title>con-inline</title></head>
+<body>
+<div id="fuera" class="bg-superficie">fuera</div>
+<div class="dark"><div id="dentro" class="bg-superficie">dentro de .dark</div></div>
+<pre id="r"></pre>
+<script>
+  const c = (id) => id + ": " + getComputedStyle(document.getElementById(id)).backgroundColor;
+  document.getElementById("r").textContent = c("fuera") + "\n" + c("dentro");
+</script>
+</body></html>

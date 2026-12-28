@@ -1,0 +1,21 @@
+# Sin PostgreSQL delante, para ver qué hace ESPERAR según se escriba «command» o «args».
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: migrar-args
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: migrar
+          image: localhost:5001/taquilla@sha256:74eb37e2749d5f69ca534f77ad7ab0dae7ccc7a7b2c0e408b6e607788f8dea34
+          args: ["node", "scripts/migrar.ts"]
+          env:
+            - name: ESPERAR
+              value: postgres:5432
+            - name: ESPERAR_PLAZO
+              value: "10"
+            - name: DATABASE_URL
+              value: postgres://postgres:x@postgres:5432/taquilla

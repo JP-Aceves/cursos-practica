@@ -1,0 +1,79 @@
+models:
+  - name: stg_pedidos
+    description: "Un pedido por fila, la última versión que llegó en los ficheros."
+    columns:
+      - name: pedido_id
+        data_tests: [unique, not_null]
+      - name: estado
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [pendiente, pagado, enviado, entregado, cancelado, devuelto]
+      - name: canal
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [web, app, tienda]
+      - name: cliente_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_clientes')
+                field: cliente_id
+              config:
+                severity: warn
+      - name: creado_en
+        data_tests: [not_null]
+      - name: actualizado_en
+        data_tests: [not_null]
+  - name: stg_lineas_pedido
+    description: "Una línea por (pedido_id, linea) con importes en céntimos."
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [pedido_id, linea]
+    columns:
+      - name: cantidad
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 1
+      - name: pedido_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_pedidos')
+                field: pedido_id
+      - name: producto_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_productos')
+                field: producto_id
+              config:
+                severity: warn
+  - name: stg_clientes
+    columns:
+      - name: cliente_id
+        data_tests: [unique, not_null]
+  - name: stg_productos
+    columns:
+      - name: producto_id
+        data_tests: [unique, not_null]
+
+unit_tests:
+  - name: lineas_solo_las_que_tienen_formato
+    description: "Una línea válida pasa a céntimos; la cantidad «dos», el precio con coma y el precio negativo se quedan fuera."
+    model: stg_lineas_pedido
+    given:
+      - input: source('raw', 'ficheros_lineas_pedido')
+        rows:
+          - {pedido_id: "1", linea: "1", producto_id: "7", cantidad: "2", precio_unitario: "10.50", descuento: "1.00", _fichero: "a.csv"}
+          - {pedido_id: "1", linea: "2", producto_id: "8", cantidad: "dos", precio_unitario: "5.00", descuento: "0.00", _fichero: "a.csv"}
+          - {pedido_id: "1", linea: "3", producto_id: "9", cantidad: "1", precio_unitario: "12,50", descuento: "0.00", _fichero: "a.csv"}
+          - {pedido_id: "1", linea: "4", producto_id: "9", cantidad: "1", precio_unitario: "-3.00", descuento: "0.00", _fichero: "a.csv"}
+    expect:
+      rows:
+        - {pedido_id: 1, linea: 1, producto_id: 7, cantidad: 2, precio_unitario_centimos: 1050, descuento_centimos: 100}

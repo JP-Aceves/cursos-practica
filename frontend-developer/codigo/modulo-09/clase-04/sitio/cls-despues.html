@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cartelera</title>
+  <link rel="icon" href="data:,">
+  <style>
+    body { margin: 0; padding: 1rem; font: 1rem/1.5 system-ui, sans-serif; }
+    img { max-width: 100%; height: auto; display: block; }
+    .anuncio { height: 250px; background: #e3e8de; display: grid; place-items: center; }
+    #anuncio { min-height: 250px; }
+  </style>
+</head>
+<body>
+  <h1>Cartelera</h1>
+  <div id="anuncio"></div>
+  <img src="img/butacas-1.jpg" width="480" height="320" alt="Butacas, vista 1">
+  <img src="img/butacas-2.jpg" width="480" height="320" alt="Butacas, vista 2">
+  <img src="img/butacas-3.jpg" width="480" height="320" alt="Butacas, vista 3">
+  <p>Entradas en taquilla desde las 18:00.</p>
+  <script>
+    setTimeout(() => {
+      const anuncio = document.createElement('div');
+      anuncio.className = 'anuncio';
+      anuncio.textContent = 'Anuncio';
+      document.querySelector('#anuncio').append(anuncio);
+    }, 2000);
+  </script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+// Test escrito para Jest. Tradúcelo a Vitest 5 sin cambiar lo que comprueba.
+import { programarRecordatorio } from './recordatorio.js'
+import { enviar } from './correo.js'
+
+jest.mock('./correo.js')
+
+describe('programarRecordatorio', () => {
+  beforeEach(() => {
+    jest.useFakeTimers()
+  })
+
+  it('envía el correo cuando pasan los minutos', () => {
+    const registro = jest.spyOn(console, 'log').mockImplementation(() => {})
+    programarRecordatorio('ana@example.com', 'Comprar pan', 5)
+    expect(enviar).not.toHaveBeenCalled()
+    jest.runAllTimers()
+    expect(enviar).toHaveBeenCalledWith('ana@example.com', 'Comprar pan')
+    expect(registro).toHaveBeenCalledTimes(1)
+  })
+})

@@ -1,0 +1,20 @@
+[project]
+name = "cierzo"
+version = "0.1.0"
+description = "Práctica del curso Machine Learning Engineer. Empresa y datos inventados."
+requires-python = ">=3.13,<3.15"
+dependencies = [
+  "numpy", "pandas", "scikit-learn", "skops", "matplotlib", "pillow",
+  "torch", "torchvision", "timm", "transformers", "tokenizers", "peft", "accelerate",
+  "sentence-transformers", "onnx", "onnxscript", "onnxruntime",
+  "fastapi", "uvicorn", "pydantic", "mlflow", "httpx",
+]
+[dependency-groups]
+dev = ["pytest", "ruff"]
+[tool.uv]
+package = false
+[tool.ruff]
+line-length = 135
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+ignore = ["B905", "E731"]

@@ -1,0 +1,22 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - api.yaml
+  - api-service.yaml
+  - worker.yaml
+  - postgres.yaml
+  - redis.yaml
+  - migrar.yaml
+  - hpa.yaml
+  - httproute.yaml
+# La configuración sale de un generador: su nombre lleva un hash del contenido,
+# así que cambiar un valor cambia el nombre y reinicia los Pods que lo usan.
+configMapGenerator:
+  - name: taquilla-config
+    literals:
+      - LOG_LEVEL=info
+      - SESIONES=redis
+      - COOKIE_SEGURA=false
+      - REDIS_URL=redis://redis:6379
+      - REDIS_DATOS_URL=redis://redis:6379
+# El Secret «taquilla-secretos» no está aquí: lo crea clase-04/crear-secretos.sh en cada namespace.

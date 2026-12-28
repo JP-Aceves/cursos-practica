@@ -1,0 +1,8 @@
+# Kustomize no conoce el tipo Rollout: sin esto, el nombre con hash del ConfigMap generado
+# no se escribe en el Rollout y los Pods piden un ConfigMap que no existe.
+nameReference:
+  - kind: ConfigMap
+    version: v1
+    fieldSpecs:
+      - kind: Rollout
+        path: spec/template/spec/containers/envFrom/configMapRef/name

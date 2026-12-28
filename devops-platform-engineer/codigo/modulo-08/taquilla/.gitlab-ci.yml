@@ -1,0 +1,103 @@
+# Marco: escrito desde la documentación de GitLab 19; no se ejecutó (no hay servidor GitLab).
+# Hace lo mismo que .github/workflows/ci.yml: revisar scripts, probar con dos Node, publicar y promover.
+stages: [calidad, prueba, imagen, promover]
+
+# Se crea el pipeline en una merge request o en la rama por defecto; con las dos a la vez saldrían duplicados.
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+default:
+  timeout: 15 minutes
+
+scripts:
+  stage: calidad
+  image: ubuntu:26.04          # ShellCheck 0.11 y jq 1.8 salen de esta imagen (apt)
+  before_script:
+    - apt-get update -qq && apt-get install -y -qq shellcheck jq curl python3 git
+  script:
+    - bash operacion/calidad.sh
+
+# Una plantilla oculta (empieza por punto): no corre sola, la heredan otros jobs con extends.
+.pruebas:
+  stage: prueba
+  needs: []                    # no espera a la etapa anterior: arranca ya
+  cache:
+    key:
+      files: [package-lock.json]
+    paths: [.npm/]
+  script:
+    - npm ci --cache .npm --prefer-offline
+    - npm run typecheck
+    - npm test
+
+pruebas:
+  extends: .pruebas
+  image: node:${NODE}-slim
+  services:
+    - name: docker:29-dind     # Testcontainers necesita un Docker
+      alias: docker
+  variables:
+    DOCKER_HOST: tcp://docker:2375
+    DOCKER_TLS_CERTDIR: ""
+  parallel:
+    matrix:
+      - NODE: ["24", "26"]
+
+imagen:
+  stage: imagen
+  image: docker:29
+  services:
+    - name: docker:29-dind
+      alias: docker
+  variables:
+    DOCKER_HOST: tcp://docker:2375
+    DOCKER_TLS_CERTDIR: ""
+  needs: [scripts, pruebas]
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  script:
+    - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
+    - docker buildx create --use --driver docker-container
+    - >
+      docker buildx build --target runner --provenance=mode=max --sbom=true
+      --push --metadata-file meta.json
+      -t "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA" .
+  artifacts:
+    paths: [meta.json]         # de aquí sale el digest, igual que steps.construir.outputs.digest
+
+# Lo mismo que aws.yml: GitLab firma un token OIDC para este job y AWS lo cambia por credenciales temporales.
+aws:
+  stage: promover
+  image:
+    name: amazon/aws-cli:2
+    entrypoint: [""]           # la imagen arranca con «aws»; GitLab necesita un shell
+  needs: [imagen]
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      when: manual
+  environment:
+    name: production
+  id_tokens:
+    AWS_TOKEN:
+      aud: sts.amazonaws.com
+  # Las credenciales temporales van a variables, nunca al log (en dos pasos, para no perder el código de
+  # salida, como en la guía de GitLab); después, lo mismo que aws.yml.
+  script:
+    - >
+      salida=$(aws sts assume-role-with-web-identity
+      --role-arn arn:aws:iam::111122223333:role/taquilla-despliegue
+      --role-session-name "gitlab-$CI_JOB_ID"
+      --web-identity-token "$AWS_TOKEN"
+      --duration-seconds 3600
+      --query 'Credentials.[AccessKeyId,SecretAccessKey,SessionToken]'
+      --output text)
+    - export $(printf "AWS_ACCESS_KEY_ID=%s AWS_SECRET_ACCESS_KEY=%s AWS_SESSION_TOKEN=%s" $salida)
+    - aws sts get-caller-identity
+
+include:
+  # Un componente con entradas: lo mantiene el equipo de plataforma y se fija por versión.
+  - component: $CI_SERVER_FQDN/plataforma/componentes/promover@1.0.0
+    inputs:
+      overlay: dev

@@ -1,0 +1,9 @@
+# syntax=docker/dockerfile:1
+ARG BASE=node:26-slim
+FROM ${BASE}
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev
+COPY src ./src
+USER node
+CMD ["node", "src/server.ts"]

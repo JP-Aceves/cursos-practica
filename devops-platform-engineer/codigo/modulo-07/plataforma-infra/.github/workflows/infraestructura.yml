@@ -1,0 +1,177 @@
+# Marco: no se ejecuta aquí (no hay cuenta de AWS). Los tres roles de cada entorno los crea aws/envs/<entorno>;
+# las variables ROL_PLAN, ROL_APPLY y BUCKET_ESTADO se definen en cada entorno de GitHub, no en el repositorio.
+# Plan en cada pull request, comentado en ella; apply solo al fusionar en main y tras la aprobación del entorno.
+name: infraestructura
+
+on:
+  pull_request:
+    paths:
+      - "aws/**"
+      - "modules/**"
+      - "operacion/**"
+      - "calidad-infra.sh"
+      - ".tflint.hcl"
+      - ".trivyignore.yaml"
+      - "trivy.tfvars"
+      - ".github/workflows/**"
+  push:
+    branches: [main]
+    paths: ["aws/**", "modules/**"]
+
+# Nada por defecto: cada job pide justo lo que usa.
+permissions: {}
+
+# Un push nuevo a una pull request anula la ejecución vieja; en main no se anula ningún apply.
+concurrency:
+  group: infra-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  TERRAFORM_VERSION: "1.16.7"
+  SHELLCHECK: shellcheck-v0.11.0.linux.x86_64.tar.xz
+  TFLINT_ZIP: tflint_linux_amd64.zip
+
+jobs:
+  workflows:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # actionlint revisa los propios workflows, y con ShellCheck cada bloque run.
+      - run: docker run --rm -v "$PWD":/repo -w /repo rhysd/actionlint:1.7.12 -color
+
+  calidad:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: ${{ env.TERRAFORM_VERSION }}
+          terraform_wrapper: false
+      # La imagen del runner trae ShellCheck 0.9.0; calidad.sh se escribió con la 0.11.
+      - name: Instalar ShellCheck 0.11.0 con su suma de control
+        run: |
+          curl -fsSLO "https://github.com/koalaman/shellcheck/releases/download/v0.11.0/$SHELLCHECK"
+          echo "8c3be12b05d5c177a04c29e3c78ce89ac86f1595681cab149b65b97c4e227198  $SHELLCHECK" | sha256sum -c -
+          tar -xJf "$SHELLCHECK"
+          sudo install -m 0755 shellcheck-v0.11.0/shellcheck /usr/local/bin/shellcheck
+      - name: Instalar TFLint 0.66.0 con su suma de control
+        run: |
+          curl -fsSLO "https://github.com/terraform-linters/tflint/releases/download/v0.66.0/$TFLINT_ZIP"
+          echo "22be11cadc25cd02401e94c0ccc91aa63467debb8485c2a755d98f4c0a9d1e2e  $TFLINT_ZIP" | sha256sum -c -
+          unzip -q "$TFLINT_ZIP"
+          sudo install -m 0755 tflint /usr/local/bin/tflint
+      - run: terraform version && tflint --version && shellcheck --version && jq --version
+      # El plugin de AWS se baja de GitHub: con el token, la API no limita la descarga.
+      - run: ./calidad-infra.sh
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+  seguridad:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Trivy lee el Terraform sin ejecutarlo. Sale con 1 si hay un hallazgo grave que no esté en .trivyignore.yaml.
+      - run: >-
+          docker run --rm -v "$PWD:/w" -w /w aquasec/trivy:0.76.2
+          config --severity HIGH,CRITICAL --exit-code 1 --ignorefile .trivyignore.yaml --tf-vars trivy.tfvars .
+
+  plan:
+    needs: [workflows, calidad, seguridad]
+    # Una pull request desde un fork no planea: un fork no debe asumir el rol ni comentar.
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        entorno: [dev, prod]
+    environment: ${{ matrix.entorno }}-plan
+    # El entorno llega a los run y al script por env: ninguna expresión se pega dentro del código.
+    env:
+      ENTORNO: ${{ matrix.entorno }}
+    permissions:
+      contents: read
+      id-token: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: ${{ env.TERRAFORM_VERSION }}
+          terraform_wrapper: false
+      # Sin claves: el rol se asume con el token OIDC de este job. El rol del plan solo lee.
+      - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+        with:
+          role-to-assume: ${{ vars.ROL_PLAN }}
+          aws-region: eu-west-1
+      - run: terraform -chdir="aws/envs/$ENTORNO" init -input=false -backend-config="bucket=${BUCKET_ESTADO}"
+        env:
+          BUCKET_ESTADO: ${{ vars.BUCKET_ESTADO }}
+      - run: terraform -chdir="aws/envs/$ENTORNO" plan -input=false -no-color -out=plan.tfplan
+      - run: terraform -chdir="aws/envs/$ENTORNO" show -no-color plan.tfplan > plan.txt
+      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const fs = require('fs');
+            const plan = fs.readFileSync('plan.txt', 'utf8').slice(0, 60000);
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: `Plan de **${process.env.ENTORNO}**\n\n\`\`\`\n${plan}\n\`\`\``,
+            });
+
+  aplicar:
+    needs: [workflows, calidad, seguridad]
+    # Solo un push a main: nunca una pull request, y menos la de un fork.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      max-parallel: 1
+      matrix:
+        entorno: [dev, prod]
+    # El entorno espera su aprobación y solo entonces libera su rol.
+    environment: ${{ matrix.entorno }}
+    env:
+      ENTORNO: ${{ matrix.entorno }}
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: ${{ env.TERRAFORM_VERSION }}
+          terraform_wrapper: false
+      - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+        with:
+          role-to-assume: ${{ vars.ROL_APPLY }}
+          aws-region: eu-west-1
+      - run: terraform -chdir="aws/envs/$ENTORNO" init -input=false -backend-config="bucket=${BUCKET_ESTADO}"
+        env:
+          BUCKET_ESTADO: ${{ vars.BUCKET_ESTADO }}
+      # Se guarda el plan y se aplica ese fichero: se aplica justo lo que se calculó.
+      - run: terraform -chdir="aws/envs/$ENTORNO" plan -input=false -out=plan.tfplan
+      - run: terraform -chdir="aws/envs/$ENTORNO" apply -input=false plan.tfplan

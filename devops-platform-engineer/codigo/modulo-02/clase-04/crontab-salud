@@ -1,0 +1,2 @@
+SHELL=/bin/bash
+*/5 * * * * flock -n -E 75 /var/lib/salud/salud.lock /opt/salud/salud.sh

@@ -1,0 +1,10 @@
+{
+  "name": "experimentos",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "express": "^5.3.0",
+    "express4": "npm:express@^4.22.3",
+    "zod": "^4.6.7"
+  }
+}

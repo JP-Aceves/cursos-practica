@@ -1,0 +1,31 @@
+"use client";
+
+import { useOptimistic, useState, useTransition } from "react";
+import { votar } from "@/lib/acciones";
+import { Button } from "@/components/ui/button";
+
+export function BotonVoto({ id, votos }: { id: string; votos: number }) {
+  const [mostrados, sumar] = useOptimistic(votos, (actual, delta: number) => actual + delta);
+  const [error, setError] = useState<string | null>(null);
+  const [pendiente, empezar] = useTransition();
+
+  function alPulsar() {
+    setError(null);
+    empezar(async () => {
+      sumar(1);
+      const r = await votar(id);
+      if (!r.ok) setError(r.error);
+    });
+  }
+
+  return (
+    <div className="flex flex-col items-start gap-1">
+      <Button variant="outline" onClick={alPulsar} disabled={pendiente} aria-busy={pendiente}>
+        Votar · <span data-testid="votos">{mostrados}</span>
+      </Button>
+      <p role="alert" className="min-h-4 text-xs text-destructive">
+        {error}
+      </p>
+    </div>
+  );
+}

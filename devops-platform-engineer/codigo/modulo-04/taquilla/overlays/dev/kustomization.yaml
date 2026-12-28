@@ -1,0 +1,21 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: taquilla-dev
+resources:
+  - ../../base
+  - namespace.yaml
+images:
+  - name: taquilla
+    newName: localhost:5001/taquilla
+    digest: sha256:74eb37e2749d5f69ca534f77ad7ab0dae7ccc7a7b2c0e408b6e607788f8dea34
+configMapGenerator:
+  - name: taquilla-config
+    behavior: merge
+    literals:
+      - LOG_LEVEL=debug
+patches:
+  - target: {kind: HTTPRoute, name: api}
+    patch: |-
+      - op: replace
+        path: /spec/hostnames/0
+        value: taquilla-dev.local

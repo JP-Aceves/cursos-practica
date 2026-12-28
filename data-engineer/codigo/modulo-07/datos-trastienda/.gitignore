@@ -1,0 +1,16 @@
+.venv
+lake
+trastienda
+export
+*.duckdb
+.env
+__pycache__
+airflow/logs
+transformacion/target
+transformacion/dbt_packages
+transformacion/logs
+transformacion/.user.yml
+infra/**/.terraform
+*.tfstate
+*.tfstate.*
+iceberg_catalogo.db

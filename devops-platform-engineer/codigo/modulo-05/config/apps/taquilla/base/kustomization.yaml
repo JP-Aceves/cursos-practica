@@ -1,0 +1,21 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+configurations:
+  - kustomizeconfig.yaml
+resources:
+  - api-rollout.yaml
+  - api-service.yaml
+  - analisis.yaml
+  - worker.yaml
+  - postgres.yaml
+  - redis.yaml
+  - migrar.yaml
+configMapGenerator:
+  - name: taquilla-config
+    literals:
+      - LOG_LEVEL=info
+      - SESIONES=redis
+      - COOKIE_SEGURA=false
+      - REDIS_URL=redis://redis:6379
+      - REDIS_DATOS_URL=redis://redis:6379
+# El Secret «taquilla-secretos» no está en Git: lo crea quien opera el clúster (crear-secretos.sh).

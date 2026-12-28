@@ -1,0 +1,64 @@
+# Marco: no se ejecuta aquí (no hay cuenta de AWS). Se valida con actionlint.
+# Despliega Taquilla en ECS Fargate sin claves: el job pide un token OIDC y AWS lo canjea por credenciales de 1 hora.
+name: despliegue-ecs
+
+on:
+  workflow_dispatch:
+    inputs:
+      entorno:
+        description: Entorno de GitHub, con sus variables y su rol de despliegue
+        type: choice
+        options: [dev, production]
+        default: dev
+
+permissions: {}
+
+env:
+  AWS_REGION: eu-west-1
+  CONTENEDOR: api
+
+jobs:
+  desplegar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    # Cada entorno guarda su rol y sus variables, y production espera su aprobación.
+    # El sub del token (…:environment:dev o …:environment:production) es el que acepta la confianza de cada rol.
+    environment: ${{ inputs.entorno }}
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+        with:
+          role-to-assume: ${{ vars.ROL_DESPLIEGUE }}
+          aws-region: ${{ env.AWS_REGION }}
+      - name: Subir la imagen a ECR
+        env:
+          REGISTRO: ${{ vars.REGISTRO_ECR }}
+          REPOSITORIO: ${{ vars.REPOSITORIO_ECR }}
+        run: |
+          aws ecr get-login-password | docker login --username AWS --password-stdin "$REGISTRO"
+          docker build -t "$REGISTRO/$REPOSITORIO:$GITHUB_SHA" .
+          docker push "$REGISTRO/$REPOSITORIO:$GITHUB_SHA"
+          # El digest solo existe tras subirla: es lo que se despliega, no la etiqueta.
+          digest=$(docker inspect --format '{{index .RepoDigests 0}}' "$REGISTRO/$REPOSITORIO:$GITHUB_SHA")
+          echo "IMAGEN=$digest" >> "$GITHUB_ENV"
+      - name: Registrar una revisión de la tarea con esa imagen
+        env:
+          FAMILIA: ${{ vars.FAMILIA_TAREA }}
+        run: |
+          aws ecs describe-task-definition --task-definition "$FAMILIA" --query taskDefinition \
+            | operacion/nueva-revision.sh -c "$CONTENEDOR" -i "$IMAGEN" > revision.json
+          arn=$(aws ecs register-task-definition --cli-input-json file://revision.json \
+            --query taskDefinition.taskDefinitionArn --output text)
+          echo "REVISION=$arn" >> "$GITHUB_ENV"
+      - name: Actualizar el servicio y esperar a que se estabilice
+        env:
+          CLUSTER: ${{ vars.CLUSTER_ECS }}
+          SERVICIO: ${{ vars.SERVICIO_ECS }}
+        run: |
+          aws ecs update-service --cluster "$CLUSTER" --service "$SERVICIO" --task-definition "$REVISION" > /dev/null
+          aws ecs wait services-stable --cluster "$CLUSTER" --services "$SERVICIO"

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Ancla</title>
+  <style>
+    body { margin: 0; padding: 100px 200px; }
+    #b1 { anchor-name: --boton1; }
+    #b2 { anchor-name: boton2; }
+    .nota { position: absolute; margin: 0; position-area: bottom; }
+    #ok { position-anchor: --boton1; }
+    #sin-guiones { position-anchor: --boton2; }
+    #sin-position { position: static; position-anchor: --boton1; }
+  </style>
+</head>
+<body>
+  <p><button id="b1">Ancla uno</button> <button id="b2">Ancla dos</button></p>
+  <div class="nota" id="ok">bien</div>
+  <div class="nota" id="sin-guiones">sin guiones</div>
+  <div class="nota" id="sin-position">sin position</div>
+</body>
+</html>

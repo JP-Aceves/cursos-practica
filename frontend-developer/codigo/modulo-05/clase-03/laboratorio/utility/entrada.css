@@ -1,0 +1,12 @@
+@import "tailwindcss" source(none);
+@source "./pagina.html";
+
+@layer components {
+  .btn {
+    padding: 0.5rem 1rem;
+  }
+}
+
+@utility boton {
+  padding: 0.5rem 1rem;
+}

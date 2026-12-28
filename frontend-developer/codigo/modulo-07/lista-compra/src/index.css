@@ -1,0 +1,64 @@
+:root {
+  --fondo: #ffffff;
+  --texto: #1c2430;
+  --borde: #5b6573;
+  --acento: #1d4ed8;
+}
+
+[data-tema='oscuro'] {
+  --fondo: #101722;
+  --texto: #e8edf3;
+  --borde: #8a95a5;
+  --acento: #7aa2ff;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+}
+
+.app {
+  min-height: 100vh;
+  background: var(--fondo);
+  color: var(--texto);
+  padding: 1rem 2rem;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 2px solid var(--borde);
+  border-radius: 6px;
+  padding: 0.35rem 0.75rem;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--acento);
+  outline-offset: 2px;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+label input {
+  display: block;
+  margin-top: 0.25rem;
+}
+
+li {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}

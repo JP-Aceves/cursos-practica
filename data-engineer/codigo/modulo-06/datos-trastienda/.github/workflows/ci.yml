@@ -1,0 +1,44 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install ruff==0.17.6 sqlfluff==4.5.0
+      - run: ruff check .
+      - run: sqlfluff lint sql
+
+  pruebas:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Imagen de Airflow con sus restricciones
+        run: docker build -t de-airflow:3.4.0 airflow
+      - name: pytest dentro de la imagen
+        run: >
+          docker run --rm -v "$PWD":/repo -w /repo -e PYTHONPATH=/repo
+          -e AIRFLOW__DATABASE__SQL_ALCHEMY_CONN=sqlite:////tmp/a.db
+          de-airflow:3.4.0 python -m pytest -q tests
+
+  workflows:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: actionlint
+        run: docker run --rm -v "$PWD":/repo -w /repo rhysd/actionlint:1.7.12

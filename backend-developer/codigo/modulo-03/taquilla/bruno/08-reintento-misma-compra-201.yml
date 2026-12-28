@@ -1,0 +1,31 @@
+info:
+  name: Reintento de la misma compra (201, sin duplicar)
+  type: http
+  seq: 8
+
+http:
+  method: POST
+  url: "{{baseURL}}/compras"
+  headers:
+    - name: Idempotency-Key
+      value: bruno-compra-0001
+  body:
+    type: json
+    data: |-
+      {
+        "eventoId": 2,
+        "cantidad": 2,
+        "email": "ana@example.com"
+      }
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "201"
+    - expression: res.body.totalCentimos
+      operator: eq
+      value: "3600"
+
+settings:
+  encodeUrl: true

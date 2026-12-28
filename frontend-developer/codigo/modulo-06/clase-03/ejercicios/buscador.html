@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Buscador de programas</title>
+  </head>
+  <body>
+    <main>
+      <h1>Buscador de programas</h1>
+      <label for="filtro">Filtrar por nombre</label>
+      <input id="filtro" type="search" autocomplete="off" />
+      <p id="cuenta"></p>
+      <ul id="lista"></ul>
+    </main>
+    <script>
+      const programas = ["La mañana", "Hora de la huerta", "Mediodía musical", "La tarde", "Noche de jazz"];
+      const filtro = document.getElementById("filtro");
+      const lista = document.getElementById("lista");
+      const cuenta = document.getElementById("cuenta");
+
+      function pintar() {
+        const texto = filtro.value.toLowerCase();
+        const visibles = programas.filter((p) => p.toLowerCase().includes(texto));
+        lista.replaceChildren(...visibles.map((p) => Object.assign(document.createElement("li"), { textContent: p })));
+        cuenta.textContent = `${visibles.length} programas`;
+      }
+      filtro.addEventListener("input", pintar);
+      pintar();
+    </script>
+  </body>
+</html>

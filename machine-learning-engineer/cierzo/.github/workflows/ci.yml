@@ -1,0 +1,16 @@
+name: ci
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  pruebas:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run python generar_envios.py
+      - run: uv run python generar_mensajes.py
+      - run: uv run pytest -q

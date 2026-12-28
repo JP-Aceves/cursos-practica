@@ -1,0 +1,3 @@
+# Variables con secretos y ficheros locales: nada de esto se versiona
+environments/*.secret.yml
+node_modules/

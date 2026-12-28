@@ -1,0 +1,14 @@
+line-length = 120
+extend-exclude = [".venv", "lake", "trastienda", "export"]
+
+[lint]
+# E y F: lo básico. AIR: lo que Airflow 3 ha quitado o movido (ruff 0.17).
+select = ["E", "F", "AIR"]
+
+[lint.per-file-ignores]
+# DuckDB lee estas variables locales por su nombre: ruff no lo sabe.
+"modelo/delta_duplicado.py" = ["F841"]
+"modelo/iceberg_pedidos.py" = ["F841"]
+"modelo/parquet_por_dentro.py" = ["E741"]
+"sql/modelo/comparar_oltp_estrella.py" = ["E501"]
+"spark/trabajos/*" = ["E501"]

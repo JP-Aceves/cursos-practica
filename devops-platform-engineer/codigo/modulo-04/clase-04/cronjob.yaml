@@ -1,0 +1,32 @@
+# Una copia lógica de la base cada noche a las 3:00, hora de Madrid. La tarea tiene que poder
+# ejecutarse dos veces o saltarse una: el CronJob no promete «exactamente una».
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: copia-base
+spec:
+  schedule: "0 3 * * *"
+  timeZone: Europe/Madrid
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      template:
+        spec:
+          restartPolicy: OnFailure
+          automountServiceAccountToken: false
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 999
+          containers:
+            - name: copia
+              image: postgres:18
+              command: ["sh", "-c", "pg_dump -h postgres -U postgres taquilla | gzip | wc -c"]
+              env:
+                - name: PGPASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: taquilla-secretos
+                      key: db_password

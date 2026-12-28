@@ -1,0 +1,12 @@
+# Guion de las medidas del módulo 09, con los nombres y puertos de las clases (proyecto taquilla).
+cargar() { docker run --rm --network taquilla_default -v "$PWD":/app -w /app node:26-slim node scripts/carga.ts "$@"; }
+limpiar() { docker exec taquilla-redis-cache-1 redis-cli flushall >/dev/null; }
+for cfg in "aplicar memoria" "aplicar redis" "registrar redis"; do
+  m=${cfg% *}; a=${cfg#* }; set -- "$m" "$a"
+  CUBO_MODO=$1 CUBO_ALMACEN=$2 docker compose up -d --wait --force-recreate api1 api2 api3 >/dev/null 2>&1
+  docker compose restart lb >/dev/null 2>&1; sleep 2; limpiar
+  echo "## CUBO_MODO=$1 CUBO_ALMACEN=$2 (capacidad 20, recarga 5/s): 100 peticiones seguidas desde un cliente"
+  cargar http://lb/eventos/1 100 1 | head -1
+  n=0; for a in api1 api2 api3; do c=$(docker compose logs $a 2>&1 | grep -c cubo_habria_dado_429); n=$((n+c)); done
+  echo "líneas cubo_habria_dado_429 en los logs de las tres réplicas: $n"
+done

@@ -1,0 +1,7 @@
+Cómo montarlo en Xcode 27 (hace falta un Mac):
+1. File > New > Project > App. Nombre Senda, interfaz SwiftUI, pruebas con Swift Testing y XCTest UI.
+2. Destino mínimo iOS 17. Modo de lenguaje Swift 6.
+3. File > Add Package Dependencies > Add Local: la carpeta senda/swift. Añade SendaNucleo a la app y a las pruebas.
+4. Borra ContentView.swift y SendaApp.swift y arrastra las carpetas Senda, SendaTests y SendaUITests.
+5. En Info > URL Types añade el esquema senda.
+SendaNucleo está compilado y probado. Estos ficheros de pantalla se escribieron sin un Mac delante: si algo no compila, el error es nuestro.

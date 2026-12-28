@@ -1,0 +1,505 @@
+openapi: 3.1.2
+info:
+  title: Taquilla
+  version: 3.0.0
+  summary: API de venta de entradas para eventos.
+  description: Versión 3, con usuarios, sesión por cookie y compras que solo ve su dueño.
+servers:
+  - url: http://localhost:3000
+# Por defecto, toda operación exige sesión; las públicas lo dicen con security: [].
+security:
+  - cookieAuth: []
+paths:
+  /health:
+    get:
+      operationId: comprobarSalud
+      security: []
+      summary: Comprueba que la API responde
+      responses:
+        '200':
+          description: La API está en marcha
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [estado]
+                properties:
+                  estado: { type: string, const: ok }
+  /auth/registro:
+    post:
+      operationId: registrarUsuario
+      summary: Crea una cuenta
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Credenciales'
+      responses:
+        '201':
+          description: Cuenta creada (no inicia sesión)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Yo'
+        '409':
+          $ref: '#/components/responses/Problema'
+        '422':
+          $ref: '#/components/responses/Problema'
+  /auth/login:
+    post:
+      operationId: iniciarSesion
+      summary: Inicia sesión y deja la cookie de sesión
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Credenciales'
+      responses:
+        '200':
+          description: Sesión iniciada
+          headers:
+            Set-Cookie:
+              description: __Host-sid con HttpOnly, Secure y SameSite=Strict
+              schema: { type: string }
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Yo'
+        '401':
+          $ref: '#/components/responses/Problema'
+        '422':
+          $ref: '#/components/responses/Problema'
+        '429':
+          $ref: '#/components/responses/Problema'
+  /auth/logout:
+    post:
+      operationId: cerrarSesion
+      summary: Cierra la sesión y la borra de la base
+      responses:
+        '204':
+          description: Sesión cerrada
+        '401':
+          $ref: '#/components/responses/Problema'
+  /auth/yo:
+    get:
+      operationId: leerYo
+      summary: Quién es el usuario de la sesión
+      responses:
+        '200':
+          description: El usuario
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Yo'
+        '401':
+          $ref: '#/components/responses/Problema'
+  /auth/contrasena:
+    post:
+      operationId: cambiarContrasena
+      summary: Cambia la contraseña y cierra las demás sesiones
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [actual, nueva]
+              properties:
+                actual: { type: string }
+                nueva: { type: string, minLength: 15, maxLength: 64 }
+      responses:
+        '204':
+          description: Contraseña cambiada
+        '401':
+          $ref: '#/components/responses/Problema'
+        '422':
+          $ref: '#/components/responses/Problema'
+  /eventos:
+    get:
+      operationId: listarEventos
+      security: []
+      summary: Lista los eventos, por cursor
+      parameters:
+        - $ref: '#/components/parameters/Limit'
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Ciudad'
+        - $ref: '#/components/parameters/Desde'
+        - $ref: '#/components/parameters/Accesible'
+      responses:
+        '200':
+          description: Una página de eventos
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginaDeEventos'
+        '422':
+          $ref: '#/components/responses/Problema'
+    post:
+      operationId: crearEvento
+      summary: Crea un evento
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DatosDeEvento'
+      responses:
+        '401':
+          $ref: '#/components/responses/Problema'
+        '403':
+          $ref: '#/components/responses/Problema'
+        '201':
+          description: Evento creado
+          headers:
+            Location:
+              description: Dirección del evento nuevo
+              schema: { type: string }
+            ETag:
+              $ref: '#/components/headers/ETag'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Evento'
+        '400':
+          $ref: '#/components/responses/Problema'
+        '422':
+          $ref: '#/components/responses/Problema'
+  /eventos/{id}:
+    parameters:
+      - $ref: '#/components/parameters/IdDeEvento'
+    get:
+      operationId: leerEvento
+      security: []
+      summary: Lee un evento
+      parameters:
+        - name: If-None-Match
+          in: header
+          description: El ETag que ya tienes; si no cambió, la respuesta es 304.
+          schema: { type: string }
+      responses:
+        '200':
+          description: El evento
+          headers:
+            ETag:
+              $ref: '#/components/headers/ETag'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Evento'
+        '304':
+          description: Sin cambios desde el ETag indicado
+        '404':
+          $ref: '#/components/responses/Problema'
+    put:
+      operationId: reemplazarEvento
+      summary: Reemplaza un evento
+      parameters:
+        - name: If-Match
+          in: header
+          description: El ETag de la versión que quieres reemplazar; si ya cambió, 412.
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DatosDeEvento'
+      responses:
+        '401':
+          $ref: '#/components/responses/Problema'
+        '403':
+          $ref: '#/components/responses/Problema'
+        '200':
+          description: El evento reemplazado
+          headers:
+            ETag:
+              $ref: '#/components/headers/ETag'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Evento'
+        '400':
+          $ref: '#/components/responses/Problema'
+        '404':
+          $ref: '#/components/responses/Problema'
+        '409':
+          $ref: '#/components/responses/Problema'
+        '412':
+          $ref: '#/components/responses/Problema'
+        '422':
+          $ref: '#/components/responses/Problema'
+    delete:
+      operationId: borrarEvento
+      summary: Borra un evento sin entradas vendidas
+      responses:
+        '401':
+          $ref: '#/components/responses/Problema'
+        '403':
+          $ref: '#/components/responses/Problema'
+        '204':
+          description: Evento borrado
+        '404':
+          $ref: '#/components/responses/Problema'
+        '409':
+          $ref: '#/components/responses/Problema'
+  /compras:
+    get:
+      operationId: listarCompras
+      summary: Lista las compras del usuario de la sesión
+      responses:
+        '200':
+          description: Sus compras, las más recientes primero
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Compra'
+        '401':
+          $ref: '#/components/responses/Problema'
+    post:
+      operationId: comprarEntradas
+      summary: Compra entradas
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          description: Clave única por intento de compra, de 8 a 255 caracteres.
+          schema: { type: string, minLength: 8, maxLength: 255 }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NuevaCompra'
+      responses:
+        '401':
+          $ref: '#/components/responses/Problema'
+        '201':
+          description: Compra creada, o la misma compra si es un reintento
+          headers:
+            Location:
+              description: Dirección de la compra
+              schema: { type: string }
+            Idempotent-Replayed:
+              description: true cuando es la respuesta guardada de un reintento con la misma clave.
+              schema: { type: string, const: 'true' }
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Compra'
+        '400':
+          $ref: '#/components/responses/Problema'
+        '409':
+          $ref: '#/components/responses/Problema'
+        '422':
+          $ref: '#/components/responses/Problema'
+        '503':
+          $ref: '#/components/responses/Problema'
+  /compras/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    get:
+      operationId: leerCompra
+      summary: Lee una compra propia
+      description: Una compra ajena y una inexistente dan el mismo 404.
+      responses:
+        '200':
+          description: La compra
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Compra'
+        '401':
+          $ref: '#/components/responses/Problema'
+        '404':
+          $ref: '#/components/responses/Problema'
+    patch:
+      operationId: cambiarCorreoDeCompra
+      summary: Cambia el correo de una compra propia
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CambioDeCompra'
+      responses:
+        '200':
+          description: La compra con el correo nuevo
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Compra'
+        '401':
+          $ref: '#/components/responses/Problema'
+        '404':
+          $ref: '#/components/responses/Problema'
+        '422':
+          $ref: '#/components/responses/Problema'
+    delete:
+      operationId: cancelarCompra
+      summary: Cancela una compra propia y devuelve las entradas al evento
+      responses:
+        '204':
+          description: Compra cancelada
+        '401':
+          $ref: '#/components/responses/Problema'
+        '404':
+          $ref: '#/components/responses/Problema'
+components:
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: __Host-sid
+  parameters:
+    IdDeEvento:
+      name: id
+      in: path
+      required: true
+      schema: { type: integer, minimum: 1 }
+    Limit:
+      name: limit
+      in: query
+      description: Cuántos eventos por página.
+      schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+    Ciudad:
+      name: ciudad
+      in: query
+      description: Solo los eventos de esa ciudad.
+      schema: { type: string, minLength: 1 }
+    Desde:
+      name: desde
+      in: query
+      description: Solo los eventos que empiezan en esa fecha o después.
+      schema: { type: string, format: date-time }
+    Accesible:
+      name: accesible
+      in: query
+      description: Con true, solo los eventos con detalles.accesible igual a true.
+      schema: { type: string, const: 'true' }
+    Cursor:
+      name: cursor
+      in: query
+      description: El nextCursor de la página anterior. Es opaco.
+      schema: { type: string }
+  headers:
+    ETag:
+      description: Huella de la versión del evento.
+      schema: { type: string }
+  responses:
+    Problema:
+      description: Error en formato Problem Details (RFC 9457)
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problema'
+  schemas:
+    DatosDeEvento:
+      type: object
+      additionalProperties: false
+      required: [nombre, lugar, ciudad, fecha, aforo, precioCentimos]
+      properties:
+        nombre: { type: string, minLength: 1, maxLength: 120 }
+        lugar: { type: string, minLength: 1, maxLength: 120 }
+        ciudad: { type: string, minLength: 1, maxLength: 80 }
+        fecha: { type: string, format: date-time }
+        aforo: { type: integer, minimum: 1, maximum: 100000 }
+        precioCentimos: { type: integer, minimum: 0 }
+        estado: { type: string, enum: [publicado, cancelado], default: publicado }
+        detalles:
+          type: object
+          description: Lo variable de cada evento (idiomas, accesible, edadMinima…). Se guarda como jsonb.
+          default: {}
+    Evento:
+      allOf:
+        - $ref: '#/components/schemas/DatosDeEvento'
+        - type: object
+          required: [id, estado, vendidas]
+          properties:
+            id: { type: integer }
+            vendidas: { type: integer, minimum: 0 }
+    PaginaDeEventos:
+      type: object
+      required: [items, nextCursor]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Evento'
+        nextCursor:
+          type: [string, 'null']
+          description: null cuando no hay más páginas.
+    NuevaCompra:
+      type: object
+      additionalProperties: false
+      required: [eventoId, cantidad]
+      properties:
+        eventoId: { type: integer, minimum: 1 }
+        cantidad: { type: integer, minimum: 1, maximum: 10 }
+        email:
+          type: string
+          format: email
+          description: Por defecto, el correo del usuario.
+    Compra:
+      type: object
+      required: [id, usuarioId, eventoId, cantidad, email, totalCentimos, creadaEn]
+      properties:
+        id: { type: string, format: uuid }
+        usuarioId: { type: string, format: uuid }
+        eventoId: { type: integer }
+        cantidad: { type: integer }
+        email: { type: string, format: email }
+        totalCentimos: { type: integer, minimum: 0 }
+        creadaEn: { type: string, format: date-time }
+    CambioDeCompra:
+      type: object
+      additionalProperties: false
+      required: [email]
+      properties:
+        email: { type: string, format: email }
+    Credenciales:
+      type: object
+      additionalProperties: false
+      required: [email, contrasena]
+      properties:
+        email: { type: string, format: email }
+        contrasena: { type: string }
+    Yo:
+      type: object
+      required: [id, email, rol]
+      properties:
+        id: { type: string, format: uuid }
+        email: { type: string, format: email }
+        rol: { type: string, enum: [usuario, admin] }
+    Problema:
+      type: object
+      required: [type, title, status]
+      properties:
+        type: { type: string, format: uri }
+        title: { type: string }
+        status: { type: integer }
+        detail: { type: string }
+        instance: { type: string }
+        requestId: { type: string }
+        errors:
+          type: array
+          items:
+            type: object
+            required: [detail]
+            properties:
+              pointer: { type: string }
+              parameter: { type: string }
+              detail: { type: string }

@@ -1,0 +1,10 @@
+export type EstadoLectura = 'por-leer' | 'leyendo' | 'leido';
+
+export type Libro = {
+  id: string;
+  titulo: string;
+  autor: string;
+  estado: EstadoLectura;
+  paginas: number;
+  favorito: boolean;
+};

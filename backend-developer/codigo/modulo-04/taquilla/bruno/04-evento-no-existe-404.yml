@@ -1,0 +1,23 @@
+info:
+  name: Evento que no existe (404)
+  type: http
+  seq: 4
+
+http:
+  method: GET
+  url: "{{baseURL}}/eventos/99"
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "404"
+    - expression: res.headers["content-type"]
+      operator: contains
+      value: "problem+json"
+    - expression: res.body.type
+      operator: endsWith
+      value: "/problemas/no-encontrado"
+
+settings:
+  encodeUrl: true

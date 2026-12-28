@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Catálogo de lecturas</title>
+  </head>
+  <body>
+    <h1>Catálogo de lecturas</h1>
+    <p id="aviso" role="status"></p>
+    <label
+      >Tema
+      <select id="filtro"></select
+    ></label>
+    <ul id="lista"></ul>
+    <form id="alta">
+      <label>Título <input name="titulo" required /></label>
+      <label>Tema <input name="tema" required /></label>
+      <label>Páginas <input name="paginas" type="number" min="1" required /></label>
+      <button>Añadir</button>
+    </form>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

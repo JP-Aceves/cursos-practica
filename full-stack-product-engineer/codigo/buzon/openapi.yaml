@@ -1,0 +1,173 @@
+openapi: 3.1.0
+info:
+  title: API pública del Buzón de sugerencias
+  version: 1.0.0
+  description: Crea y lee las sugerencias de un equipo con una clave de API.
+servers:
+  - url: http://localhost:3000/api/v1
+security:
+  - claveDeApi: []
+paths:
+  /salud:
+    get:
+      operationId: comprobarSalud
+      summary: Comprueba que la API responde
+      security: []
+      responses:
+        '200':
+          description: La API está en marcha
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [estado]
+                properties:
+                  estado: { type: string, const: ok }
+  /sugerencias:
+    get:
+      operationId: listarSugerencias
+      summary: Lista las sugerencias del equipo, de la más nueva a la más vieja
+      parameters:
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+        - name: cursor
+          in: query
+          description: 'El `nextCursor` de la respuesta anterior. Es opaco, no se construye.'
+          schema: { type: string }
+      responses:
+        '200':
+          description: Una página de sugerencias
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Pagina' }
+        '400': { $ref: '#/components/responses/Problema' }
+        '401': { $ref: '#/components/responses/Problema' }
+        '422': { $ref: '#/components/responses/Problema' }
+    post:
+      operationId: crearSugerencia
+      summary: Crea una sugerencia
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/NuevaSugerencia' }
+      responses:
+        '201':
+          description: Creada
+          headers:
+            Location: { schema: { type: string } }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Sugerencia' }
+        '400': { $ref: '#/components/responses/Problema' }
+        '401': { $ref: '#/components/responses/Problema' }
+        '409': { $ref: '#/components/responses/Problema' }
+        '422': { $ref: '#/components/responses/Problema' }
+  /sugerencias/{id}:
+    get:
+      operationId: leerSugerencia
+      summary: Lee una sugerencia
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: La sugerencia
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Sugerencia' }
+        '401': { $ref: '#/components/responses/Problema' }
+        '404': { $ref: '#/components/responses/Problema' }
+  /sugerencias/{id}/clasificacion:
+    post:
+      operationId: pedirClasificacion
+      summary: Pide volver a clasificar una sugerencia; el resultado se lee después con GET
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '202':
+          description: La petición queda en cola
+          headers:
+            location:
+              schema: { type: string }
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [estado]
+                properties:
+                  estado: { type: string, enum: [en-cola] }
+        '401': { $ref: '#/components/responses/Problema' }
+        '404': { $ref: '#/components/responses/Problema' }
+components:
+  securitySchemes:
+    claveDeApi:
+      type: http
+      scheme: bearer
+      description: 'La clave `bz_…` que crea el administrador del equipo.'
+  schemas:
+    NuevaSugerencia:
+      type: object
+      additionalProperties: false
+      required: [titulo, etiquetas]
+      properties:
+        titulo: { type: string, minLength: 3, maxLength: 120 }
+        etiquetas:
+          type: array
+          maxItems: 5
+          items: { type: string, minLength: 1 }
+    Sugerencia:
+      type: object
+      required: [id, titulo, etiquetas, estado, votos, creada, origen]
+      properties:
+        id: { type: string, format: uuid }
+        titulo: { type: string }
+        etiquetas: { type: array, items: { type: string } }
+        estado: { type: string, enum: [nueva, planificada, descartada] }
+        votos: { type: integer, minimum: 0 }
+        creada: { type: string, format: date-time }
+        origen: { type: string, enum: [web, api, formulario] }
+        clasificacion:
+          description: Lo que dejó la clasificación; null mientras no se ha clasificado
+          type: [object, 'null']
+          required: [categoria, urgencia, resumen]
+          properties:
+            categoria: { type: string, enum: [funcionalidad, error, rendimiento, diseno, otro] }
+            urgencia: { type: integer, minimum: 1, maximum: 3 }
+            resumen: { type: string, minLength: 1, maxLength: 200 }
+    Pagina:
+      type: object
+      required: [items, nextCursor]
+      properties:
+        items:
+          type: array
+          items: { $ref: '#/components/schemas/Sugerencia' }
+        nextCursor: { type: [string, 'null'] }
+    Problema:
+      type: object
+      required: [type, title, status]
+      properties:
+        type: { type: string, format: uri }
+        title: { type: string }
+        status: { type: integer }
+        instance: { type: string }
+        errors:
+          type: array
+          items:
+            type: object
+            required: [pointer, detail]
+            properties:
+              pointer: { type: string }
+              detail: { type: string }
+  responses:
+    Problema:
+      description: Un error con la forma de Problem Details (RFC 9457)
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problema' }

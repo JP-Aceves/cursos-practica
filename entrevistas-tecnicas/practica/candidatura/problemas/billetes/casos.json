@@ -1,0 +1,47 @@
+{
+ "patron": "dinámica",
+ "visibles": [
+  {
+   "entrada": "3 8\n1 4 5\n",
+   "salida": "2"
+  },
+  {
+   "entrada": "1 3\n2\n",
+   "salida": "no"
+  }
+ ],
+ "ocultos": [
+  {
+   "entrada": "1 0\n5\n",
+   "salida": "0"
+  },
+  {
+   "entrada": "1 7\n7\n",
+   "salida": "1"
+  },
+  {
+   "entrada": "3 6\n1 3 4\n",
+   "salida": "2"
+  },
+  {
+   "entrada": "2 11\n5 3\n",
+   "salida": "3"
+  },
+  {
+   "entrada": "2 7\n6 8\n",
+   "salida": "no"
+  },
+  {
+   "entrada": "4 19\n3 9 6 7\n",
+   "salida": "3"
+  },
+  {
+   "entrada": "3 16\n6 2 1\n",
+   "salida": "4"
+  },
+  {
+   "entrada": "5 10000\n1 7 11 25 49\n",
+   "salida": "208"
+  }
+ ]
+}

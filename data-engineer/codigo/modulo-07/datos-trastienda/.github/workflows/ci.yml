@@ -1,0 +1,83 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install ruff==0.17.6 sqlfluff==4.5.0
+      - run: ruff check .
+      - run: sqlfluff lint sql
+
+  pruebas:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Imagen de Airflow con sus restricciones
+        run: docker build -t de-airflow:3.4.0 airflow
+      - name: pytest dentro de la imagen
+        run: >
+          docker run --rm -v "$PWD":/repo -w /repo -e PYTHONPATH=/repo
+          -e AIRFLOW__DATABASE__SQL_ALCHEMY_CONN=sqlite:////tmp/a.db
+          de-airflow:3.4.0 python -m pytest -q tests
+
+  workflows:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: actionlint
+        run: docker run --rm -v "$PWD":/repo -w /repo rhysd/actionlint:1.7.12
+
+  dbt:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: transformacion
+    env:
+      ALMACEN_DUCKDB: /tmp/ci.duckdb
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install dbt==2.0.12 duckdb==2.0.1
+      - name: Lago de juguete
+        run: python ci/lago_minimo.py ../lake_ci/raw
+      - run: dbt deps
+      - name: Construir vacío, para que existan las tablas que los tests unitarios leen
+        run: |
+          dbt build --empty --exclude-resource-type unit_test --vars '{lago: ../lake_ci/raw}'
+      - run: |
+          dbt test --select "test_type:unit" --vars '{lago: ../lake_ci/raw}'
+      - name: dbt build con datos
+        run: |
+          dbt build --full-refresh --exclude-resource-type unit_test --vars '{lago: ../lake_ci/raw}'
+
+  infra:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: terraform fmt, validate y test de cada carpeta, sin cuenta ni credenciales
+        run: |
+          for carpeta in infra infra/snowflake infra/databricks; do
+            terraform() { docker run --rm -v "$PWD/$carpeta":/infra -w /infra hashicorp/terraform:1.17.2 "$@"; }
+            terraform fmt -check
+            terraform init -backend=false -input=false
+            terraform validate
+            terraform test
+          done
